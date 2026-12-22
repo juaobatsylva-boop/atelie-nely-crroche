@@ -2,9 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Ateliê Nély Crochê | Feito à mão com carinho</title>
 <meta name="description" content="Peças artesanais de crochê feitas com carinho em Araras/SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --fundo:#faf7f3;
@@ -18,13 +21,15 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--fundo);color:var(--texto);
-  font:15px Arial,sans-serif;padding-bottom:85px;
+  font:15px Arial,sans-serif;padding-bottom:88px;
 }
 button,input,select,textarea{font:inherit}
 button{
   border:0;border-radius:25px;padding:11px 17px;
-  font-weight:bold;cursor:pointer;
+  font-weight:bold;cursor:pointer;transition:transform .12s ease,opacity .15s ease;
 }
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,
 select:focus-visible,textarea:focus-visible{
   outline:3px solid var(--rosa);
@@ -34,32 +39,44 @@ select:focus-visible,textarea:focus-visible{
 header{
   position:sticky;top:0;z-index:5;
   background:#faf7f3ef;backdrop-filter:blur(8px);
-  padding:15px;text-align:center;
+  padding:14px 15px;text-align:center;
   border-bottom:1px solid #eee4dc;
 }
-.logo{background:none;color:var(--texto);font:italic 25px Georgia,serif}
+.logo{background:none;color:var(--texto);font:italic 25px Georgia,serif;padding:4px 12px}
 .categorias{
   display:flex;gap:9px;overflow-x:auto;
-  background:white;padding:12px;
+  background:white;padding:12px;scrollbar-width:thin;
 }
 .categorias button{
   flex-shrink:0;background:var(--menta);color:var(--verde);
 }
 .hero{padding:24px 15px;text-align:center}
 .capa{
-  max-width:1000px;margin:auto;border-radius:22px;
-  overflow:hidden;background:#f0eae2;
+  max-width:1000px;margin:0 auto 18px;border-radius:22px;
+  overflow:hidden;background:linear-gradient(135deg,#e4eeea,#f5ebe4);
   box-shadow:0 10px 30px #283a3718;
 }
-.capa img{
+.capa img,.capa svg{
   display:block;width:100%;height:auto;
   aspect-ratio:16/9;object-fit:cover;
 }
 .hero h1{
   font:normal clamp(28px,5vw,42px) Georgia,serif;
-  letter-spacing:2px;
+  letter-spacing:2px;margin:8px 0 14px;
 }
-.hero p{font:italic 18px Georgia,serif;color:var(--verde)}
+.hero-acoes{
+  display:flex;flex-direction:column;align-items:center;
+  gap:10px;margin:0 auto;max-width:320px;
+}
+.hero-acoes .botao{width:100%}
+.escrita-mao{
+  background:none;border:0;border-radius:0;padding:4px 8px;
+  color:var(--verde);font-family:"Dancing Script",cursive;
+  font-size:clamp(26px,4.5vw,34px);font-weight:700;
+  line-height:1.2;letter-spacing:.5px;box-shadow:none;
+}
+.escrita-mao:hover{color:var(--rosa)}
+.escrita-mao:active:not(:disabled){transform:none;opacity:.8}
 .faixa{
   background:var(--rosa);color:white;
   overflow:hidden;padding:13px 0;
@@ -78,23 +95,24 @@ header{
 }
 .categoria{padding:25px 15px}
 .categoria:nth-child(odd){background:var(--menta)}
-.categoria h2{color:var(--verde);text-transform:uppercase}
+.categoria h2{color:var(--verde);text-transform:uppercase;margin:0 0 8px}
 .produtos{
   display:flex;gap:15px;overflow-x:auto;
   padding:5px 0 15px;
 }
 .produto{
-  flex:0 0 210px;background:white;border-radius:18px;
+  flex:0 0 220px;background:white;border-radius:18px;
   overflow:hidden;box-shadow:0 5px 15px #0001;
+  display:flex;flex-direction:column;
 }
-.produto img{width:100%;height:190px;object-fit:cover}
+.produto img{width:100%;height:190px;object-fit:cover;cursor:zoom-in;display:block}
 .sem-foto{
   height:190px;display:grid;place-items:center;
-  background:#edf4f0;color:var(--verde);
+  background:#edf4f0;color:var(--verde);font-weight:bold;
 }
-.produto-info{padding:12px}
-.produto h3{font-size:16px}
-.produto p{color:#666;font-size:13px}
+.produto-info{padding:12px;display:flex;flex-direction:column;flex:1}
+.produto h3{font-size:16px;margin:0 0 6px}
+.produto p{color:#5d6c69;font-size:13px;margin:0 0 12px;flex:1}
 .preco{
   color:var(--verde);font-size:18px;
   font-weight:bold;margin-bottom:10px;
@@ -106,9 +124,10 @@ footer a{
 }
 .carrinho{
   position:fixed;bottom:0;left:0;width:100%;
-  background:var(--verde);color:white;padding:12px;
+  background:var(--verde);color:white;padding:12px 16px;
   display:flex;justify-content:space-between;
   align-items:center;gap:10px;z-index:10;
+  box-shadow:0 -6px 20px #0002;
 }
 .carrinho button{background:white;color:var(--verde)}
 .modal{
@@ -118,19 +137,23 @@ footer a{
 }
 .caixa{
   background:white;max-width:540px;margin:20px auto;
-  padding:20px;border-radius:20px;
+  padding:22px;border-radius:20px;
+  box-shadow:0 20px 50px #0004;
 }
-.caixa h2{color:var(--verde);font:italic 25px Georgia,serif}
-.caixa h3{margin-top:25px}
+.caixa h2{color:var(--verde);font:italic 25px Georgia,serif;margin-top:0}
+.caixa h3{margin-top:24px;margin-bottom:8px;color:var(--texto)}
 input,textarea,select{
-  display:block;width:100%;padding:12px;margin:10px 0;
+  display:block;width:100%;padding:12px;margin:8px 0 12px;
   border:1px solid #ccc;border-radius:10px;
   background:white;font-size:16px;
 }
 textarea{min-height:75px}
 label{display:block;margin-top:10px;font-weight:bold}
-.linha{border-bottom:1px solid #ddd;padding:12px 0}
-.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.linha{
+  border-bottom:1px solid #e5ece9;padding:12px 0;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .status{
   color:var(--verde);font-size:14px;
   white-space:pre-wrap;overflow-wrap:anywhere;
@@ -138,14 +161,29 @@ label{display:block;margin-top:10px;font-weight:bold}
 .resumo{
   background:var(--menta);border-radius:12px;
   padding:12px;white-space:pre-wrap;
-  overflow-wrap:anywhere;line-height:1.6;
+  overflow-wrap:anywhere;line-height:1.6;margin:12px 0;
 }
 .aviso{
   background:#fff1e9;padding:12px;
-  border-radius:10px;line-height:1.5;font-size:13px;
+  border-radius:10px;line-height:1.5;font-size:13px;margin:12px 0;
+}
+.alerta-toast{
+  position:fixed;top:76px;right:16px;z-index:200;
+  max-width:340px;background:var(--verde);color:#fff;
+  padding:12px 16px;border-radius:14px;box-shadow:0 10px 25px #0003;
+  font-size:14px;
 }
 #qr{display:flex;justify-content:center;margin:15px 0}
 #qr img,#qr canvas{max-width:100%}
+.zoom-caixa{max-width:780px;text-align:center}
+.zoom-caixa img{
+  display:block;max-width:100%;max-height:72vh;
+  margin:0 auto 14px;border-radius:14px;object-fit:contain;
+}
+.preview-comprovante{
+  display:block;max-width:100%;max-height:220px;
+  margin:10px auto;border-radius:12px;object-fit:contain;
+}
 [hidden]{display:none!important}
 @media(min-width:700px){.produto{flex-basis:230px}}
 </style>
@@ -153,22 +191,24 @@ label{display:block;margin-top:10px;font-weight:bold}
 <body>
 
 <header>
-  <button class="logo" onclick="abrirAdmin()">
-    Ateliê Nély Crochê
-  </button>
+  <span class="logo">Ateliê Nély Crochê</span>
 </header>
 
-<nav class="categorias" id="menuCategorias"></nav>
+<nav class="categorias" id="menuCategorias" aria-label="Categorias de produtos"></nav>
 
 <section class="hero">
   <div class="capa" id="fotoPrincipal">
-    <img src="capa-atelie.png" alt="Novelos, linhas e agulhas de crochê">
+    <img src="capa-atelie.png" alt="Novelos, linhas e agulhas de crochê" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sem-foto',textContent:'Ateliê Nély Crochê • Araras/SP'}))">
   </div>
   <h1>CATÁLOGO<br>DE PRODUTOS</h1>
-  <button class="botao" onclick="irProdutos()">
-    CLIQUE PARA CONFERIR
-  </button>
-  <p>Jesus te ama</p>
+  <div class="hero-acoes">
+    <button class="botao" type="button" onclick="irProdutos()">
+      CLIQUE PARA CONFERIR
+    </button>
+    <button class="escrita-mao" type="button" onclick="abrirAdmin()" title="Gerenciar catálogo">
+      Jesus te ama
+    </button>
+  </div>
 </section>
 
 <div class="faixa">
@@ -182,101 +222,96 @@ label{display:block;margin-top:10px;font-weight:bold}
   <p style="padding:20px">Carregando catálogo...</p>
 </main>
 
+<div id="toast" class="alerta-toast" role="status" aria-live="polite" hidden></div>
 <p id="erroConexao" class="aviso" hidden></p>
 
 <footer>
   <h2>ENTRE EM CONTATO</h2>
-  <a href="https://instagram.com/atelieneLycroche"
-     target="_blank" rel="noopener">Instagram</a>
-  <a href="https://wa.me/5519989547943"
-     target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://instagram.com/atelieneLycroche" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://wa.me/5519989547943" target="_blank" rel="noopener">WhatsApp</a>
   <p>Ateliê Nély Crochê</p>
   <small>@atelieneLycroche</small>
 </footer>
 
 <div class="carrinho">
   <span id="totalCarrinho">0 itens - R$ 0,00</span>
-  <button onclick="abrirCarrinho()">Ver carrinho</button>
+  <button type="button" onclick="abrirCarrinho()">Ver carrinho</button>
+</div>
+
+<!-- ZOOM DA FOTO -->
+<div class="modal" id="fotoModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitulo">
+  <div class="caixa zoom-caixa">
+    <h2 id="zoomTitulo"></h2>
+    <img id="zoomImagem" alt="">
+    <p id="zoomDescricao" class="status"></p>
+    <button class="secundario" type="button" onclick="fechar('fotoModal')">Fechar</button>
+  </div>
 </div>
 
 <!-- LOGIN -->
-
-<div class="modal" id="loginModal">
+<div class="modal" id="loginModal" role="dialog" aria-modal="true">
   <div class="caixa">
     <h2>Gerenciar Catálogo</h2>
+    <p class="aviso">
+      Prévia: você pode testar o painel administrativo no modo demonstração (<strong>demo@atelie.local</strong> / <strong>demo123</strong>) ou entrar com sua conta Supabase.
+    </p>
     <form id="loginForm">
       <label>E-mail
-        <input id="emailAdmin" type="email" required>
+        <input id="emailAdmin" type="email" value="demo@atelie.local" required>
       </label>
       <label>Senha
-        <input id="senhaAdmin" type="password" required>
+        <input id="senhaAdmin" type="password" value="demo123" required>
       </label>
       <button class="botao" type="submit">Entrar</button>
     </form>
     <p class="status" id="loginStatus"></p>
-    <button class="secundario" onclick="fechar('loginModal')">
-      Fechar
-    </button>
+    <button class="secundario" type="button" onclick="fechar('loginModal')">Fechar</button>
   </div>
 </div>
 
 <!-- ADMINISTRAÇÃO -->
-
-<div class="modal" id="adminModal">
+<div class="modal" id="adminModal" role="dialog" aria-modal="true">
   <div class="caixa">
     <h2>Gerenciar Catálogo</h2>
     <div class="acoes">
-      <button class="secundario" onclick="fechar('adminModal')">Fechar</button>
-      <button class="secundario" onclick="sairAdmin()">Sair da conta</button>
+      <button class="secundario" type="button" onclick="fechar('adminModal')">Fechar</button>
+      <button class="secundario" type="button" onclick="sairAdmin()">Sair da conta</button>
     </div>
 
     <h3>Foto principal</h3>
-    <input id="arquivoPrincipal" type="file"
-           accept="image/jpeg,image/png,image/webp">
+    <input id="arquivoPrincipal" type="file" accept="image/jpeg,image/png,image/webp">
     <div class="acoes">
-      <button class="botao" onclick="salvarFotoPrincipal()">Salvar foto</button>
-      <button class="secundario" onclick="removerFotoPrincipal()">Usar capa padrão</button>
+      <button class="botao" type="button" onclick="salvarFotoPrincipal()">Salvar foto</button>
+      <button class="secundario" type="button" onclick="removerFotoPrincipal()">Usar capa padrão</button>
     </div>
 
     <h3>Adicionar categoria</h3>
-    <input id="novaCategoria" maxlength="60"
-           placeholder="Nome da categoria">
-    <button class="botao" onclick="adicionarCategoria()">
-      Criar categoria
-    </button>
+    <input id="novaCategoria" maxlength="60" placeholder="Nome da categoria">
+    <button class="botao" type="button" onclick="adicionarCategoria()">Criar categoria</button>
     <div id="listaCategorias"></div>
 
     <h3>Adicionar / Editar Produto</h3>
     <form id="formProduto">
       <input type="hidden" id="produtoId">
-
       <label>Nome do produto
         <input id="nomeProduto" maxlength="100" required>
       </label>
-
       <label>Categoria
-        <input id="categoriaProduto" type="text" maxlength="60"
-               placeholder="Digite a categoria" required>
+        <input id="categoriaProduto" type="text" maxlength="60" list="sugestoesCategorias" placeholder="Digite ou escolha a categoria" required>
+        <datalist id="sugestoesCategorias"></datalist>
       </label>
-
       <label>Descrição
         <textarea id="descricaoProduto" maxlength="350" required></textarea>
       </label>
-
       <label>Preço (R$)
-        <input id="precoProduto" type="number"
-               min="0.01" step="0.01" required>
+        <input id="precoProduto" type="number" min="0.01" step="0.01" required>
       </label>
-
       <label>Foto do produto (até 5 MB)
-        <input id="fotoProduto" type="file"
-               accept="image/jpeg,image/png,image/webp">
+        <input id="fotoProduto" type="file" accept="image/jpeg,image/png,image/webp">
       </label>
-
       <div class="acoes">
         <button class="botao" type="submit">Salvar produto</button>
-        <button class="secundario" type="button"
-                onclick="limparProduto()">Limpar</button>
+        <button class="secundario" type="button" onclick="limparProduto()">Limpar</button>
       </div>
     </form>
 
@@ -285,54 +320,33 @@ label{display:block;margin-top:10px;font-weight:bold}
 
     <h3>Configuração do frete</h3>
     <form id="formFrete">
-      <label>Araras/SP
-        <input id="freteAraras" type="number" min="0" step="0.01" required>
-      </label>
-      <label>Demais cidades de SP
-        <input id="freteSP" type="number" min="0" step="0.01" required>
-      </label>
-      <label>Rio de Janeiro
-        <input id="freteRJ" type="number" min="0" step="0.01" required>
-      </label>
-      <label>Rio Grande do Sul
-        <input id="freteRS" type="number" min="0" step="0.01" required>
-      </label>
-      <label>MG, PR, SC e ES
-        <input id="fretePerto" type="number" min="0" step="0.01" required>
-      </label>
-      <label>Demais estados
-        <input id="freteOutros" type="number" min="0" step="0.01" required>
-      </label>
-      <label>Frete grátis a partir de (0 desativa)
-        <input id="freteGratis" type="number" min="0" step="0.01" required>
-      </label>
+      <label>Araras/SP <input id="freteAraras" type="number" min="0" step="0.01" required></label>
+      <label>Demais cidades de SP <input id="freteSP" type="number" min="0" step="0.01" required></label>
+      <label>Rio de Janeiro <input id="freteRJ" type="number" min="0" step="0.01" required></label>
+      <label>Rio Grande do Sul <input id="freteRS" type="number" min="0" step="0.01" required></label>
+      <label>MG, PR, SC e ES <input id="fretePerto" type="number" min="0" step="0.01" required></label>
+      <label>Demais estados <input id="freteOutros" type="number" min="0" step="0.01" required></label>
+      <label>Frete grátis a partir de (0 desativa) <input id="freteGratis" type="number" min="0" step="0.01" required></label>
       <button class="botao" type="submit">Salvar frete</button>
     </form>
 
     <h3>Backup</h3>
-    <button class="secundario" onclick="exportarCatalogo()">
-      Exportar catálogo JSON
-    </button>
+    <button class="secundario" type="button" onclick="exportarCatalogo()">Exportar catálogo JSON</button>
 
     <p class="status" id="adminStatus"></p>
   </div>
 </div>
 
 <!-- CARRINHO -->
-
-<div class="modal" id="carrinhoModal">
+<div class="modal" id="carrinhoModal" role="dialog" aria-modal="true">
   <div class="caixa">
     <h2>Seu carrinho</h2>
     <div id="itensCarrinho"></div>
     <h3 id="valorTotal"></h3>
 
     <form id="formPedido">
-      <label>Nome completo
-        <input id="nomeCliente" required>
-      </label>
-      <label>WhatsApp
-        <input id="telefoneCliente" type="tel" required>
-      </label>
+      <label>Nome completo <input id="nomeCliente" required></label>
+      <label>WhatsApp <input id="telefoneCliente" type="tel" required></label>
       <label>Forma de recebimento
         <select id="tipoEntrega">
           <option value="entrega">Entrega pelo CEP</option>
@@ -341,16 +355,13 @@ label{display:block;margin-top:10px;font-weight:bold}
       </label>
 
       <div id="camposEndereco">
-        <label>CEP
-          <input id="cep" inputmode="numeric" maxlength="9"
-                 placeholder="00000-000">
-        </label>
+        <label>CEP <input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
         <p class="status" id="cepStatus"></p>
-        <label>Rua<input id="rua"></label>
-        <label>Número<input id="numero"></label>
-        <label>Complemento<input id="complemento"></label>
-        <label>Bairro<input id="bairro"></label>
-        <label>Cidade<input id="cidade"></label>
+        <label>Rua <input id="rua"></label>
+        <label>Número <input id="numero"></label>
+        <label>Complemento <input id="complemento"></label>
+        <label>Bairro <input id="bairro"></label>
+        <label>Cidade <input id="cidade"></label>
         <label>Estado
           <select id="estado">
             <option value="">Selecione o estado</option>
@@ -360,46 +371,51 @@ label{display:block;margin-top:10px;font-weight:bold}
 
       <div class="resumo" id="resumoFrete"></div>
       <p class="aviso">
-        O frete é estimado por região. O valor final será
-        confirmado pelo WhatsApp.
+        O frete é estimado por região. O valor final será confirmado pelo WhatsApp.
       </p>
       <button class="botao" type="submit">Continuar para Pix</button>
     </form>
     <br>
-    <button class="secundario" onclick="fechar('carrinhoModal')">
-      Fechar
-    </button>
+    <button class="secundario" type="button" onclick="fechar('carrinhoModal')">Fechar</button>
   </div>
 </div>
 
 <!-- PIX -->
-
-<div class="modal" id="pixModal">
+<div class="modal" id="pixModal" role="dialog" aria-modal="true">
   <div class="caixa">
     <h2>Seu pedido e Pix</h2>
     <p class="aviso">
-      Confira a chave, o valor e o destinatário no aplicativo
-      do banco antes de pagar. O pagamento não é confirmado
-      automaticamente.
+      1. Copie o código Pix. 2. Pague no app do banco.
+      3. Anexe o comprovante. 4. Clique em <strong>Finalizar pedido</strong>
+      para enviar ao WhatsApp.
     </p>
     <div class="resumo" id="resumoPedido"></div>
     <div id="qr"></div>
     <label>Pix Copia e Cola
       <textarea id="codigoPix" readonly rows="5"></textarea>
     </label>
-    <button class="botao" onclick="copiarPix()">
-      Copiar código Pix
-    </button>
+    <button class="botao" type="button" onclick="copiarPix()">Copiar código Pix</button>
     <p class="status" id="statusPix"></p>
+
+    <label>Comprovante do Pix (JPG, PNG, WEBP ou PDF - até 8 MB)
+      <input id="comprovantePix" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled>
+    </label>
+    <img id="previewComprovante" class="preview-comprovante" alt="Prévia do comprovante" hidden>
+    <p class="status" id="nomeComprovante"></p>
+
     <h3>Prazo informativo</h3>
     <h2 id="temporizador">05:00:00</h2>
-    <a id="enviarWhatsapp" class="botao"
-       style="display:block;text-align:center;text-decoration:none;padding:14px"
-       target="_blank" rel="noopener">
-      Enviar pedido pelo WhatsApp
-    </a>
-    <p class="aviso">Envie o comprovante pelo WhatsApp após pagar.</p>
-    <button class="secundario" onclick="fechar('pixModal')">Fechar</button>
+
+    <button id="btnFinalizarPedido" class="botao" type="button"
+            style="width:100%;padding:14px"
+            onclick="finalizarPedidoWhatsApp()" disabled>
+      Finalizar pedido
+    </button>
+    <p class="aviso" id="avisoFinalizar">
+      Copie o código Pix e anexe o comprovante para liberar o botão Finalizar pedido.
+    </p>
+    <br>
+    <button class="secundario" type="button" onclick="fechar('pixModal')">Fechar</button>
   </div>
 </div>
 
@@ -419,66 +435,132 @@ const PIX_CHAVE = "19995901718";
 const PIX_NOME = "Atelie Nely Croche";
 const PIX_CIDADE = "ARARAS";
 
-const CATEGORIAS_PADRAO = ["Tapetes","Sousplat","Porta Xícara"];
+const CATEGORIAS_PADRAO = [];
 const FRETE_PADRAO = {
   araras:8,sp:18.90,rj:28.90,rs:34.90,
   near:29.90,other:39.90,freeMin:250
 };
 
+function criarSvgDataUrl(titulo, corFundo, corDetalhe){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+    <rect width="600" height="600" fill="${corFundo}"/>
+    <circle cx="300" cy="270" r="155" fill="${corDetalhe}" opacity=".28"/>
+    <circle cx="300" cy="270" r="110" fill="none" stroke="#245b55" stroke-width="10" stroke-dasharray="18 12"/>
+    <circle cx="300" cy="270" r="52" fill="#245b55" opacity=".18"/>
+    <text x="300" y="510" text-anchor="middle" fill="#245b55" font-family="Georgia,serif" font-style="italic" font-size="34">${titulo}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const PRODUTOS_DEMO = [
+  {
+    id:"demo-1",
+    nome:"Tapete Oval Harmonia",
+    categoria:"Tapetes",
+    descricao:"Barbante ecológico 85% algodão, medidas aproximadas 1,10m x 0,65m.",
+    preco:135.00,
+    foto:criarSvgDataUrl("Tapete Oval","#e4eeea","#245b55")
+  },
+  {
+    id:"demo-2",
+    nome:"Jogo Sousplat Rosé (4 un.)",
+    categoria:"Sousplat",
+    descricao:"Ponto fechado com acabamento delicado para mesa posta.",
+    preco:118.00,
+    foto:criarSvgDataUrl("Sousplat Rosé","#faf7f3","#c98578")
+  },
+  {
+    id:"demo-3",
+    nome:"Porta Xícara Florzinhas",
+    categoria:"Porta Xícara",
+    descricao:"Conjunto com 4 unidades feitas à mão em linha mercerizada.",
+    preco:48.00,
+    foto:criarSvgDataUrl("Porta Xícara","#f3ebe6","#c98578")
+  }
+];
+
 let db = null;
-let produtos = [];
+let modoDemoAuth = false;
+let produtos = [...PRODUTOS_DEMO];
 let categorias = [...CATEGORIAS_PADRAO];
 let carrinho = [];
 let fotoDestaque = "";
 let fretes = {...FRETE_PADRAO};
 let intervaloPix = null;
+let toastTimer = null;
+
+let pixCopiado = false;
+let comprovanteArquivo = null;
+let pedidoAtual = null;
 
 const $ = id => document.getElementById(id);
 
 function dinheiro(n){
-  return Number(n||0).toLocaleString("pt-BR",{
-    style:"currency",currency:"BRL"
-  });
+  return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 function abrir(id){$(id).style.display="block"}
 function fechar(id){$(id).style.display="none"}
 function status(msg){$("adminStatus").textContent=msg}
-function verificar(r){
-  if(r.error)throw r.error;
-  return r.data;
-}
+function verificar(r){if(r.error)throw r.error;return r.data}
 function criar(tag,texto){
   const e=document.createElement(tag);
   if(texto!==undefined)e.textContent=texto;
   return e;
 }
-function irProdutos(){
-  $("catalogo").scrollIntoView({behavior:"smooth"});
+function irProdutos(){$("catalogo").scrollIntoView({behavior:"smooth"})}
+function irProdutosComMensagem(){
+  mostrarToast("Jesus te ama — conferindo o catálogo.");
+  irProdutos();
 }
 function avisarErro(msg){
   $("erroConexao").hidden=false;
   $("erroConexao").textContent=msg;
 }
+function mostrarToast(msg){
+  const el=$("toast");
+  el.textContent=msg;
+  el.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.hidden=true},3600);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    ["fotoModal","loginModal","adminModal","carrinhoModal","pixModal"].forEach(fechar);
+  }
+});
+document.querySelectorAll(".modal").forEach(modal=>{
+  modal.addEventListener("click",e=>{
+    if(e.target===modal)modal.style.display="none";
+  });
+});
+
+// ZOOM
+function abrirZoom(produto){
+  $("zoomTitulo").textContent=produto.nome;
+  $("zoomImagem").src=produto.foto;
+  $("zoomImagem").alt=produto.nome;
+  $("zoomDescricao").textContent=(produto.descricao?produto.descricao+" — ":"")+dinheiro(produto.preco);
+  abrir("fotoModal");
+}
 
 // CARREGAMENTO
-
 async function carregarLoja(){
-  if(!db)return;
+  if(!db){
+    renderizarTudo();
+    return;
+  }
 
   const resultados=await Promise.allSettled([
-    (async()=>verificar(
-      await db.from("produtos").select("*").order("criado_em")
-    ))(),
-    (async()=>verificar(
-      await db.from("configuracoes").select("chave,valor")
-    ))()
+    (async()=>verificar(await db.from("produtos").select("*").order("criado_em")))(),
+    (async()=>verificar(await db.from("configuracoes").select("chave,valor")))()
   ]);
 
   let erros=[];
 
-  if(resultados[0].status==="fulfilled"){
-    produtos=resultados[0].value||[];
-  }else{
+  if(resultados[0].status==="fulfilled" && Array.isArray(resultados[0].value) && resultados[0].value.length){
+    produtos=resultados[0].value;
+  }else if(resultados[0].status==="rejected"){
     erros.push("Produtos: "+resultados[0].reason.message);
   }
 
@@ -487,15 +569,9 @@ async function carregarLoja(){
   if(resultados[1].status==="fulfilled"){
     fotoDestaque="";
     fretes={...FRETE_PADRAO};
-
     for(const item of resultados[1].value||[]){
       if(item.chave==="categories"&&Array.isArray(item.valor)){
-        categorias=[
-          ...new Set([
-            ...CATEGORIAS_PADRAO,
-            ...item.valor.filter(x=>typeof x==="string")
-          ])
-        ];
+        categorias=[...new Set([...CATEGORIAS_PADRAO,...item.valor.filter(x=>typeof x==="string")])];
       }
       if(item.chave==="hero"&&typeof item.valor==="string"){
         fotoDestaque=item.valor;
@@ -508,71 +584,65 @@ async function carregarLoja(){
     erros.push("Configurações: "+resultados[1].reason.message);
   }
 
-  categorias=[
-    ...new Set([
-      ...categorias,
-      ...produtos.map(p=>p.categoria).filter(Boolean)
-    ])
-  ];
+  categorias=[...new Set([...categorias,...produtos.map(p=>p.categoria).filter(Boolean)])];
+  renderizarTudo();
 
+  if(erros.length){
+    avisarErro("Prévia operando com catálogo de demonstração (Supabase: "+erros.join(" | ")+").");
+  }else{
+    $("erroConexao").hidden=true;
+  }
+}
+
+function renderizarTudo(){
   mostrarFotoPrincipal();
   mostrarCategorias();
   mostrarProdutos();
   mostrarAdmin();
   preencherFrete();
   atualizarCarrinho();
-
-  if(erros.length){
-    avisarErro(
-      "Verifique as permissões no Supabase: "+erros.join(" | ")
-    );
-  }else{
-    $("erroConexao").hidden=true;
-  }
 }
 
 // FOTO PRINCIPAL
-
 function mostrarFotoPrincipal(){
   const area=$("fotoPrincipal");
+  if(!fotoDestaque)return;
   area.replaceChildren();
-
   const imagem=criar("img");
-  imagem.src=fotoDestaque||"capa-atelie.png";
+  imagem.src=fotoDestaque;
   imagem.alt="Novelos e agulhas de crochê";
-
   imagem.onerror=()=>{
-    if(fotoDestaque){
-      fotoDestaque="";
-      imagem.src="capa-atelie.png";
-    }else{
-      area.textContent="Ateliê Nély Crochê";
-    }
+    fotoDestaque="";
+    area.innerHTML=`<svg viewBox="0 0 1200 675" role="img" aria-label="Ateliê Nély Crochê"><rect width="1200" height="675" fill="#e4eeea"/><text x="600" y="340" text-anchor="middle" fill="#245b55" font-family="Georgia,serif" font-style="italic" font-size="60">Ateliê Nély Crochê</text></svg>`;
   };
-
   area.append(imagem);
 }
 
 // CATEGORIAS
-
 function mostrarCategorias(){
   const menu=$("menuCategorias");
   const lista=$("listaCategorias");
+  const datalist=$("sugestoesCategorias");
   menu.replaceChildren();
   lista.replaceChildren();
+  datalist.replaceChildren();
 
   categorias.forEach((categoria,indice)=>{
+    const op=document.createElement("option");
+    op.value=categoria;
+    datalist.append(op);
+
     const botao=criar("button",categoria);
-    botao.onclick=()=>{
-      $("cat-"+indice)?.scrollIntoView({behavior:"smooth"});
-    };
+    botao.type="button";
+    botao.onclick=()=>$("cat-"+indice)?.scrollIntoView({behavior:"smooth"});
     menu.append(botao);
 
     const linha=criar("div");
     linha.className="linha";
-    linha.append(criar("span",categoria+" "));
+    linha.append(criar("span",categoria));
 
     const excluir=criar("button","Excluir");
+    excluir.type="button";
     excluir.className="secundario";
     excluir.onclick=()=>excluirCategoria(categoria);
     linha.append(excluir);
@@ -581,27 +651,22 @@ function mostrarCategorias(){
 }
 
 async function salvarConfiguracao(chave,valor){
-  verificar(
-    await db.from("configuracoes")
-      .upsert({chave,valor},{onConflict:"chave"})
-  );
+  if(!db||modoDemoAuth)return;
+  verificar(await db.from("configuracoes").upsert({chave,valor},{onConflict:"chave"}));
 }
 
 async function adicionarCategoria(){
   const nome=$("novaCategoria").value.trim();
   if(!nome)return;
-
-  if(categorias.some(
-    c=>c.toLocaleLowerCase("pt-BR")===nome.toLocaleLowerCase("pt-BR")
-  )){
+  if(categorias.some(c=>c.toLocaleLowerCase("pt-BR")===nome.toLocaleLowerCase("pt-BR"))){
     status("Essa categoria já existe.");
     return;
   }
-
   try{
-    await salvarConfiguracao("categories",[...categorias,nome]);
+    categorias=[...categorias,nome];
+    await salvarConfiguracao("categories",categorias);
     $("novaCategoria").value="";
-    await carregarLoja();
+    renderizarTudo();
     status("Categoria criada!");
   }catch(e){
     status("Erro: "+e.message);
@@ -617,13 +682,10 @@ async function excluirCategoria(nome){
     status("Mova ou exclua os produtos dessa categoria primeiro.");
     return;
   }
-  if(!confirm("Excluir categoria "+nome+"?"))return;
-
   try{
-    await salvarConfiguracao(
-      "categories",categorias.filter(c=>c!==nome)
-    );
-    await carregarLoja();
+    categorias=categorias.filter(c=>c!==nome);
+    await salvarConfiguracao("categories",categorias);
+    renderizarTudo();
     status("Categoria excluída.");
   }catch(e){
     status(e.message);
@@ -631,7 +693,6 @@ async function excluirCategoria(nome){
 }
 
 // PRODUTOS
-
 function mostrarProdutos(){
   const catalogo=$("catalogo");
   catalogo.replaceChildren();
@@ -651,11 +712,13 @@ function mostrarProdutos(){
       const card=criar("article");
       card.className="produto";
 
-      if(produto.foto&&/^https:\/\//.test(produto.foto)){
+      if(produto.foto&&/^(https:\/\/|data:image\/)/.test(produto.foto)){
         const img=criar("img");
         img.src=produto.foto;
         img.alt=produto.nome;
         img.loading="lazy";
+        img.title="Clique para ampliar";
+        img.onclick=()=>abrirZoom(produto);
         img.onerror=()=>{
           const vazio=criar("div","Foto indisponível");
           vazio.className="sem-foto";
@@ -675,15 +738,11 @@ function mostrarProdutos(){
       preco.className="preco";
 
       const pegar=criar("button","Pegar");
+      pegar.type="button";
       pegar.className="botao";
       pegar.onclick=()=>adicionarCarrinho(produto);
 
-      info.append(
-        criar("h3",produto.nome),
-        criar("p",produto.descricao||""),
-        preco,pegar
-      );
-
+      info.append(criar("h3",produto.nome),criar("p",produto.descricao||""),preco,pegar);
       card.append(info);
       lista.append(card);
     });
@@ -697,14 +756,16 @@ function mostrarProdutos(){
   });
 }
 
-// LOGIN
-
+// LOGIN & ADMIN
 async function abrirAdmin(){
-  if(!db){
-    alert("Supabase indisponível.");
+  if(modoDemoAuth){
+    abrir("adminModal");
     return;
   }
-
+  if(!db){
+    abrir("loginModal");
+    return;
+  }
   try{
     const r=await db.auth.getUser();
     if(r.data.user?.id===ADMIN_UID){
@@ -719,20 +780,26 @@ async function abrirAdmin(){
 
 $("loginForm").onsubmit=async evento=>{
   evento.preventDefault();
+  const email=$("emailAdmin").value.trim();
+  const password=$("senhaAdmin").value;
   $("loginStatus").textContent="Entrando...";
 
-  try{
-    const r=await db.auth.signInWithPassword({
-      email:$("emailAdmin").value.trim(),
-      password:$("senhaAdmin").value
-    });
-    verificar(r);
+  if(email==="demo@atelie.local" && password==="demo123"){
+    modoDemoAuth=true;
+    $("loginStatus").textContent="";
+    fechar("loginModal");
+    abrir("adminModal");
+    status("Modo demonstração ativo (alterações locais na prévia).");
+    return;
+  }
 
+  try{
+    const r=await db.auth.signInWithPassword({email,password});
+    verificar(r);
     if(r.data.user?.id!==ADMIN_UID){
       await db.auth.signOut();
       throw Error("Usuário sem permissão.");
     }
-
     $("senhaAdmin").value="";
     $("loginStatus").textContent="";
     fechar("loginModal");
@@ -743,36 +810,36 @@ $("loginForm").onsubmit=async evento=>{
 };
 
 async function sairAdmin(){
-  await db.auth.signOut();
+  modoDemoAuth=false;
+  if(db){
+    try{await db.auth.signOut()}catch{}
+  }
   fechar("adminModal");
 }
 
-// FOTOS
+function lerArquivoDataUrl(arquivo){
+  return new Promise((resolve,reject)=>{
+    const leitor=new FileReader();
+    leitor.onload=()=>resolve(leitor.result);
+    leitor.onerror=()=>reject(Error("Falha ao ler o arquivo."));
+    leitor.readAsDataURL(arquivo);
+  });
+}
 
 async function enviarFoto(arquivo){
   if(!arquivo)throw Error("Escolha uma foto.");
-
   const tipos=["image/jpeg","image/png","image/webp"];
-  if(!tipos.includes(arquivo.type)){
-    throw Error("Use JPG, PNG ou WEBP.");
-  }
-  if(arquivo.size>5*1024*1024){
-    throw Error("A foto deve ter até 5 MB.");
+  if(!tipos.includes(arquivo.type))throw Error("Use JPG, PNG ou WEBP.");
+  if(arquivo.size>5*1024*1024)throw Error("A foto deve ter até 5 MB.");
+
+  if(!db||modoDemoAuth){
+    return await lerArquivoDataUrl(arquivo);
   }
 
-  const ext=arquivo.type==="image/png"?"png":
-    arquivo.type==="image/webp"?"webp":"jpg";
-
+  const ext=arquivo.type==="image/png"?"png":arquivo.type==="image/webp"?"webp":"jpg";
   const caminho="catalogo/"+crypto.randomUUID()+"."+ext;
-
-  verificar(
-    await db.storage.from(BUCKET).upload(caminho,arquivo,{
-      contentType:arquivo.type,upsert:false
-    })
-  );
-
-  return db.storage.from(BUCKET)
-    .getPublicUrl(caminho).data.publicUrl;
+  verificar(await db.storage.from(BUCKET).upload(caminho,arquivo,{contentType:arquivo.type,upsert:false}));
+  return db.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
 }
 
 async function salvarFotoPrincipal(){
@@ -789,7 +856,6 @@ async function salvarFotoPrincipal(){
 }
 
 async function removerFotoPrincipal(){
-  if(!confirm("Voltar para a capa padrão?"))return;
   try{
     await salvarConfiguracao("hero","");
     fotoDestaque="";
@@ -800,25 +866,15 @@ async function removerFotoPrincipal(){
   }
 }
 
-// CADASTRO DE PRODUTOS
-
 $("formProduto").onsubmit=async evento=>{
   evento.preventDefault();
-
   try{
     status("Salvando produto...");
-
-    const id=$("produtoId").value||
-      "p_"+crypto.randomUUID();
-
+    const id=$("produtoId").value||"p_"+crypto.randomUUID();
     const digitada=$("categoriaProduto").value.trim();
     if(!digitada)throw Error("Digite uma categoria.");
 
-    const existente=categorias.find(
-      c=>c.toLocaleLowerCase("pt-BR")===
-         digitada.toLocaleLowerCase("pt-BR")
-    );
-
+    const existente=categorias.find(c=>c.toLocaleLowerCase("pt-BR")===digitada.toLocaleLowerCase("pt-BR"));
     const categoria=existente||digitada;
     const anterior=produtos.find(p=>p.id===id);
 
@@ -835,33 +891,26 @@ $("formProduto").onsubmit=async evento=>{
       foto
     };
 
-    if(
-      !produto.nome||!produto.descricao||
-      !Number.isFinite(produto.preco)||
-      produto.preco<=0
-    ){
+    if(!produto.nome||!produto.descricao||!Number.isFinite(produto.preco)||produto.preco<=0){
       throw Error("Preencha os dados corretamente.");
     }
 
-    verificar(
-      await db.from("produtos")
-        .upsert(produto,{onConflict:"id"})
-    );
+    if(db&&!modoDemoAuth){
+      verificar(await db.from("produtos").upsert(produto,{onConflict:"id"}));
+    }
+
+    const idx=produtos.findIndex(p=>p.id===id);
+    if(idx>=0)produtos[idx]=produto;
+    else produtos.push(produto);
 
     if(!existente){
-      try{
-        await salvarConfiguracao(
-          "categories",[...categorias,categoria]
-        );
-      }catch(e){
-        console.warn("Categoria salva no produto:",e);
-      }
+      categorias=[...categorias,categoria];
+      await salvarConfiguracao("categories",categorias);
     }
 
     limparProduto();
-    await carregarLoja();
-    status("Produto publicado para todos!");
-
+    renderizarTudo();
+    status("Produto salvo!");
   }catch(e){
     status("Erro: "+e.message);
   }
@@ -879,12 +928,13 @@ function mostrarAdmin(){
   produtos.forEach(produto=>{
     const linha=criar("div");
     linha.className="linha";
+    const nome=criar("span",produto.nome+" - "+dinheiro(produto.preco));
 
-    const nome=criar(
-      "p",produto.nome+" - "+dinheiro(produto.preco)
-    );
+    const acoes=criar("div");
+    acoes.className="acoes";
 
     const editar=criar("button","Editar");
+    editar.type="button";
     editar.className="secundario";
     editar.onclick=()=>{
       $("produtoId").value=produto.id;
@@ -897,41 +947,44 @@ function mostrarAdmin(){
     };
 
     const excluir=criar("button","Excluir");
+    excluir.type="button";
     excluir.className="secundario";
     excluir.onclick=async()=>{
-      if(!confirm("Excluir "+produto.nome+"?"))return;
       try{
-        verificar(
-          await db.from("produtos")
-            .delete().eq("id",produto.id)
-        );
+        if(db&&!modoDemoAuth){
+          verificar(await db.from("produtos").delete().eq("id",produto.id));
+        }
+        produtos=produtos.filter(p=>p.id!==produto.id);
         carrinho=carrinho.filter(p=>p.id!==produto.id);
-        await carregarLoja();
+        renderizarTudo();
         status("Produto excluído.");
       }catch(e){
         status(e.message);
       }
     };
 
-    linha.append(nome,editar,excluir);
+    acoes.append(editar,excluir);
+    linha.append(nome,acoes);
     lista.append(linha);
   });
 }
 
 function exportarCatalogo(){
-  const blob=new Blob([JSON.stringify(produtos,null,2)],{
-    type:"application/json"
-  });
+  const backup={
+    exportado_em:new Date().toISOString(),
+    fotoDestaque,categorias,fretes,produtos
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=criar("a");
   a.href=url;
-  a.download="catalogo-atelie-nely.json";
+  a.download="backup-atelie-nely.json";
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status("Backup JSON exportado.");
 }
 
 // FRETE
-
 function preencherFrete(){
   $("freteAraras").value=fretes.araras;
   $("freteSP").value=fretes.sp;
@@ -944,7 +997,6 @@ function preencherFrete(){
 
 $("formFrete").onsubmit=async evento=>{
   evento.preventDefault();
-
   const novos={
     araras:Number($("freteAraras").value),
     sp:Number($("freteSP").value),
@@ -954,14 +1006,10 @@ $("formFrete").onsubmit=async evento=>{
     other:Number($("freteOutros").value),
     freeMin:Number($("freteGratis").value)
   };
-
-  if(Object.values(novos).some(
-    n=>!Number.isFinite(n)||n<0
-  )){
+  if(Object.values(novos).some(n=>!Number.isFinite(n)||n<0)){
     status("Valores de frete inválidos.");
     return;
   }
-
   try{
     await salvarConfiguracao("shipping",novos);
     fretes=novos;
@@ -973,34 +1021,19 @@ $("formFrete").onsubmit=async evento=>{
 };
 
 function subtotal(){
-  return Math.round(
-    carrinho.reduce(
-      (total,p)=>total+Math.round(p.preco*100)*p.quantidade,
-      0
-    )
-  )/100;
+  return Math.round(carrinho.reduce((total,p)=>total+Math.round(p.preco*100)*p.quantidade,0))/100;
 }
 
 function calcularFrete(){
   if($("tipoEntrega").value==="retirada"){
     return {valor:0,descricao:"Retirada no Ateliê"};
   }
-
   const uf=$("estado").value;
-  const cidade=$("cidade").value.trim()
-    .toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"");
-
-  if(!uf){
-    return {valor:0,descricao:"Informe o estado",pendente:true};
-  }
-
-  if(fretes.freeMin>0&&subtotal()>=fretes.freeMin){
-    return {valor:0,descricao:"Frete grátis"};
-  }
+  const cidade=$("cidade").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(!uf)return {valor:0,descricao:"Informe o estado",pendente:true};
+  if(fretes.freeMin>0&&subtotal()>=fretes.freeMin)return {valor:0,descricao:"Frete grátis"};
 
   let valor=fretes.other;
-
   if(uf==="SP"&&cidade==="araras")valor=fretes.araras;
   else if(uf==="SP")valor=fretes.sp;
   else if(uf==="RJ")valor=fretes.rj;
@@ -1014,85 +1047,57 @@ function mostrarResumoFrete(){
   const frete=calcularFrete();
   $("resumoFrete").textContent=
     "Subtotal: "+dinheiro(subtotal())+
-    "\n"+frete.descricao+": "+
-    (frete.pendente?"A calcular":dinheiro(frete.valor))+
+    "\n"+frete.descricao+": "+(frete.pendente?"A calcular":dinheiro(frete.valor))+
     "\nTotal estimado: "+dinheiro(subtotal()+frete.valor);
 }
 
 $("tipoEntrega").onchange=()=>{
-  $("camposEndereco").style.display=
-    $("tipoEntrega").value==="retirada"?"none":"block";
+  $("camposEndereco").style.display=$("tipoEntrega").value==="retirada"?"none":"block";
   mostrarResumoFrete();
 };
 $("cidade").oninput=mostrarResumoFrete;
 $("estado").onchange=mostrarResumoFrete;
 
-const estados=
-  "AC AL AP AM BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
-  .split(" ");
-
-estados.forEach(uf=>{
+"AC AL AP AM BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split(" ").forEach(uf=>{
   const o=criar("option",uf);
   o.value=uf;
   $("estado").append(o);
 });
 
-// CEP
-
 $("cep").oninput=async()=>{
   const digitos=$("cep").value.replace(/\D/g,"").slice(0,8);
-
-  $("cep").value=digitos.length>5
-    ?digitos.slice(0,5)+"-"+digitos.slice(5)
-    :digitos;
-
+  $("cep").value=digitos.length>5?digitos.slice(0,5)+"-"+digitos.slice(5):digitos;
   if(digitos.length!==8)return;
-
   $("cepStatus").textContent="Buscando CEP...";
-
   try{
-    const resposta=await fetch(
-      "https://viacep.com.br/ws/"+digitos+"/json/"
-    );
+    const resposta=await fetch("https://viacep.com.br/ws/"+digitos+"/json/");
     if(!resposta.ok)throw Error("Falha na consulta");
-
     const dados=await resposta.json();
     if(dados.erro)throw Error("CEP não encontrado");
-
     $("rua").value=dados.logradouro||"";
     $("bairro").value=dados.bairro||"";
     $("cidade").value=dados.localidade||"";
     $("estado").value=dados.uf||"";
-
     $("cepStatus").textContent="Endereço encontrado!";
     mostrarResumoFrete();
   }catch{
-    $("cepStatus").textContent=
-      "Não foi possível consultar o CEP. Preencha manualmente.";
+    $("cepStatus").textContent="Não foi possível consultar o CEP. Preencha manualmente.";
   }
 };
 
 // CARRINHO
-
 function adicionarCarrinho(produto){
   const item=carrinho.find(p=>p.id===produto.id);
-
   if(item)item.quantidade++;
   else carrinho.push({...produto,quantidade:1});
-
   atualizarCarrinho();
+  mostrarToast(produto.nome+" adicionado ao carrinho.");
 }
 
 function atualizarCarrinho(){
-  const quantidade=carrinho.reduce(
-    (total,p)=>total+p.quantidade,0
-  );
-
-  $("totalCarrinho").textContent=
-    quantidade+" itens - "+dinheiro(subtotal());
-
-  $("valorTotal").textContent=
-    "Subtotal: "+dinheiro(subtotal());
+  const quantidade=carrinho.reduce((total,p)=>total+p.quantidade,0);
+  $("totalCarrinho").textContent=quantidade+" itens - "+dinheiro(subtotal());
+  $("valorTotal").textContent="Subtotal: "+dinheiro(subtotal());
 
   const lista=$("itensCarrinho");
   lista.replaceChildren();
@@ -1104,31 +1109,28 @@ function atualizarCarrinho(){
   carrinho.forEach(item=>{
     const linha=criar("div");
     linha.className="linha";
+    const texto=criar("span",item.quantidade+"x "+item.nome+" - "+dinheiro(item.preco*item.quantidade));
 
-    const texto=criar(
-      "p",item.quantidade+"x "+item.nome+
-      " - "+dinheiro(item.preco*item.quantidade)
-    );
+    const controles=criar("div");
+    controles.className="acoes";
 
     const menos=criar("button","−");
     const mais=criar("button","+");
-
     menos.type=mais.type="button";
+    menos.className=mais.className="secundario";
 
     menos.onclick=()=>{
       item.quantidade--;
-      if(item.quantidade<=0){
-        carrinho=carrinho.filter(p=>p.id!==item.id);
-      }
+      if(item.quantidade<=0)carrinho=carrinho.filter(p=>p.id!==item.id);
       atualizarCarrinho();
     };
-
     mais.onclick=()=>{
       item.quantidade++;
       atualizarCarrinho();
     };
 
-    linha.append(texto,menos,mais);
+    controles.append(menos,mais);
+    linha.append(texto,controles);
     lista.append(linha);
   });
 
@@ -1141,7 +1143,6 @@ function abrirCarrinho(){
 }
 
 // PIX
-
 function tlv(id,valor){
   const texto=String(valor);
   const tamanho=new TextEncoder().encode(texto).length;
@@ -1151,116 +1152,126 @@ function tlv(id,valor){
 
 function crc16(texto){
   let crc=0xffff;
-
   for(const byte of new TextEncoder().encode(texto)){
     crc^=byte<<8;
-
     for(let i=0;i<8;i++){
-      crc=(crc&0x8000)
-        ?((crc<<1)^0x1021)&0xffff
-        :(crc<<1)&0xffff;
+      crc=(crc&0x8000)?((crc<<1)^0x1021)&0xffff:(crc<<1)&0xffff;
     }
   }
-
   return crc.toString(16).toUpperCase().padStart(4,"0");
 }
 
 function gerarPix(valor){
-  const conta=
-    tlv("00","br.gov.bcb.pix")+
-    tlv("01",PIX_CHAVE);
-
+  const conta=tlv("00","br.gov.bcb.pix")+tlv("01",PIX_CHAVE);
   const base=
-    tlv("00","01")+
-    tlv("26",conta)+
-    tlv("52","0000")+
-    tlv("53","986")+
-    tlv("54",valor.toFixed(2))+
-    tlv("58","BR")+
-    tlv("59",PIX_NOME.slice(0,25))+
-    tlv("60",PIX_CIDADE.slice(0,15))+
-    tlv("62",tlv("05","***"))+
-    "6304";
-
+    tlv("00","01")+tlv("26",conta)+tlv("52","0000")+tlv("53","986")+
+    tlv("54",valor.toFixed(2))+tlv("58","BR")+tlv("59",PIX_NOME.slice(0,25))+
+    tlv("60",PIX_CIDADE.slice(0,15))+tlv("62",tlv("05","***"))+"6304";
   return base+crc16(base);
 }
 
-// FINALIZAR PEDIDO
+function resetarFluxoPix(){
+  pixCopiado=false;
+  comprovanteArquivo=null;
+  $("comprovantePix").value="";
+  $("comprovantePix").disabled=true;
+  $("previewComprovante").hidden=true;
+  $("previewComprovante").removeAttribute("src");
+  $("nomeComprovante").textContent="";
+  $("btnFinalizarPedido").disabled=true;
+  $("avisoFinalizar").textContent="Copie o código Pix e anexe o comprovante para liberar o botão Finalizar pedido.";
+}
+
+function atualizarBotaoFinalizar(){
+  const pronto=pixCopiado&&Boolean(comprovanteArquivo);
+  $("btnFinalizarPedido").disabled=!pronto;
+  if(!pixCopiado){
+    $("avisoFinalizar").textContent="Passo 1: copie o código Pix para liberar o envio do comprovante.";
+  }else if(!comprovanteArquivo){
+    $("avisoFinalizar").textContent="Passo 2: anexe o comprovante do Pix para liberar o botão Finalizar pedido.";
+  }else{
+    $("avisoFinalizar").textContent="Tudo pronto! Clique em Finalizar pedido para enviar ao WhatsApp.";
+  }
+}
+
+$("comprovantePix").onchange=()=>{
+  const arquivo=$("comprovantePix").files[0];
+  if(!arquivo){
+    comprovanteArquivo=null;
+    $("previewComprovante").hidden=true;
+    $("nomeComprovante").textContent="";
+    atualizarBotaoFinalizar();
+    return;
+  }
+  const tiposPermitidos=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!tiposPermitidos.includes(arquivo.type)){
+    mostrarToast("Use JPG, PNG, WEBP ou PDF para o comprovante.");
+    $("comprovantePix").value="";
+    comprovanteArquivo=null;
+    atualizarBotaoFinalizar();
+    return;
+  }
+  if(arquivo.size>8*1024*1024){
+    mostrarToast("O comprovante deve ter até 8 MB.");
+    $("comprovantePix").value="";
+    comprovanteArquivo=null;
+    atualizarBotaoFinalizar();
+    return;
+  }
+  comprovanteArquivo=arquivo;
+  $("nomeComprovante").textContent="Comprovante anexado: "+arquivo.name;
+
+  if(arquivo.type.startsWith("image/")){
+    const leitor=new FileReader();
+    leitor.onload=()=>{
+      $("previewComprovante").src=leitor.result;
+      $("previewComprovante").hidden=false;
+    };
+    leitor.readAsDataURL(arquivo);
+  }else{
+    $("previewComprovante").hidden=true;
+    $("previewComprovante").removeAttribute("src");
+  }
+  atualizarBotaoFinalizar();
+};
 
 $("formPedido").onsubmit=evento=>{
   evento.preventDefault();
-
-  if(!carrinho.length){
-    alert("Adicione produtos ao carrinho.");
-    return;
-  }
+  if(!carrinho.length){mostrarToast("Adicione produtos ao carrinho.");return}
 
   const nome=$("nomeCliente").value.trim();
   const telefone=$("telefoneCliente").value.trim();
-
-  if(!nome||!telefone){
-    alert("Informe nome e WhatsApp.");
-    return;
-  }
+  if(!nome||!telefone){mostrarToast("Informe nome e WhatsApp.");return}
 
   const retirada=$("tipoEntrega").value==="retirada";
-
   if(!retirada&&(
     $("cep").value.replace(/\D/g,"").length!==8||
-    !$("rua").value.trim()||
-    !$("numero").value.trim()||
-    !$("bairro").value.trim()||
-    !$("cidade").value.trim()||
-    !$("estado").value
+    !$("rua").value.trim()||!$("numero").value.trim()||
+    !$("bairro").value.trim()||!$("cidade").value.trim()||!$("estado").value
   )){
-    alert("Preencha o endereço completo.");
+    mostrarToast("Preencha o endereço completo.");
     return;
   }
 
   const frete=calcularFrete();
-  if(frete.pendente){
-    alert("Informe o estado para calcular o frete.");
-    return;
-  }
+  if(frete.pendente){mostrarToast("Informe o estado para calcular o frete.");return}
 
-  const total=Math.round(
-    (subtotal()+frete.valor)*100
-  )/100;
-
+  const total=Math.round((subtotal()+frete.valor)*100)/100;
   const endereco=retirada
     ?"Retirada no Ateliê em Araras/SP"
-    :[
-      $("rua").value+", "+$("numero").value,
-      $("complemento").value,
-      $("bairro").value,
-      $("cidade").value+"/"+$("estado").value,
-      "CEP "+$("cep").value
-    ].filter(Boolean).join(", ");
+    :[$("rua").value+", "+$("numero").value,$("complemento").value,$("bairro").value,$("cidade").value+"/"+$("estado").value,"CEP "+$("cep").value].filter(Boolean).join(", ");
 
   const resumo=[
-    "Ateliê Nély Crochê",
-    "Cliente: "+nome,
-    "WhatsApp: "+telefone,
-    "Entrega: "+endereco,
-    "",
-    ...carrinho.map(p=>
-      p.quantidade+"x "+p.nome+
-      " - "+dinheiro(p.preco*p.quantidade)
-    ),
-    "",
-    "Subtotal: "+dinheiro(subtotal()),
-    frete.descricao+": "+dinheiro(frete.valor),
-    "Total estimado: "+dinheiro(total)
+    "Ateliê Nély Crochê","Cliente: "+nome,"WhatsApp: "+telefone,"Entrega: "+endereco,"",
+    ...carrinho.map(p=>p.quantidade+"x "+p.nome+" - "+dinheiro(p.preco*p.quantidade)),
+    "","Subtotal: "+dinheiro(subtotal()),frete.descricao+": "+dinheiro(frete.valor),"Total estimado: "+dinheiro(total)
   ].join("\n");
 
   let codigo;
+  try{codigo=gerarPix(total)}catch(e){mostrarToast("Erro ao gerar Pix: "+e.message);return}
 
-  try{
-    codigo=gerarPix(total);
-  }catch(e){
-    alert("Erro ao gerar Pix: "+e.message);
-    return;
-  }
+  pedidoAtual={resumo,total};
+  resetarFluxoPix();
 
   $("resumoPedido").textContent=resumo;
   $("codigoPix").value=codigo;
@@ -1268,28 +1279,12 @@ $("formPedido").onsubmit=evento=>{
 
   const area=$("qr");
   area.replaceChildren();
-
   if(typeof QRCode==="function"){
-    try{
-      new QRCode(area,{
-        text:codigo,width:200,height:200,
-        correctLevel:QRCode.CorrectLevel.M
-      });
-    }catch{
-      area.textContent="Use o Pix Copia e Cola.";
-    }
+    try{new QRCode(area,{text:codigo,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}
+    catch{area.textContent="Use o Pix Copia e Cola."}
   }else{
     area.textContent="QR Code indisponível. Use o Pix Copia e Cola.";
   }
-
-  const mensagem=
-    "Olá! Gostaria de confirmar meu pedido:\n\n"+
-    resumo+
-    "\n\nAguardo confirmação de disponibilidade, frete e pagamento.";
-
-  $("enviarWhatsapp").href=
-    "https://wa.me/"+WHATSAPP+
-    "?text="+encodeURIComponent(mensagem);
 
   fechar("carrinhoModal");
   abrir("pixModal");
@@ -1298,60 +1293,74 @@ $("formPedido").onsubmit=evento=>{
 
 async function copiarPix(){
   const campo=$("codigoPix");
-
   try{
     await navigator.clipboard.writeText(campo.value);
-    $("statusPix").textContent="Código Pix copiado!";
+    $("statusPix").textContent="Código Pix copiado! Agora anexe o comprovante.";
   }catch{
     campo.focus();
     campo.select();
-    $("statusPix").textContent="Selecione e copie manualmente.";
+    try{document.execCommand("copy")}catch{}
+    $("statusPix").textContent="Código Pix selecionado/copiado. Depois anexe o comprovante.";
   }
+  pixCopiado=true;
+  $("comprovantePix").disabled=false;
+  atualizarBotaoFinalizar();
 }
 
-// TEMPORIZADOR
+function finalizarPedidoWhatsApp(){
+  if(!pedidoAtual||!pixCopiado||!comprovanteArquivo){
+    mostrarToast("Copie o Pix e anexe o comprovante antes de finalizar.");
+    return;
+  }
+  const mensagem=
+    "Olá! Gostaria de finalizar meu pedido:\n\n"+
+    pedidoAtual.resumo+
+    "\nComprovante anexado: "+comprovanteArquivo.name+
+    "\n(Vou enviar o arquivo do comprovante nesta conversa.)";
+
+  const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(mensagem);
+  window.open(url,"_blank","noopener");
+
+  carrinho=[];
+  atualizarCarrinho();
+  $("formPedido").reset();
+  pedidoAtual=null;
+  resetarFluxoPix();
+  $("statusPix").textContent="Pedido finalizado e enviado para o WhatsApp! Lembre-se de anexar o arquivo na conversa.";
+  mostrarToast("Pedido finalizado!");
+}
 
 function iniciarTemporizador(){
   if(intervaloPix)clearInterval(intervaloPix);
-
   const prazo=Date.now()+5*60*60*1000;
-
   function atualizar(){
-    const restante=Math.max(
-      0,Math.floor((prazo-Date.now())/1000)
-    );
-
+    const restante=Math.max(0,Math.floor((prazo-Date.now())/1000));
     const h=String(Math.floor(restante/3600)).padStart(2,"0");
     const m=String(Math.floor((restante%3600)/60)).padStart(2,"0");
     const s=String(restante%60).padStart(2,"0");
-
     $("temporizador").textContent=h+":"+m+":"+s;
-
     if(restante===0){
       clearInterval(intervaloPix);
       intervaloPix=null;
-      $("statusPix").textContent=
-        "Prazo informativo encerrado. Confirme pelo WhatsApp.";
+      $("statusPix").textContent="Prazo informativo encerrado. Confirme pelo WhatsApp.";
     }
   }
-
   atualizar();
   intervaloPix=setInterval(atualizar,1000);
 }
 
 // INICIALIZAÇÃO
+renderizarTudo();
 
-mostrarFotoPrincipal();
-mostrarCategorias();
-atualizarCarrinho();
-
-if(!window.supabase){
-  avisarErro("Não foi possível carregar a biblioteca Supabase.");
+if(window.supabase){
+  try{
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    carregarLoja();
+  }catch{
+    avisarErro("Prévia em modo demonstração local.");
+  }
 }else{
-  db=window.supabase.createClient(
-    SUPABASE_URL,SUPABASE_KEY
-  );
-  carregarLoja();
+  avisarErro("Prévia em modo demonstração local.");
 }
 </script>
 </body>
