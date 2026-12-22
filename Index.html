@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ateliê Nély Crochê | Feito à mão</title>
-<meta name="description" content="Peças artesanais de crochê feitas com carinho em Araras/SP.">
+<meta name="description" content="Peças de crochê artesanais feitas com carinho em Araras/SP.">
 
 <style>
 :root{
@@ -23,7 +23,7 @@ body{
   font:15px Arial,sans-serif;
   padding-bottom:85px;
 }
-button,input,select,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{
   border:0;
   border-radius:25px;
@@ -31,15 +31,15 @@ button{
   font-weight:bold;
   cursor:pointer;
 }
-button:focus-visible,input:focus-visible,
-select:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--salmao);
-}
 .botao{background:var(--escuro);color:white}
 .secundario{
   background:white;
   color:var(--escuro);
   border:1px solid #c5dddd;
+}
+button:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+  outline:3px solid var(--salmao);
 }
 header{
   background:var(--rosa);
@@ -66,11 +66,16 @@ header{
   background:#eaf7f6;
   color:var(--escuro);
 }
-.hero{padding:25px 15px;text-align:center}
+.hero{
+  padding:25px 15px;
+  text-align:center;
+}
 .hero img{
+  display:block;
   width:100%;
   max-width:650px;
-  height:260px;
+  height:270px;
+  margin:auto;
   object-fit:cover;
   border-radius:20px;
 }
@@ -86,16 +91,43 @@ header{
   background:linear-gradient(#e7f3f0,#f2e6db);
   border-radius:20px;
   padding:90px 10px;
+  max-width:650px;
+  margin:auto;
   color:var(--escuro);
   font:italic 28px Georgia,serif;
 }
+
+/* FAIXA ROSA ANIMADA */
+
 .faixa{
   background:var(--salmao);
   color:white;
-  text-align:center;
-  padding:13px;
-  font-weight:bold;
+  overflow:hidden;
+  padding:13px 0;
+  width:100%;
 }
+.faixa-rolante{
+  display:flex;
+  width:max-content;
+  animation:passarFaixa 20s linear infinite;
+}
+.faixa-rolante span{
+  flex-shrink:0;
+  white-space:nowrap;
+  padding-right:40px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+@keyframes passarFaixa{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .faixa-rolante{animation:none}
+}
+
+/* CATÁLOGO */
+
 .categoria{padding:25px 15px}
 .categoria:nth-child(odd){background:var(--verde)}
 .categoria h2{
@@ -161,6 +193,9 @@ footer a{
   background:white;
   color:var(--escuro);
 }
+
+/* JANELAS */
+
 .modal{
   display:none;
   position:fixed;
@@ -251,7 +286,9 @@ label{
 <nav class="categorias" id="menuCategorias"></nav>
 
 <section class="hero">
-  <div id="fotoPrincipal"></div>
+  <div id="fotoPrincipal">
+    <div class="foto-padrao">Ateliê Nély Crochê</div>
+  </div>
 
   <h1>CATÁLOGO<br>DE PRODUTOS</h1>
 
@@ -262,8 +299,17 @@ label{
   <p>Jesus te ama</p>
 </section>
 
+<!-- FAIXA ROLANTE -->
+
 <div class="faixa">
-  ✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿
+  <div class="faixa-rolante">
+    <span>
+      ✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿ ATELIÊ NÉLY CROCHÊ ✿
+    </span>
+    <span aria-hidden="true">
+      ✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿ ATELIÊ NÉLY CROCHÊ ✿
+    </span>
+  </div>
 </div>
 
 <main id="catalogo">
@@ -319,7 +365,7 @@ label{
 </div>
 </div>
 
-<!-- GERENCIAMENTO -->
+<!-- ADMINISTRAÇÃO -->
 
 <div class="modal" id="adminModal">
 <div class="caixa">
@@ -342,7 +388,7 @@ label{
 
 <div class="acoes">
   <button class="botao" onclick="salvarFotoPrincipal()">
-    Salvar foto
+    Salvar foto principal
   </button>
   <button class="secundario" onclick="removerFotoPrincipal()">
     Remover foto
@@ -372,15 +418,12 @@ label{
   <input id="nomeProduto" required maxlength="100">
 </label>
 
-<!-- CAMPO LIVRE PARA ESCREVER -->
-
 <label>Categoria
-  <input
-    id="categoriaProduto"
-    type="text"
-    placeholder="Digite a categoria. Ex.: Tapete"
-    maxlength="60"
-    required>
+  <input id="categoriaProduto"
+         type="text"
+         placeholder="Digite a categoria. Ex.: Tapete"
+         maxlength="60"
+         required>
 </label>
 
 <label>Descrição
@@ -412,44 +455,44 @@ label{
 <h3>Configuração do frete</h3>
 
 <form id="formFrete">
-  <label>Araras/SP
-    <input id="freteAraras" type="number" min="0"
-           step="0.01" required>
-  </label>
 
-  <label>Demais cidades de SP
-    <input id="freteSP" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>Araras/SP
+  <input id="freteAraras" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <label>Rio de Janeiro
-    <input id="freteRJ" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>Demais cidades de SP
+  <input id="freteSP" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <label>Rio Grande do Sul
-    <input id="freteRS" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>Rio de Janeiro
+  <input id="freteRJ" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <label>MG, PR, SC e ES
-    <input id="fretePerto" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>Rio Grande do Sul
+  <input id="freteRS" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <label>Demais estados
-    <input id="freteOutros" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>MG, PR, SC e ES
+  <input id="fretePerto" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <label>Frete grátis a partir de (0 desativa)
-    <input id="freteGratis" type="number" min="0"
-           step="0.01" required>
-  </label>
+<label>Demais estados
+  <input id="freteOutros" type="number" min="0"
+         step="0.01" required>
+</label>
 
-  <button class="botao" type="submit">
-    Salvar frete
-  </button>
+<label>Frete grátis a partir de (0 desativa)
+  <input id="freteGratis" type="number" min="0"
+         step="0.01" required>
+</label>
+
+<button class="botao" type="submit">Salvar frete</button>
+
 </form>
 
 <p class="status" id="adminStatus"></p>
@@ -465,7 +508,6 @@ label{
 <h2>Seu carrinho</h2>
 
 <div id="itensCarrinho"></div>
-
 <h3 id="valorTotal"></h3>
 
 <form id="formPedido">
@@ -494,25 +536,11 @@ label{
 
 <p class="status" id="cepStatus"></p>
 
-<label>Rua
-  <input id="rua">
-</label>
-
-<label>Número
-  <input id="numero">
-</label>
-
-<label>Complemento
-  <input id="complemento">
-</label>
-
-<label>Bairro
-  <input id="bairro">
-</label>
-
-<label>Cidade
-  <input id="cidade">
-</label>
+<label>Rua<input id="rua"></label>
+<label>Número<input id="numero"></label>
+<label>Complemento<input id="complemento"></label>
+<label>Bairro<input id="bairro"></label>
+<label>Cidade<input id="cidade"></label>
 
 <label>Estado
   <select id="estado">
@@ -599,7 +627,7 @@ label{
 <script>
 "use strict";
 
-// CONFIGURAÇÕES
+// CONEXÃO SUPABASE
 
 const SUPABASE_URL =
   "https://mnptqczrvemanydkostq.supabase.co";
@@ -621,6 +649,8 @@ const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+// DADOS PADRÃO
 
 const CATEGORIAS_PADRAO = [
   "Tapetes",
@@ -682,8 +712,31 @@ function irProdutos() {
 }
 
 // CARREGAR LOJA
+// Produtos e configurações são carregados separadamente.
+// Assim, um erro nos produtos não impede a foto principal.
 
 async function carregarLoja() {
+  await Promise.all([
+    carregarProdutos(),
+    carregarConfiguracoes()
+  ]);
+
+  categorias = [
+    ...new Set([
+      ...CATEGORIAS_PADRAO,
+      ...categorias,
+      ...produtos.map(p => p.categoria).filter(Boolean)
+    ])
+  ];
+
+  mostrarCategorias();
+  mostrarProdutos();
+  mostrarAdmin();
+  preencherFrete();
+  atualizarCarrinho();
+}
+
+async function carregarProdutos() {
   try {
     produtos = verificar(
       await db.from("produtos")
@@ -691,64 +744,62 @@ async function carregarLoja() {
         .order("criado_em")
     ) || [];
 
+  } catch (erro) {
+    console.error("Produtos:",erro);
+
+    $("catalogo").textContent =
+      "Erro ao carregar produtos: " + erro.message;
+
+    produtos = [];
+  }
+}
+
+async function carregarConfiguracoes() {
+  try {
+    const dados = verificar(
+      await db.from("configuracoes")
+        .select("chave,valor")
+    ) || [];
+
     categorias = [...CATEGORIAS_PADRAO];
+    fotoDestaque = "";
+    fretes = {...FRETE_PADRAO};
 
-    const resposta = await db.from("configuracoes")
-      .select("chave,valor");
-
-    if (!resposta.error) {
-      for (const item of resposta.data || []) {
-        if (
-          item.chave === "categories" &&
-          Array.isArray(item.valor)
-        ) {
-          categorias = [
-            ...new Set([
-              ...CATEGORIAS_PADRAO,
-              ...item.valor.filter(x => typeof x === "string")
-            ])
-          ];
-        }
-
-        if (
-          item.chave === "hero" &&
-          typeof item.valor === "string"
-        ) {
-          fotoDestaque = item.valor;
-        }
-
-        if (
-          item.chave === "shipping" &&
-          item.valor &&
-          typeof item.valor === "object"
-        ) {
-          fretes = {...FRETE_PADRAO,...item.valor};
-        }
+    for (const item of dados) {
+      if (
+        item.chave === "categories" &&
+        Array.isArray(item.valor)
+      ) {
+        categorias = [
+          ...new Set([
+            ...CATEGORIAS_PADRAO,
+            ...item.valor.filter(x => typeof x === "string")
+          ])
+        ];
       }
-    } else {
-      console.warn(resposta.error.message);
+
+      if (
+        item.chave === "hero" &&
+        typeof item.valor === "string"
+      ) {
+        fotoDestaque = item.valor;
+      }
+
+      if (
+        item.chave === "shipping" &&
+        item.valor &&
+        typeof item.valor === "object"
+      ) {
+        fretes = {...FRETE_PADRAO,...item.valor};
+      }
     }
 
-    categorias = [
-      ...new Set([
-        ...categorias,
-        ...produtos.map(p => p.categoria).filter(Boolean)
-      ])
-    ];
-
-    mostrarFotoPrincipal();
-    mostrarCategorias();
-    mostrarProdutos();
-    mostrarAdmin();
-    preencherFrete();
-    atualizarCarrinho();
-
   } catch (erro) {
-    console.error(erro);
-    $("catalogo").textContent =
-      "Erro ao carregar catálogo: " + erro.message;
-    mostrarCategorias();
+    console.error("Configurações:",erro);
+    status("Aviso: " + erro.message);
   }
+
+  mostrarFotoPrincipal();
 }
 
 // FOTO PRINCIPAL
@@ -766,10 +817,14 @@ function mostrarFotoPrincipal() {
 
   const imagem = criar("img");
   imagem.src = fotoDestaque;
-  imagem.alt = "Foto principal do Ateliê";
+  imagem.alt = "Foto principal do Ateliê Nély Crochê";
 
   imagem.onerror = () => {
-    area.textContent = "Ateliê Nély Crochê";
+    area.replaceChildren();
+
+    const padrao = criar("div","Ateliê Nély Crochê");
+    padrao.className = "foto-padrao";
+    area.append(padrao);
   };
 
   area.append(imagem);
@@ -872,7 +927,7 @@ async function excluirCategoria(nome) {
   }
 }
 
-// MOSTRAR PRODUTOS
+// CATÁLOGO
 
 function mostrarProdutos() {
   const catalogo = $("catalogo");
@@ -900,6 +955,13 @@ function mostrarProdutos() {
         imagem.src = produto.foto;
         imagem.alt = produto.nome;
         imagem.loading = "lazy";
+
+        imagem.onerror = () => {
+          imagem.replaceWith(
+            criar("div","Foto indisponível")
+          );
+        };
+
         card.append(imagem);
       } else {
         const vazio = criar("div","✿ Crochê artesanal");
@@ -934,7 +996,7 @@ function mostrarProdutos() {
   });
 }
 
-// LOGIN
+// LOGIN ADMINISTRATIVO
 
 async function abrirAdmin() {
   try {
@@ -983,7 +1045,7 @@ async function sairAdmin() {
   fechar("adminModal");
 }
 
-// FOTOS
+// UPLOAD DE FOTOS
 
 async function enviarFoto(arquivo) {
   if (!arquivo) throw new Error("Escolha uma foto.");
@@ -1023,6 +1085,8 @@ async function enviarFoto(arquivo) {
     .data.publicUrl;
 }
 
+// SALVAR FOTO PRINCIPAL
+
 async function salvarFotoPrincipal() {
   try {
     status("Enviando foto principal...");
@@ -1031,12 +1095,14 @@ async function salvarFotoPrincipal() {
     const url = await enviarFoto(arquivo);
 
     await salvarConfiguracao("hero",url);
-    await carregarLoja();
 
-    status("Foto principal publicada!");
+    fotoDestaque = url;
+    mostrarFotoPrincipal();
+
+    status("Foto principal publicada com sucesso!");
 
   } catch (erro) {
-    status("Erro: " + erro.message);
+    status("Erro ao salvar foto: " + erro.message);
   }
 }
 
@@ -1045,8 +1111,12 @@ async function removerFotoPrincipal() {
 
   try {
     await salvarConfiguracao("hero","");
-    await carregarLoja();
+
+    fotoDestaque = "";
+    mostrarFotoPrincipal();
+
     status("Foto principal removida.");
+
   } catch (erro) {
     status(erro.message);
   }
@@ -1070,7 +1140,6 @@ $("formProduto").onsubmit = async evento => {
       throw new Error("Digite uma categoria.");
     }
 
-    // Evita duplicar categorias com letras diferentes.
     const existente = categorias.find(
       c => c.toLocaleLowerCase("pt-BR") ===
            categoriaDigitada.toLocaleLowerCase("pt-BR")
@@ -1105,14 +1174,11 @@ $("formProduto").onsubmit = async evento => {
       throw new Error("Preencha os dados corretamente.");
     }
 
-    // Salva primeiro o produto.
     verificar(
       await db.from("produtos")
         .upsert(produto,{onConflict:"id"})
     );
 
-    // Se for uma categoria nova, salva também
-    // na lista pública do Supabase.
     if (!existente) {
       await salvarConfiguracao(
         "categories",
@@ -1123,7 +1189,7 @@ $("formProduto").onsubmit = async evento => {
     limparProduto();
     await carregarLoja();
 
-    status("Produto e categoria publicados para todos!");
+    status("Produto publicado para todos os clientes!");
 
   } catch (erro) {
     status("Erro: " + erro.message);
@@ -1194,7 +1260,7 @@ function mostrarAdmin() {
   });
 }
 
-// CONFIGURAR FRETE
+// FRETE
 
 function preencherFrete() {
   $("freteAraras").value = fretes.araras;
@@ -1230,7 +1296,8 @@ $("formFrete").onsubmit = async evento => {
 
   try {
     await salvarConfiguracao("shipping",novos);
-    await carregarLoja();
+    fretes = novos;
+    mostrarResumoFrete();
     status("Tabela de frete salva!");
 
   } catch (erro) {
@@ -1250,10 +1317,7 @@ function subtotal() {
 
 function calcularFrete() {
   if ($("tipoEntrega").value === "retirada") {
-    return {
-      valor:0,
-      descricao:"Retirada no Ateliê"
-    };
+    return {valor:0,descricao:"Retirada no Ateliê"};
   }
 
   const uf = $("estado").value;
@@ -1273,10 +1337,7 @@ function calcularFrete() {
   }
 
   if (fretes.freeMin > 0 && subtotal() >= fretes.freeMin) {
-    return {
-      valor:0,
-      descricao:"Frete grátis"
-    };
+    return {valor:0,descricao:"Frete grátis"};
   }
 
   let valor = fretes.other;
@@ -1665,6 +1726,7 @@ function iniciarTemporizador() {
     if (restante === 0) {
       clearInterval(intervaloPix);
       intervaloPix = null;
+
       $("statusPix").textContent =
         "Prazo informativo encerrado. Confirme pelo WhatsApp.";
     }
@@ -1676,8 +1738,8 @@ function iniciarTemporizador() {
 
 // INICIALIZAÇÃO
 
-mostrarCategorias();
 mostrarFotoPrincipal();
+mostrarCategorias();
 atualizarCarrinho();
 carregarLoja();
 
