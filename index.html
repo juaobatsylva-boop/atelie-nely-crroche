@@ -1,1913 +1,1108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<title>Ateliê Nély Crochê | Feito à mão • Ponto a ponto</title>
-<meta name="description" content="Peças de crochê artesanais do Ateliê Nély. Escolha suas peças e faça seu pedido pelo WhatsApp.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ateliê Nély Crochê</title>
+
+<meta name="description"
+content="Peças de crochê feitas à mão com carinho.">
+
 <style>
-:root{
-  --bg-peach:#fcebe4;
-  --bg-mint:#c1e6e4;
-  --teal:#0d686b;
-  --teal-dark:#084c4e;
-  --salmon:#f48c84;
-  --ink:#213132;
-  --muted:#647475;
-  --white:#ffffff;
-  --line:#e8d7cf;
-  --olive:#b4b158;
-  --danger:#c94a47;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{
-  margin:0;
-  background:var(--bg-peach);
-  color:var(--ink);
-  font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  padding-bottom:88px;
-  overflow-x:hidden;
-  width:100%;
-}
-button,input,textarea,select{font:inherit}
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:999px;
-  padding:10px 18px;
-  font-weight:700;
-  transition:opacity .15s,transform .1s,background .15s;
-}
-button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:3px solid var(--salmon);
-  outline-offset:2px;
+:root {
+  --rosa: #fcebe4;
+  --verde: #c1e6e4;
+  --escuro: #0d686b;
+  --salmão: #f48c84;
 }
 
-.primary{background:var(--teal);color:#fff}
-.primary:hover{background:var(--teal-dark)}
-.secondary{background:#fff;color:var(--teal);border:1px solid #d5e6e5}
-.secondary:hover{background:#f2faf9}
-.danger{background:#fff1f0;color:var(--danger);border:1px solid #f5c2c0}
-.green{background:var(--teal);color:#fff}
-.green:hover{background:var(--teal-dark)}
-
-/* Cabeçalho */
-.top{
-  background:var(--bg-peach);
-  border-bottom:1px solid #efdcd3;
-  position:sticky;
-  top:0;
-  z-index:10;
-  width:100%;
-}
-.wrap{max-width:1100px;margin:auto;padding:0 16px;width:100%}
-.nav{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-}
-.brand-button{
-  font-family:Georgia,'Times New Roman',serif;
-  font-style:italic;
-  font-size:1.35rem;
-  font-weight:500;
-  color:var(--ink);
-  background:transparent;
-  border:0;
-  padding:4px 0;
-  text-align:left;
-}
-.nav-cta{
-  background:#fff;
-  color:var(--teal);
-  font-size:.76rem;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  padding:8px 14px;
-  box-shadow:0 3px 10px rgba(13,104,107,.08);
-  white-space:nowrap;
+* {
+  box-sizing: border-box;
 }
 
-/* Barra de pílulas de categoria */
-.cat-pills-bar{
-  background:#fff;
-  border-bottom:1px solid #eee1db;
-  overflow-x:auto;
-  white-space:nowrap;
-  padding:10px 16px;
-  scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
-}
-.cat-pills-bar::-webkit-scrollbar{display:none}
-.cat-pills{
-  display:inline-flex;
-  gap:8px;
-  align-items:center;
-}
-.pill{
-  background:#f4fbfa;
-  color:var(--teal);
-  border:1px solid #d2eae8;
-  border-radius:999px;
-  padding:7px 14px;
-  font-size:.76rem;
-  font-weight:700;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-}
-.pill.active{
-  background:var(--teal);
-  color:#fff;
-  border-color:var(--teal);
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--rosa);
+  color: #213132;
+  padding-bottom: 75px;
 }
 
-/* Hero */
-.hero{
-  background:var(--bg-peach);
-  padding:20px 0 22px;
-}
-.hero-inner{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:18px;
-  align-items:center;
-}
-.hero-card{
-  background:#eef4f1;
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:0 10px 28px rgba(33,49,50,.08);
-  min-height:240px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  width:100%;
-}
-.hero-image{
-  width:100%;
-  height:270px;
-  object-fit:cover;
-  display:block;
-}
-.hero-art{
-  width:100%;
-  min-height:240px;
-  padding:26px 18px;
-  background:linear-gradient(180deg,#e7f3f0 0%,#f5eee6 70%,#e6d7c7 100%);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-}
-.hero-art-title{
-  font-family:Georgia,serif;
-  font-style:italic;
-  font-size:1.7rem;
-  color:var(--teal);
-}
-.hero-art-sub{
-  font-size:.7rem;
-  letter-spacing:.2em;
-  color:#5b696a;
-  text-transform:uppercase;
-}
-.hero-copy{
-  text-align:right;
-  padding:4px 4px 0;
-}
-.hero-copy h1{
-  font:400 clamp(1.9rem,6vw,2.6rem)/1.12 Georgia,serif;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  margin:0 0 14px;
-  color:var(--ink);
-}
-.hero-copy .sub-faith{
-  text-align:left;
-  font-family:Georgia,serif;
-  font-style:italic;
-  color:var(--teal);
-  font-size:1.05rem;
-  margin:14px 0 0;
-}
-.hero-btn{
-  background:var(--teal);
-  color:#fff;
-  padding:12px 24px;
-  font-size:.8rem;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  border-radius:999px;
+header {
+  background: var(--rosa);
+  padding: 18px;
+  text-align: center;
 }
 
-/* Faixa rolante */
-.ticker{
-  overflow:hidden;
-  background:var(--salmon);
-  color:#fff;
-  padding:11px 0;
-  white-space:nowrap;
-  display:flex;
-  width:100%;
-}
-.ticker span{
-  display:inline-block;
-  flex-shrink:0;
-  min-width:100%;
-  animation:marquee 24s linear infinite;
-  font-weight:700;
-  font-size:.8rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-}
-@keyframes marquee{
-  from{transform:translateX(0)}
-  to{transform:translateX(-100%)}
+.logo {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 25px;
+  cursor: pointer;
+  background: none;
+  color: #213132;
+  border: none;
 }
 
-/* Seções de categorias */
-.category-section{
-  padding:28px 0 26px;
-  width:100%;
-  overflow:hidden;
-}
-.category-section:nth-child(odd){background:var(--bg-mint)}
-.category-section:nth-child(even){background:var(--bg-peach)}
-.cat-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  margin-bottom:16px;
-  gap:10px;
-}
-.category-title{
-  font:600 1.4rem system-ui,Arial,sans-serif;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--teal);
-  margin:0;
-}
-.category-section:nth-child(even) .category-title{color:var(--ink)}
-.cat-underline{
-  width:46px;
-  height:4px;
-  border-radius:99px;
-  background:var(--salmon);
-  margin-top:6px;
-}
-.category-section:nth-child(even) .cat-underline{background:var(--olive)}
-.scroll-note{
-  font-size:.8rem;
-  color:#425657;
-  margin:0;
-  white-space:nowrap;
+.hero {
+  text-align: center;
+  padding: 25px 15px;
 }
 
-.category-row{
-  display:flex;
-  overflow-x:auto;
-  gap:14px;
-  scroll-snap-type:x mandatory;
-  padding:4px 2px 14px;
-  scrollbar-width:thin;
-  scrollbar-color:#7cb7b4 transparent;
-  -webkit-overflow-scrolling:touch;
-}
-.card{
-  flex:0 0 min(200px,58vw);
-  scroll-snap-align:start;
-  background:#fff;
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:0 8px 20px rgba(33,49,50,.08);
-  display:flex;
-  flex-direction:column;
-}
-.img-wrap{
-  position:relative;
-  background:#f4ede6;
-  height:185px;
-  overflow:hidden;
-}
-.photo{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.placeholder{
-  height:100%;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#f3e9e1,#e6f3f2);
-  color:var(--teal);
-  font:italic 1.05rem Georgia,serif;
-  text-align:center;
-  padding:14px;
-}
-.pegar-btn{
-  position:absolute;
-  left:10px;
-  bottom:10px;
-  background:rgba(255,255,255,.95);
-  color:var(--ink);
-  border:1px solid #d5d0ca;
-  border-radius:10px;
-  padding:6px 10px;
-  font-size:.8rem;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  box-shadow:0 3px 10px rgba(0,0,0,.1);
-}
-.pegar-btn.selected{
-  background:var(--teal);
-  color:#fff;
-  border-color:var(--teal);
-}
-.pegar-box{
-  width:14px;
-  height:14px;
-  border-radius:4px;
-  border:1.5px solid #6b7280;
-  display:inline-grid;
-  place-items:center;
-  font-size:10px;
-  line-height:1;
-  background:#fff;
-  color:var(--teal);
-}
-.pegar-btn.selected .pegar-box{
-  border-color:#fff;
-  background:#fff;
-  color:var(--teal);
-}
-.body{
-  padding:12px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
-}
-.body h3{
-  margin:0 0 5px;
-  font-size:.95rem;
-  color:var(--ink);
-  line-height:1.25;
-}
-.body p{
-  margin:0 0 8px;
-  color:var(--muted);
-  font-size:.8rem;
-  line-height:1.35;
-  flex:1;
-}
-.price{
-  font-size:1.05rem;
-  font-weight:800;
-  color:var(--teal);
-  margin:2px 0 0;
-}
-.category-section:nth-child(even) .price{color:#e16a64}
-
-/* Bloco informativo */
-.info-section{
-  background:var(--bg-peach);
-  padding:28px 0 18px;
-}
-.info-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-bottom:14px;
-}
-.info-card{
-  background:linear-gradient(180deg,#f5efe9,#e8efe9);
-  border-radius:16px;
-  padding:18px 12px;
-  text-align:center;
-  box-shadow:0 4px 14px rgba(0,0,0,.04);
-}
-.info-card h4{
-  font:italic 1.05rem Georgia,serif;
-  color:var(--ink);
-  margin:0 0 4px;
-}
-.info-card p{
-  font-size:.66rem;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:#5b696a;
-  margin:0;
-}
-.info-wide{
-  background:linear-gradient(180deg,#e9f3f1,#f2eae1);
-  border-radius:16px;
-  padding:22px 14px;
-  text-align:center;
-  box-shadow:0 4px 14px rgba(0,0,0,.04);
-}
-.info-wide span{
-  font-size:.7rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:#4f5f60;
+.hero img {
+  width: 100%;
+  max-width: 650px;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
 }
 
-/* Rodapé */
-.contact-section{
-  background:var(--bg-peach);
-  text-align:center;
-  padding:26px 16px 24px;
-}
-.contact-section h2{
-  font:400 1.45rem system-ui,Arial,sans-serif;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  margin:0 0 18px;
-  color:var(--ink);
-}
-.social-row{
-  display:flex;
-  justify-content:center;
-  gap:32px;
-  margin-bottom:26px;
-}
-.social-item{
-  text-decoration:none;
-  color:var(--ink);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  font-size:.86rem;
-}
-.social-circle{
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  background:var(--teal);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  box-shadow:0 6px 16px rgba(13,104,107,.22);
-}
-.footer-brand{
-  border-top:1px solid #efdcd3;
-  padding-top:18px;
-}
-.footer-brand .name{
-  font:italic 1.35rem Georgia,serif;
-  color:var(--ink);
-}
-.footer-brand .handle{
-  font-size:.82rem;
-  color:var(--muted);
-  margin-top:4px;
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 30px;
 }
 
-/* Barra fixa do carrinho */
-.cartbar{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:12;
-  background:var(--teal);
-  color:#fff;
-  padding:12px 16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  box-shadow:0 -4px 18px rgba(0,0,0,.14);
-}
-.cartbar button{
-  background:#fff;
-  color:var(--teal);
-  font-size:.85rem;
-  padding:9px 16px;
-  white-space:nowrap;
+.hero p {
+  color: var(--escuro);
+  font-family: Georgia, serif;
+  font-style: italic;
 }
 
-/* Modais */
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(18,32,33,.68);
-  z-index:30;
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
-.overlay.open{display:flex}
-.dialog{
-  background:#fff;
-  width:min(100%,540px);
-  max-height:92dvh;
-  overflow:auto;
-  border-radius:20px;
-  padding:20px;
-  box-shadow:0 20px 60px rgba(0,0,0,.28);
-}
-.dialog h2{font:italic 1.5rem Georgia,serif;margin:0;color:var(--teal)}
-.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
-.stack{display:grid;gap:12px}
-.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-.row>*{flex:1;min-width:120px}
-.field{display:grid;gap:5px;font-size:.86rem;font-weight:700;color:var(--ink)}
-.field input,.field textarea,.field select{
-  border:1px solid #cfe0df;
-  border-radius:10px;
-  padding:10px;
-  width:100%;
-  min-width:0;
-  background:#fcfffe;
-  font-size:16px; /* Evita zoom automático no iOS */
-}
-.cep-status{font-size:.78rem;font-weight:700;min-height:16px;color:var(--teal)}
-.cep-status.error{color:var(--danger)}
-
-/* Opções de frete */
-.shipping-toggle{display:flex;gap:8px;flex-wrap:wrap}
-.shipping-option{
-  flex:1;
-  min-width:140px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  border:1.5px solid #cfe0df;
-  border-radius:12px;
-  padding:10px 12px;
-  background:#fcfffe;
-  cursor:pointer;
-  font-size:.82rem;
-  font-weight:700;
-  color:var(--ink);
-  transition:border-color .15s,background .15s;
-}
-.shipping-option input{accent-color:var(--teal);width:16px;height:16px;margin:0;flex-shrink:0}
-.shipping-option.active{border-color:var(--teal);background:#e6f6f5;color:var(--teal-dark)}
-.shipping-box{
-  background:#f4fbfa;
-  border:1.5px solid #cbe4e2;
-  border-radius:14px;
-  padding:12px 14px;
-  display:grid;
-  gap:6px;
-  font-size:.88rem;
-}
-.shipping-line{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink)}
-.shipping-line.total{
-  border-top:1px solid #d5ebe9;
-  padding-top:8px;
-  margin-top:2px;
-  font-size:1.05rem;
-  font-weight:800;
-  color:var(--teal);
-}
-.shipping-note{font-size:.76rem;color:var(--muted);line-height:1.4;margin:2px 0 0}
-
-/* Itens do carrinho */
-.item{
-  border-bottom:1px solid #edf3f2;
-  padding:10px 0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.controls{display:flex;align-items:center;gap:8px}
-.controls button{padding:6px 11px;border-radius:8px;font-size:.95rem}
-
-.summary{
-  background:#f4fbfa;
-  border:1px solid #d5ebe9;
-  padding:12px;
-  border-radius:12px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:.88rem;
-}
-.notice{
-  background:#fff5f3;
-  border:1px solid #f7c7c2;
-  padding:11px;
-  border-radius:10px;
-  color:#7a332f;
-  font-size:.84rem;
-  line-height:1.45;
+.faixa {
+  background: var(--salmão);
+  color: white;
+  padding: 13px;
+  text-align: center;
+  font-weight: bold;
 }
 
-/* Temporizador Pix */
-.timer-box{
-  display:none;
-  background:#e6f6f5;
-  border:1.5px solid var(--teal);
-  border-radius:12px;
-  padding:12px;
-  text-align:center;
-  color:var(--teal-dark);
+.categorias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 15px;
+  background: white;
 }
-.timer-box.show{display:block}
-.timer-box .label{font-size:.82rem;font-weight:700;margin-bottom:4px}
-.timer-box .clock{
-  font-size:1.65rem;
-  font-weight:800;
-  letter-spacing:.08em;
-  color:var(--teal);
-  font-variant-numeric:tabular-nums;
-}
-.timer-box.expired{
-  background:#fff1f0;
-  border-color:var(--danger);
-  color:#942623;
-}
-.timer-box.expired .clock{color:var(--danger)}
 
-.status{color:var(--teal);font-size:.88rem;font-weight:700;min-height:18px;text-align:center}
-.status.error{color:var(--danger)}
-.muted{color:var(--muted);font-size:.84rem;margin:0}
-.adminitem{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:8px 0;
-  border-bottom:1px solid #edf3f2;
-  font-size:.88rem;
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  padding: 11px 17px;
+  font-weight: bold;
 }
-.adminitem div:last-child{display:flex;gap:5px;flex-shrink:0}
-#qr{display:flex;justify-content:center;padding:8px}
-#qr canvas,#qr img{max-width:100%;border-radius:8px}
 
-/* Toast de notificação */
-.toast{
-  position:fixed;
-  top:16px;
-  left:50%;
-  transform:translateX(-50%) translateY(-20px);
-  background:var(--ink);
-  color:#fff;
-  padding:10px 18px;
-  border-radius:999px;
-  font-size:.86rem;
-  font-weight:700;
-  box-shadow:0 8px 24px rgba(0,0,0,.22);
-  z-index:100;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .2s,transform .2s;
-  max-width:92vw;
-  text-align:center;
+.botao {
+  background: var(--escuro);
+  color: white;
 }
-.toast.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-.toast.error{background:var(--danger)}
-.toast.success{background:var(--teal)}
 
-@media(min-width:720px){
-  .hero-inner{grid-template-columns:1.1fr .9fr}
-  .card{flex:0 0 230px}
+.categoria {
+  padding: 25px 15px;
 }
-@media(prefers-reduced-motion:reduce){
-  .ticker span{animation:none}
+
+.categoria:nth-child(even) {
+  background: var(--verde);
+}
+
+.categoria h2 {
+  color: var(--escuro);
+  text-transform: uppercase;
+}
+
+.produtos {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.produto {
+  background: white;
+  min-width: 200px;
+  max-width: 200px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #0001;
+}
+
+.produto img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.produto-info {
+  padding: 12px;
+}
+
+.produto h3 {
+  font-size: 16px;
+}
+
+.produto p {
+  font-size: 13px;
+  color: #666;
+}
+
+.preco {
+  color: var(--escuro);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+}
+
+footer a {
+  color: var(--escuro);
+  margin: 10px;
+  font-weight: bold;
+}
+
+.carrinho {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--escuro);
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 100;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.caixa {
+  background: white;
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 70px;
+}
+
+.linha {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status {
+  color: var(--escuro);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+@media(min-width: 700px) {
+  .produto {
+    min-width: 230px;
+    max-width: 230px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<header class="top">
-  <div class="wrap nav">
-    <button id="adminOpen" class="brand-button" type="button" aria-label="Ateliê Nély Crochê">Ateliê Nély Crochê</button>
-    <button id="verProdutos" class="nav-cta" type="button">Ver produtos</button>
-  </div>
-  <div class="cat-pills-bar" aria-label="Categorias">
-    <div class="wrap cat-pills" id="catPills"></div>
-  </div>
+<header>
+  <button class="logo" onclick="abrirAdmin()">
+    Ateliê Nély Crochê
+  </button>
 </header>
 
+<div class="categorias" id="menuCategorias"></div>
+
 <section class="hero">
-  <div class="wrap hero-inner">
-    <div id="heroVisual" class="hero-card"></div>
-    <div class="hero-copy">
-      <h1>Catálogo<br>de produtos</h1>
-      <button class="hero-btn" type="button" id="shop">Clique para conferir</button>
-      <p class="sub-faith">Jesus te ama</p>
-    </div>
-  </div>
+  <div id="fotoPrincipal"></div>
+
+  <h1>CATÁLOGO<br>DE PRODUTOS</h1>
+
+  <button class="botao"
+    onclick="document.getElementById('catalogo').scrollIntoView()">
+    CLIQUE PARA CONFERIR
+  </button>
+
+  <p>Jesus te ama</p>
 </section>
 
-<div class="ticker">
-  <span>&nbsp; • &nbsp; PONTO A PONTO &nbsp; • &nbsp; ARARAS, INTERIOR DE SÃO PAULO &nbsp; • &nbsp; FEITO À MÃO COM CARINHO &nbsp; • &nbsp; ATELIÊ NÉLY CROCHÊ &nbsp;</span>
-  <span aria-hidden="true">&nbsp; • &nbsp; PONTO A PONTO &nbsp; • &nbsp; ARARAS, INTERIOR DE SÃO PAULO &nbsp; • &nbsp; FEITO À MÃO COM CARINHO &nbsp; • &nbsp; ATELIÊ NÉLY CROCHÊ &nbsp;</span>
+<div class="faixa">
+  ✿ PONTO A PONTO ✿ FEITO À MÃO COM CARINHO ✿
 </div>
 
-<main id="catalog"></main>
+<main id="catalogo"></main>
 
-<section class="info-section">
-  <div class="wrap">
-    <div class="info-grid">
-      <div class="info-card">
-        <h4>Artesanal</h4>
-        <p>Barbante fio 6 de qualidade</p>
-      </div>
-      <div class="info-card">
-        <h4>Com Carinho</h4>
-        <p>Embalado à mão em Araras/SP</p>
-      </div>
-    </div>
-    <div class="info-wide">
-      <span>Escolha suas cores favoritas</span>
-    </div>
-  </div>
-</section>
+<footer>
+  <h2>ENTRE EM CONTATO</h2>
 
-<footer class="contact-section">
-  <h2>Entre em contato</h2>
-  <div class="social-row">
-    <a class="social-item" href="https://instagram.com/atelieneLycroche" target="_blank" rel="noopener noreferrer">
-      <span class="social-circle" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-      </span>
-      <span>Instagram</span>
-    </a>
-    <a class="social-item" id="footerWa" href="https://wa.me/5519995901718" target="_blank" rel="noopener noreferrer">
-      <span class="social-circle" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.06L2 22l5.08-1.52A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.01.9.9-2.94-.2-.3A8.2 8.2 0 1 1 12.04 20.1Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.53.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.24-.01-.37.11-.5s.25-.29.37-.43.16-.25.25-.41.04-.31-.02-.43-.56-1.35-.77-1.85-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.06 4.83 4.83 0 0 0 1.01 2.57 11.06 11.06 0 0 0 4.24 3.74c.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17s.21-1.07.15-1.17-.23-.16-.48-.29Z"/></svg>
-      </span>
-      <span>WhatsApp</span>
-    </a>
-  </div>
-  <div class="footer-brand">
-    <div class="name">Ateliê Nély Crochê</div>
-    <div class="handle">@atelieneLycroche</div>
-  </div>
+  <a href="https://instagram.com/atelieneLycroche"
+     target="_blank" rel="noopener">
+    Instagram
+  </a>
+
+  <a href="https://w.app/wcxujh">
+    WhatsApp
+  </a>
+
+  <p>Ateliê Nély Crochê</p>
 </footer>
 
-<div class="cartbar">
-  <div><strong id="count">0 itens</strong> · <span id="total">R$ 0,00</span></div>
-  <button id="cartOpen" type="button">Ver carrinho</button>
+<div class="carrinho">
+  <span id="totalCarrinho">0 itens</span>
+  <button onclick="abrirCarrinho()">Ver carrinho</button>
 </div>
 
-<!-- Modal Carrinho -->
-<div class="overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-  <div class="dialog">
-    <div class="dialoghead">
-      <h2 id="cartTitle">Seu carrinho</h2>
-      <button type="button" class="secondary" data-close="cartModal">Fechar</button>
-    </div>
-    <div id="items"></div>
-    <p style="text-align:right;font-weight:800;color:var(--teal);margin:12px 0" id="cartSum"></p>
-    <form id="checkout" class="stack" novalidate>
-      <h3 style="margin:4px 0 0;font-size:1rem">Dados para o pedido</h3>
-      <label class="field">Nome completo<input id="customer" required maxlength="100" autocomplete="name" placeholder="Seu nome"></label>
-      <label class="field">WhatsApp<input id="phone" required type="tel" maxlength="30" autocomplete="tel" placeholder="(19) 99999-9999"></label>
+<!-- LOGIN -->
 
-      <div class="field">
-        <span>Forma de recebimento</span>
-        <div class="shipping-toggle">
-          <label class="shipping-option active" id="optDelivery">
-            <input type="radio" name="shipMode" value="delivery" checked>
-            <span>Entrega (calcular pelo CEP)</span>
-          </label>
-          <label class="shipping-option" id="optPickup">
-            <input type="radio" name="shipMode" value="pickup">
-            <span>Retirar no Ateliê (Araras/SP) — R$ 0,00</span>
-          </label>
-        </div>
-      </div>
+<div class="modal" id="loginModal">
+  <div class="caixa">
+    <h2>Gerenciar Catálogo</h2>
 
-      <div id="deliveryFields" class="stack">
-        <label class="field">CEP
-          <input id="cep" required type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
-          <span id="cepStatus" class="cep-status" aria-live="polite"></span>
-        </label>
-        <label class="field">Rua / Logradouro<input id="street" required maxlength="150" autocomplete="address-line1" placeholder="Preenchido pelo CEP ou digite"></label>
-        <div class="row">
-          <label class="field">Número<input id="number" required maxlength="20" placeholder="Ex.: 123"></label>
-          <label class="field">Complemento (opcional)<input id="complement" maxlength="60" placeholder="Apto, bloco..."></label>
-        </div>
-        <label class="field">Bairro<input id="neighborhood" required maxlength="100" placeholder="Preenchido pelo CEP"></label>
-        <div class="row">
-          <label class="field">Cidade<input id="city" required maxlength="100" autocomplete="address-level2" placeholder="Preenchido pelo CEP"></label>
-          <label class="field">Estado (UF)
-            <select id="state" required>
-              <option value="">UF</option>
-              <option value="SP">SP — São Paulo</option>
-              <option value="RJ">RJ — Rio de Janeiro</option>
-              <option value="RS">RS — Rio Grande do Sul</option>
-              <option value="AC">AC</option>
-              <option value="AL">AL</option>
-              <option value="AP">AP</option>
-              <option value="AM">AM</option>
-              <option value="BA">BA</option>
-              <option value="CE">CE</option>
-              <option value="DF">DF</option>
-              <option value="ES">ES</option>
-              <option value="GO">GO</option>
-              <option value="MA">MA</option>
-              <option value="MT">MT</option>
-              <option value="MS">MS</option>
-              <option value="MG">MG</option>
-              <option value="PA">PA</option>
-              <option value="PB">PB</option>
-              <option value="PR">PR</option>
-              <option value="PE">PE</option>
-              <option value="PI">PI</option>
-              <option value="RN">RN</option>
-              <option value="RO">RO</option>
-              <option value="RR">RR</option>
-              <option value="SC">SC</option>
-              <option value="SE">SE</option>
-              <option value="TO">TO</option>
-            </select>
-          </label>
-        </div>
-      </div>
+    <form id="loginForm">
+      <input id="emailAdmin"
+        type="email"
+        placeholder="Seu e-mail"
+        autocomplete="username"
+        required>
 
-      <div class="shipping-box" id="shippingSummary" aria-live="polite">
-        <div class="shipping-line">
-          <span>Subtotal dos produtos</span>
-          <strong id="sumSubtotal">R$ 0,00</strong>
-        </div>
-        <div class="shipping-line">
-          <span id="sumShippingLabel">Frete estimado</span>
-          <strong id="sumShipping">Informe o CEP/UF</strong>
-        </div>
-        <div class="shipping-line total">
-          <span>Total com frete</span>
-          <span id="sumGrandTotal">R$ 0,00</span>
-        </div>
-        <p class="shipping-note" id="shippingNote">Estimativa por estado/cidade (origem: Araras/SP). O valor exato será confirmado pelo WhatsApp.</p>
-      </div>
+      <input id="senhaAdmin"
+        type="password"
+        placeholder="Sua senha"
+        autocomplete="current-password"
+        required>
 
-      <button class="primary" type="submit">Continuar para Pix</button>
+      <button class="botao" type="submit">
+        Entrar
+      </button>
     </form>
+
+    <p class="status" id="loginStatus"></p>
+
+    <button onclick="fechar('loginModal')">
+      Fechar
+    </button>
   </div>
 </div>
 
-<!-- Modal Pix -->
-<div class="overlay" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
-  <div class="dialog">
-    <div class="dialoghead">
-      <h2 id="pixTitle">Seu pedido e Pix</h2>
-      <button type="button" class="secondary" data-close="pixModal">Fechar</button>
-    </div>
-    <div class="stack">
-      <div class="notice">
-        O Pix abaixo é uma cobrança estática. Confira a chave, o valor e o destinatário no aplicativo do banco antes de pagar.
-      </div>
-      <div id="orderSummary" class="summary"></div>
-      <div id="qr"></div>
-      <label class="field">Pix Copia e Cola
-        <textarea id="payload" rows="4" readonly></textarea>
-      </label>
-      <button id="copy" class="primary" type="button">Copiar código Pix</button>
-      <div class="status" id="copyStatus" aria-live="polite"></div>
+<!-- ADMINISTRAÇÃO -->
 
-      <div id="pixTimerBox" class="timer-box" aria-live="polite">
-        <div class="label" id="pixTimerLabel">Você tem até 5 horas para realizar o pagamento:</div>
-        <div class="clock" id="pixTimer">05:00:00</div>
-      </div>
+<div class="modal" id="adminModal">
+  <div class="caixa">
 
-      <a id="wa" class="green" style="text-decoration:none;text-align:center;border-radius:999px;padding:12px;font-weight:700" target="_blank" rel="noopener noreferrer">Abrir WhatsApp no celular</a>
-      <p class="muted">Enviar o pedido não confirma o pagamento automaticamente. Envie o comprovante pelo WhatsApp após pagar.</p>
-    </div>
-  </div>
-</div>
+    <h2>Gerenciar Catálogo</h2>
 
-<!-- Modal Confirmação (substitui confirm()) -->
-<div class="overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-  <div class="dialog" style="max-width:380px">
-    <div class="dialoghead">
-      <h2 id="confirmTitle">Confirmar ação</h2>
-    </div>
-    <p id="confirmMessage" style="margin:0 0 18px;line-height:1.45"></p>
-    <div class="row">
-      <button id="confirmCancel" class="secondary" type="button">Cancelar</button>
-      <button id="confirmOk" class="danger" type="button">Confirmar</button>
-    </div>
-  </div>
-</div>
+    <button onclick="fechar('adminModal')">
+      Fechar
+    </button>
 
-<!-- Modal Senha Admin -->
-<div class="overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="dialog" style="max-width:400px">
-    <div class="dialoghead">
-      <h2 id="authTitle">Acesso ao catálogo</h2>
-      <button type="button" class="secondary" data-close="authModal">Fechar</button>
-    </div>
-    <form id="authForm" class="stack">
-      <label class="field">Senha de acesso<input id="adminPassword" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required></label>
-      <button class="primary" type="submit">Entrar</button>
-      <div id="authError" class="status error" role="alert"></div>
+    <button onclick="sairAdmin()">
+      Sair da conta
+    </button>
+
+    <h3>Foto principal</h3>
+
+    <input type="file"
+      id="arquivoPrincipal"
+      accept="image/jpeg,image/png,image/webp">
+
+    <button class="botao"
+      onclick="salvarFotoPrincipal()">
+      Salvar foto principal
+    </button>
+
+    <h3>Adicionar categoria</h3>
+
+    <input id="novaCategoria"
+      placeholder="Nome da categoria">
+
+    <button class="botao"
+      onclick="adicionarCategoria()">
+      Criar categoria
+    </button>
+
+    <div id="listaCategorias"></div>
+
+    <h3>Adicionar / Editar Produto</h3>
+
+    <form id="formProduto">
+
+      <input type="hidden" id="produtoId">
+
+      <input id="nomeProduto"
+        placeholder="Nome do produto"
+        required>
+
+      <select id="categoriaProduto" required></select>
+
+      <textarea id="descricaoProduto"
+        placeholder="Descrição"
+        required></textarea>
+
+      <input id="precoProduto"
+        type="number"
+        step="0.01"
+        min="0.01"
+        placeholder="Preço"
+        required>
+
+      <input id="fotoProduto"
+        type="file"
+        accept="image/jpeg,image/png,image/webp">
+
+      <button class="botao" type="submit">
+        Salvar produto
+      </button>
+
+      <button type="button" onclick="limparProduto()">
+        Limpar
+      </button>
+
     </form>
+
+    <h3>Produtos cadastrados</h3>
+    <div id="listaAdmin"></div>
+
+    <p class="status" id="adminStatus"></p>
+
   </div>
 </div>
 
-<!-- Modal Admin -->
-<div class="overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <div class="dialog">
-    <div class="dialoghead">
-      <h2 id="adminTitle">Gerenciar catálogo</h2>
-      <button type="button" class="secondary" data-close="adminModal">Fechar</button>
-    </div>
-    <div class="stack">
-      <div class="notice">As alterações ficam salvas neste navegador (localStorage).</div>
+<!-- CARRINHO -->
 
-      <h3>Foto da tela principal</h3>
-      <label class="field">Escolher foto de destaque (até 1 MB)<input id="heroFile" type="file" accept="image/*"></label>
-      <button type="button" id="removeHero" class="secondary">Remover foto principal</button>
+<div class="modal" id="carrinhoModal">
+  <div class="caixa">
 
-      <h3>Categorias</h3>
-      <form id="categoryForm" class="row">
-        <input id="categoryName" placeholder="Nova categoria" required maxlength="60" aria-label="Nome da categoria">
-        <button class="secondary" type="submit" style="flex:0 0 auto">Criar</button>
-      </form>
-      <div id="categoryList"></div>
+    <h2>Seu carrinho</h2>
 
-      <h3>Adicionar / Editar Produto</h3>
-      <form id="productForm" class="stack">
-        <input type="hidden" id="productId">
-        <label class="field">Produto<input id="productName" required maxlength="100"></label>
-        <label class="field">Categoria<select id="productCategory" required></select></label>
-        <label class="field">Descrição<textarea id="productDesc" rows="2" maxlength="350" required></textarea></label>
-        <label class="field">Preço (R$)<input id="productPrice" type="number" min="0.01" max="999999" step="0.01" required></label>
-        <label class="field">URL da imagem (https)<input id="productPhoto" type="url" placeholder="https://..."></label>
-        <label class="field">Ou escolher foto (até 1 MB)<input id="productFile" type="file" accept="image/*"></label>
-        <div class="row">
-          <button class="secondary" type="button" id="clear">Limpar</button>
-          <button class="primary" type="submit">Salvar produto</button>
-        </div>
-      </form>
+    <div id="itensCarrinho"></div>
 
-      <h3>Produtos cadastrados</h3>
-      <div id="adminList"></div>
+    <h3 id="valorTotal"></h3>
 
-      <h3>Configuração de Frete</h3>
-      <form id="shippingForm" class="stack">
-        <div class="row">
-          <label class="field">Araras / SP (local)<input id="shipAraras" type="number" min="0" step="0.01" required></label>
-          <label class="field">Estado de SP (demais)<input id="shipSP" type="number" min="0" step="0.01" required></label>
-        </div>
-        <div class="row">
-          <label class="field">Rio de Janeiro (RJ)<input id="shipRJ" type="number" min="0" step="0.01" required></label>
-          <label class="field">Rio Grande do Sul (RS)<input id="shipRS" type="number" min="0" step="0.01" required></label>
-        </div>
-        <div class="row">
-          <label class="field">MG, PR, SC, ES<input id="shipNear" type="number" min="0" step="0.01" required></label>
-          <label class="field">Demais estados<input id="shipOther" type="number" min="0" step="0.01" required></label>
-        </div>
-        <label class="field">Frete grátis acima de (R$, 0 = desativado)<input id="shipFreeMin" type="number" min="0" step="0.01" required></label>
-        <button class="primary" type="submit">Salvar tabela de frete</button>
-      </form>
+    <input id="nomeCliente"
+      placeholder="Seu nome">
 
-      <h3>Backup do Catálogo</h3>
-      <button class="secondary" id="export" type="button">Exportar catálogo JSON</button>
-      <label class="field">Importar catálogo JSON<input id="import" type="file" accept="application/json,.json"></label>
-      <div class="status" id="adminStatus" aria-live="polite"></div>
-    </div>
+    <input id="telefoneCliente"
+      placeholder="Seu WhatsApp"
+      type="tel">
+
+    <button class="botao"
+      onclick="enviarPedido()">
+      Enviar pedido pelo WhatsApp
+    </button>
+
+    <button onclick="fechar('carrinhoModal')">
+      Fechar
+    </button>
+
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
 <script>
-'use strict';
+"use strict";
 
-// Configurações principais da loja
-const CONFIG = {
-  store: 'Atelie Nely Croche',
-  pixKey: '19995901718',
-  pixCity: 'ARARAS',
-  whatsapp: '5519995901718'
-};
+// CONEXÃO COM SUPABASE
 
-// Chaves de armazenamento local
-const KEY = 'atelie_nely_products_v2';
-const CAT_KEY = 'atelie_nely_categories_v1';
-const HERO_KEY = 'atelie_nely_hero_v1';
-const PIX_DEADLINE_KEY = 'atelie_nely_pix_deadline_v1';
-const SHIPPING_KEY = 'atelie_nely_shipping_v1';
+const SUPABASE_URL =
+"https://mnptqczrvemanydkostq.supabase.co";
 
-// Dados padrão
-const defaults = [
-  { id: 'p1', name: 'Tapete Oval Rosa Bebê', desc: 'Barbante fio 6, feito à mão, ideal para quarto...', price: 65, photo: '', category: 'Tapetes' },
-  { id: 'p2', name: 'Tapete Espiral Cru', desc: 'Barbante fio 6, macio e resistente', price: 65, photo: '', category: 'Tapetes' },
-  { id: 'p3', name: 'Sousplat Tulipa Rosa Chá', desc: 'Unidade em crochê fio 6 para mesa posta', price: 24, photo: '', category: 'Sousplat' },
-  { id: 'p4', name: 'Sousplat Verde Água', desc: 'Unidade em crochê fio 6 para mesa posta', price: 24, photo: '', category: 'Sousplat' },
-  { id: 'p5', name: 'Porta Xícara Flor Nude', desc: '13 cm, barbante fio 6 — proteção e elegância', price: 15, photo: '', category: 'Porta Xícara' },
-  { id: 'p6', name: 'Porta Xícara Creme', desc: '13 cm, barbante fio 6 — proteção e elegância', price: 15, photo: '', category: 'Porta Xícara' }
+const SUPABASE_KEY =
+"sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
+
+const ADMIN_UID =
+"d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
+
+const BUCKET = "fotos-produtos";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// DADOS DA LOJA
+
+let produtos = [];
+let categorias = [
+  "Tapetes",
+  "Sousplat",
+  "Porta Xícara"
 ];
 
-const defaultShipping = {
-  araras: 8.00,
-  sp: 18.90,
-  rj: 28.90,
-  rs: 34.90,
-  near: 29.90,
-  other: 39.90,
-  freeMin: 250.00
-};
-const NEAR_STATES = new Set(['MG', 'PR', 'SC', 'ES']);
+let carrinho = [];
+let fotoDestaque = "";
 
-// Utilitários
 const $ = id => document.getElementById(id);
-const brl = n => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-// Acesso seguro ao localStorage com try/catch
-function lsGet(k) {
-  try { return localStorage.getItem(k); } catch { return null; }
-}
-function lsSet(k, v) {
-  try { localStorage.setItem(k, v); return true; } catch { return false; }
-}
-function lsRemove(k) {
-  try { localStorage.removeItem(k); return true; } catch { return false; }
+function dinheiro(valor) {
+  return Number(valor).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
 }
 
-// Notificação toast (substitui alert())
-let toastTimer = null;
-function notify(msg, type = 'info') {
-  const el = $('toast');
-  if (!el) return;
-  el.textContent = String(msg || '');
-  el.className = 'toast show' + (type === 'error' ? ' error' : type === 'success' ? ' success' : '');
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+function abrir(id) {
+  $(id).style.display = "block";
 }
 
-// Modal de confirmação (substitui confirm())
-let confirmCallback = null;
-function askConfirm(message, onYes) {
-  $('confirmMessage').textContent = message;
-  confirmCallback = onYes;
-  show('confirmModal');
-}
-$('confirmCancel').onclick = () => { confirmCallback = null; hide('confirmModal'); };
-$('confirmOk').onclick = () => {
-  const fn = confirmCallback;
-  confirmCallback = null;
-  hide('confirmModal');
-  if (typeof fn === 'function') fn();
-};
-
-// Estado em memória
-let products = [];
-let categories = [];
-let shippingRates = { ...defaultShipping };
-let cart = [];
-let order = null;
-let pixInterval = null;
-let cepAbort = null;
-
-// Carregamento seguro inicial
-try {
-  const savedCats = JSON.parse(lsGet(CAT_KEY) || 'null');
-  categories = Array.isArray(savedCats) && savedCats.length ? savedCats.map(c => String(c).trim()).filter(Boolean) : ['Tapetes', 'Sousplat', 'Porta Xícara'];
-} catch {
-  categories = ['Tapetes', 'Sousplat', 'Porta Xícara'];
+function fechar(id) {
+  $(id).style.display = "none";
 }
 
-function safePhoto(url) {
-  return typeof url === 'string' && (/^https:\/\//i.test(url) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(url)) ? url : '';
+function status(msg) {
+  $("adminStatus").textContent = msg;
 }
 
-function cleanProduct(p) {
-  return {
-    id: String(p.id || ('p_' + Date.now() + '_' + Math.random().toString(16).slice(2))),
-    name: String(p.name || '').trim().slice(0, 100),
-    desc: String(p.desc || '').trim().slice(0, 350),
-    price: Number(p.price),
-    photo: safePhoto(p.photo),
-    category: String(p.category || 'Tapetes').trim().slice(0, 60) || 'Tapetes'
-  };
-}
-
-try {
-  const savedProds = JSON.parse(lsGet(KEY) || 'null');
-  products = Array.isArray(savedProds) && savedProds.length ? savedProds : defaults;
-} catch {
-  products = defaults;
-}
-products = products.map(cleanProduct).filter(p => p.name && Number.isFinite(p.price) && p.price > 0);
-if (!products.length) products = defaults.map(cleanProduct);
-
-try {
-  const savedShip = JSON.parse(lsGet(SHIPPING_KEY) || 'null');
-  if (savedShip && typeof savedShip === 'object') {
-    for (const k of Object.keys(defaultShipping)) {
-      const v = Number(savedShip[k]);
-      if (Number.isFinite(v) && v >= 0) shippingRates[k] = v;
-    }
+function verificar(resultado) {
+  if (resultado.error) {
+    throw resultado.error;
   }
-} catch {}
 
-// Helpers de DOM e modais
-function node(tag, cls, text) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text !== undefined) n.textContent = text;
-  return n;
-}
-function show(id) {
-  const el = $(id);
-  if (el) el.classList.add('open');
-}
-function hide(id) {
-  const el = $(id);
-  if (el) el.classList.remove('open');
-}
-function slug(s) {
-  return 'cat_' + String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
-}
-function saveProducts() {
-  if (lsSet(KEY, JSON.stringify(products))) return true;
-  notify('Armazenamento cheio. Use imagens por URL ou exporte seu catálogo.', 'error');
-  return false;
+  return resultado.data;
 }
 
-// Renderização do catálogo e pílulas
-function render() {
-  const main = $('catalog');
-  const pills = $('catPills');
-  main.replaceChildren();
-  pills.replaceChildren();
+// CARREGAR DADOS PÚBLICOS
 
-  const all = [...new Set([...categories, ...products.map(p => p.category)])];
+async function carregarLoja() {
+  try {
+    const resultado = await db
+      .from("produtos")
+      .select("*")
+      .order("criado_em");
 
-  all.forEach((cat, idx) => {
-    const pill = node('button', 'pill' + (idx === 0 ? ' active' : ''), cat);
-    pill.type = 'button';
-    pill.onclick = () => {
-      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
-      pill.classList.add('active');
-      const sec = $(slug(cat));
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    pills.append(pill);
+    produtos = verificar(resultado);
 
-    const section = node('section', 'category-section');
-    section.id = slug(cat);
-    const wrap = node('div', 'wrap');
+    const config = verificar(
+      await db
+        .from("configuracoes")
+        .select("chave,valor")
+    );
 
-    const head = node('div', 'cat-head');
-    const titleBox = node('div', '');
-    titleBox.append(node('h2', 'category-title', cat), node('div', 'cat-underline'));
-    head.append(titleBox, node('p', 'scroll-note', 'Deslize →'));
-    wrap.append(head);
-
-    const row = node('div', 'category-row');
-    const items = products.filter(p => p.category === cat);
-
-    for (const p of items) {
-      const card = node('article', 'card');
-      const imgWrap = node('div', 'img-wrap');
-      const url = safePhoto(p.photo);
-      if (url) {
-        const img = node('img', 'photo');
-        img.src = url;
-        img.alt = p.name;
-        img.loading = 'lazy';
-        img.onerror = () => img.replaceWith(node('div', 'placeholder', '✿ Crochê artesanal'));
-        imgWrap.append(img);
-      } else {
-        imgWrap.append(node('div', 'placeholder', '✿ ' + p.category));
+    for (const item of config) {
+      if (
+        item.chave === "categories" &&
+        Array.isArray(item.valor)
+      ) {
+        categorias = item.valor;
       }
 
-      const inCart = cart.find(x => x.id === p.id);
-      const pegar = node('button', 'pegar-btn' + (inCart ? ' selected' : ''));
-      pegar.type = 'button';
-      const box = node('span', 'pegar-box', inCart ? '✓' : '');
-      const label = node('span', '', inCart ? `Pegar (${inCart.qty})` : 'Pegar');
-      pegar.append(box, label);
-      pegar.addEventListener('click', () => {
-        const item = cart.find(x => x.id === p.id);
-        if (item) item.qty++;
-        else cart.push({ ...p, qty: 1 });
-        renderCart();
-        render();
-        notify(`${p.name} adicionado ao carrinho`, 'success');
-      });
-      imgWrap.append(pegar);
-
-      const body = node('div', 'body');
-      body.append(node('h3', '', p.name), node('p', '', p.desc), node('div', 'price', brl(p.price)));
-      card.append(imgWrap, body);
-      row.append(card);
+      if (item.chave === "hero") {
+        fotoDestaque = item.valor || "";
+      }
     }
 
-    if (!items.length) row.append(node('p', 'muted', 'Em breve, novidades nesta categoria.'));
-    wrap.append(row);
-    section.append(wrap);
-    main.append(section);
-  });
+    mostrarFotoPrincipal();
+    mostrarCategorias();
+    mostrarProdutos();
+    mostrarAdmin();
 
-  renderAdmin();
-  renderCategories();
+  } catch (erro) {
+    console.error(erro);
+    $("catalogo").textContent =
+      "Erro ao carregar o catálogo: " + erro.message;
+  }
 }
 
-// Categorias no admin
-function renderCategories() {
-  const select = $('productCategory');
-  const list = $('categoryList');
-  const selected = select.value;
+// FOTO PRINCIPAL
+
+function mostrarFotoPrincipal() {
+  const area = $("fotoPrincipal");
+
+  area.replaceChildren();
+
+  if (!fotoDestaque) {
+    area.textContent = "Ateliê Nély Crochê";
+    return;
+  }
+
+  const img = document.createElement("img");
+
+  img.src = fotoDestaque;
+  img.alt = "Foto principal do Ateliê";
+
+  area.appendChild(img);
+}
+
+// CATEGORIAS
+
+function mostrarCategorias() {
+  const menu = $("menuCategorias");
+  const lista = $("listaCategorias");
+  const select = $("categoriaProduto");
+
+  menu.replaceChildren();
+  lista.replaceChildren();
   select.replaceChildren();
-  list.replaceChildren();
 
-  for (const cat of categories) {
-    const opt = node('option', '', cat);
-    opt.value = cat;
-    select.append(opt);
+  categorias.forEach((categoria, indice) => {
+    const botao = document.createElement("button");
 
-    const line = node('div', 'adminitem');
-    line.append(node('span', '', cat));
-    const del = node('button', 'secondary', 'Excluir');
-    del.type = 'button';
-    del.onclick = () => {
-      if (products.some(p => p.category === cat)) {
-        notify('Mova ou exclua os produtos desta categoria primeiro.', 'error');
+    botao.textContent = categoria;
+
+    botao.onclick = () => {
+      document.getElementById(
+        "categoria-" + indice
+      )?.scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+
+    menu.appendChild(botao);
+
+    const opcao = document.createElement("option");
+    opcao.value = categoria;
+    opcao.textContent = categoria;
+
+    select.appendChild(opcao);
+
+    const linha = document.createElement("div");
+    linha.className = "linha";
+
+    const nome = document.createElement("span");
+    nome.textContent = categoria + " ";
+
+    const excluir = document.createElement("button");
+    excluir.textContent = "Excluir";
+
+    excluir.onclick = () => excluirCategoria(categoria);
+
+    linha.append(nome, excluir);
+    lista.appendChild(linha);
+  });
+}
+
+async function adicionarCategoria() {
+  const nome = $("novaCategoria").value.trim();
+
+  if (!nome) return;
+
+  if (
+    categorias.some(
+      c => c.toLowerCase() === nome.toLowerCase()
+    )
+  ) {
+    status("Essa categoria já existe.");
+    return;
+  }
+
+  try {
+    verificar(
+      await db.from("configuracoes").upsert({
+        chave: "categories",
+        valor: [...categorias, nome]
+      })
+    );
+
+    $("novaCategoria").value = "";
+
+    await carregarLoja();
+
+    status("Categoria salva para todos!");
+
+  } catch (erro) {
+    status(erro.message);
+  }
+}
+
+async function excluirCategoria(nome) {
+  if (produtos.some(p => p.categoria === nome)) {
+    status("Exclua ou mova os produtos dessa categoria primeiro.");
+    return;
+  }
+
+  if (!confirm("Excluir categoria " + nome + "?")) {
+    return;
+  }
+
+  try {
+    verificar(
+      await db.from("configuracoes").upsert({
+        chave: "categories",
+        valor: categorias.filter(c => c !== nome)
+      })
+    );
+
+    await carregarLoja();
+
+    status("Categoria excluída.");
+
+  } catch (erro) {
+    status(erro.message);
+  }
+}
+
+// MOSTRAR PRODUTOS
+
+function mostrarProdutos() {
+  const catalogo = $("catalogo");
+
+  catalogo.replaceChildren();
+
+  const todasCategorias = [
+    ...new Set([
+      ...categorias,
+      ...produtos.map(p => p.categoria)
+    ])
+  ];
+
+  todasCategorias.forEach((categoria, indice) => {
+    const secao = document.createElement("section");
+    secao.className = "categoria";
+    secao.id = "categoria-" + indice;
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = categoria;
+
+    const lista = document.createElement("div");
+    lista.className = "produtos";
+
+    produtos
+      .filter(p => p.categoria === categoria)
+      .forEach(produto => {
+
+        const card = document.createElement("div");
+        card.className = "produto";
+
+        if (produto.foto) {
+          const img = document.createElement("img");
+          img.src = produto.foto;
+          img.alt = produto.nome;
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+
+        const info = document.createElement("div");
+        info.className = "produto-info";
+
+        const nome = document.createElement("h3");
+        nome.textContent = produto.nome;
+
+        const descricao = document.createElement("p");
+        descricao.textContent = produto.descricao;
+
+        const preco = document.createElement("div");
+        preco.className = "preco";
+        preco.textContent = dinheiro(produto.preco);
+
+        const pegar = document.createElement("button");
+        pegar.className = "botao";
+        pegar.textContent = "Pegar";
+
+        pegar.onclick = () => adicionarCarrinho(produto);
+
+        info.append(nome, descricao, preco, pegar);
+        card.appendChild(info);
+
+        lista.appendChild(card);
+      });
+
+    secao.append(titulo, lista);
+    catalogo.appendChild(secao);
+  });
+}
+
+// LOGIN ADMINISTRATIVO
+
+async function abrirAdmin() {
+  const resultado = await db.auth.getUser();
+
+  if (resultado.data.user?.id === ADMIN_UID) {
+    abrir("adminModal");
+  } else {
+    abrir("loginModal");
+  }
+}
+
+$("loginForm").onsubmit = async evento => {
+  evento.preventDefault();
+
+  $("loginStatus").textContent = "Entrando...";
+
+  const resultado = await db.auth.signInWithPassword({
+    email: $("emailAdmin").value.trim(),
+    password: $("senhaAdmin").value
+  });
+
+  if (resultado.error) {
+    $("loginStatus").textContent =
+      "Não foi possível entrar: " +
+      resultado.error.message;
+    return;
+  }
+
+  if (resultado.data.user?.id !== ADMIN_UID) {
+    await db.auth.signOut();
+
+    $("loginStatus").textContent =
+      "Usuário sem permissão de administrador.";
+
+    return;
+  }
+
+  $("senhaAdmin").value = "";
+
+  fechar("loginModal");
+  abrir("adminModal");
+};
+
+async function sairAdmin() {
+  await db.auth.signOut();
+  fechar("adminModal");
+}
+
+// ENVIO DE FOTOS
+
+async function enviarFoto(arquivo) {
+  if (!arquivo) {
+    throw new Error("Escolha uma foto.");
+  }
+
+  const tipos = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!tipos.includes(arquivo.type)) {
+    throw new Error("Use JPG, PNG ou WEBP.");
+  }
+
+  if (arquivo.size > 5 * 1024 * 1024) {
+    throw new Error("A foto deve ter até 5 MB.");
+  }
+
+  const extensao =
+    arquivo.type === "image/png" ? "png" :
+    arquivo.type === "image/webp" ? "webp" :
+    "jpg";
+
+  const caminho =
+    "catalogo/" +
+    crypto.randomUUID() +
+    "." +
+    extensao;
+
+  verificar(
+    await db.storage
+      .from(BUCKET)
+      .upload(caminho, arquivo, {
+        contentType: arquivo.type,
+        upsert: false
+      })
+  );
+
+  const resultado = db.storage
+    .from(BUCKET)
+    .getPublicUrl(caminho);
+
+  return resultado.data.publicUrl;
+}
+
+// SALVAR FOTO PRINCIPAL
+
+async function salvarFotoPrincipal() {
+  try {
+    const arquivo = $("arquivoPrincipal").files[0];
+
+    status("Enviando foto principal...");
+
+    const url = await enviarFoto(arquivo);
+
+    verificar(
+      await db.from("configuracoes").upsert({
+        chave: "hero",
+        valor: url
+      })
+    );
+
+    await carregarLoja();
+
+    status("Foto principal publicada com sucesso!");
+
+  } catch (erro) {
+    status("Erro: " + erro.message);
+  }
+}
+
+// SALVAR PRODUTOS
+
+$("formProduto").onsubmit = async evento => {
+  evento.preventDefault();
+
+  try {
+    status("Salvando produto...");
+
+    const id = $("produtoId").value ||
+      "p_" + crypto.randomUUID();
+
+    const anterior = produtos.find(p => p.id === id);
+
+    let foto = anterior?.foto || "";
+
+    const arquivo = $("fotoProduto").files[0];
+
+    if (arquivo) {
+      foto = await enviarFoto(arquivo);
+    }
+
+    const produto = {
+      id: id,
+      nome: $("nomeProduto").value.trim(),
+      descricao: $("descricaoProduto").value.trim(),
+      preco: Number($("precoProduto").value),
+      categoria: $("categoriaProduto").value,
+      foto: foto
+    };
+
+    if (
+      !produto.nome ||
+      !produto.descricao ||
+      !Number.isFinite(produto.preco) ||
+      produto.preco <= 0
+    ) {
+      throw new Error("Preencha os dados corretamente.");
+    }
+
+    verificar(
+      await db
+        .from("produtos")
+        .upsert(produto, {
+          onConflict: "id"
+        })
+    );
+
+    limparProduto();
+
+    await carregarLoja();
+
+    status("Produto publicado para todos os clientes!");
+
+  } catch (erro) {
+    status("Erro: " + erro.message);
+  }
+};
+
+function limparProduto() {
+  $("formProduto").reset();
+  $("produtoId").value = "";
+}
+
+// LISTA ADMINISTRATIVA
+
+function mostrarAdmin() {
+  const lista = $("listaAdmin");
+
+  lista.replaceChildren();
+
+  produtos.forEach(produto => {
+    const linha = document.createElement("div");
+    linha.className = "linha";
+
+    const nome = document.createElement("p");
+    nome.textContent =
+      produto.nome + " - " + dinheiro(produto.preco);
+
+    const editar = document.createElement("button");
+    editar.textContent = "Editar";
+
+    editar.onclick = () => {
+      $("produtoId").value = produto.id;
+      $("nomeProduto").value = produto.nome;
+      $("descricaoProduto").value = produto.descricao;
+      $("precoProduto").value = produto.preco;
+      $("categoriaProduto").value = produto.categoria;
+      $("fotoProduto").value = "";
+
+      $("formProduto").scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+
+    const excluir = document.createElement("button");
+    excluir.textContent = "Excluir";
+
+    excluir.onclick = async () => {
+      if (!confirm("Excluir " + produto.nome + "?")) {
         return;
       }
-      askConfirm(`Excluir a categoria "${cat}"?`, () => {
-        categories = categories.filter(x => x !== cat);
-        lsSet(CAT_KEY, JSON.stringify(categories));
-        render();
-        notify('Categoria excluída.', 'success');
-      });
-    };
-    line.append(del);
-    list.append(line);
-  }
-  if (categories.includes(selected)) select.value = selected;
-}
 
-// Hero
-function renderHero() {
-  const box = $('heroVisual');
-  const photo = lsGet(HERO_KEY) || '';
-  box.replaceChildren();
-  if (safePhoto(photo)) {
-    const img = node('img', 'hero-image');
-    img.src = photo;
-    img.alt = 'Foto de destaque do Ateliê Nély Crochê';
-    img.onerror = () => { box.replaceChildren(); renderHeroFallback(box); };
-    box.append(img);
-  } else {
-    renderHeroFallback(box);
-  }
-}
-function renderHeroFallback(box) {
-  const art = node('div', 'hero-art');
-  art.append(
-    node('div', 'hero-art-title', 'Ateliê Nély Crochê'),
-    node('div', 'hero-art-sub', 'FEITO À MÃO • PONTO A PONTO')
-  );
-  box.append(art);
-}
+      try {
+        verificar(
+          await db
+            .from("produtos")
+            .delete()
+            .eq("id", produto.id)
+        );
 
-// Subtotal dos produtos
-function total() {
-  return Math.round(cart.reduce((a, p) => a + Math.round(p.price * 100) * p.qty, 0)) / 100;
-}
+        await carregarLoja();
 
-// Lógica de frete
-function getShipMode() {
-  const el = document.querySelector('input[name="shipMode"]:checked');
-  return el ? el.value : 'delivery';
-}
+        status("Produto excluído.");
 
-function normalizeCity(s) {
-  return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
-function calcShipping(sub) {
-  const mode = getShipMode();
-  if (mode === 'pickup') {
-    return { mode: 'pickup', known: true, cost: 0, label: 'Retirada no Ateliê (Araras/SP)', free: false };
-  }
-  const city = $('city').value.trim();
-  const state = $('state').value.trim().toUpperCase();
-  if (!state) {
-    return { mode: 'delivery', known: false, cost: 0, label: 'Frete estimado', free: false };
-  }
-  if (shippingRates.freeMin > 0 && sub >= shippingRates.freeMin) {
-    const dest = city ? `${city}/${state}` : state;
-    return { mode: 'delivery', known: true, cost: 0, label: `Frete grátis (${dest})`, free: true };
-  }
-  let cost = shippingRates.other;
-  let label = `Frete estimado para ${state}`;
-  if (state === 'SP' && normalizeCity(city) === 'araras') {
-    cost = shippingRates.araras;
-    label = 'Entrega local em Araras/SP';
-  } else if (state === 'SP') {
-    cost = shippingRates.sp;
-    label = 'Frete estimado para SP';
-  } else if (state === 'RJ') {
-    cost = shippingRates.rj;
-    label = 'Frete estimado para RJ';
-  } else if (state === 'RS') {
-    cost = shippingRates.rs;
-    label = 'Frete estimado para RS';
-  } else if (NEAR_STATES.has(state)) {
-    cost = shippingRates.near;
-    label = `Frete estimado para ${state}`;
-  }
-  return { mode: 'delivery', known: true, cost: Math.round(cost * 100) / 100, label, free: false };
-}
-
-function renderShippingSummary() {
-  const sub = total();
-  const ship = calcShipping(sub);
-  const grand = Math.round((sub + (ship.known ? ship.cost : 0)) * 100) / 100;
-
-  $('sumSubtotal').textContent = brl(sub);
-  $('sumShippingLabel').textContent = ship.label;
-
-  const shipValEl = $('sumShipping');
-  if (!ship.known) {
-    shipValEl.textContent = 'Informe o CEP/UF';
-  } else if (ship.mode === 'pickup') {
-    shipValEl.textContent = 'R$ 0,00';
-  } else if (ship.free) {
-    shipValEl.textContent = 'Grátis';
-  } else {
-    shipValEl.textContent = brl(ship.cost);
-  }
-
-  $('sumGrandTotal').textContent = brl(grand);
-
-  const note = $('shippingNote');
-  if (ship.mode === 'pickup') {
-    note.textContent = 'Você pode retirar seu pedido no Ateliê em Araras/SP após confirmação pelo WhatsApp.';
-  } else if (shippingRates.freeMin > 0 && !ship.free && sub > 0 && sub < shippingRates.freeMin) {
-    const falta = Math.round((shippingRates.freeMin - sub) * 100) / 100;
-    note.textContent = `Faltam ${brl(falta)} para frete grátis! Estimativa por estado/cidade (origem: Araras/SP), confirmada no WhatsApp.`;
-  } else {
-    note.textContent = 'Estimativa por estado/cidade (origem: Araras/SP). O valor exato será confirmado pelo WhatsApp.';
-  }
-}
-
-function syncShipModeUI() {
-  const isPickup = getShipMode() === 'pickup';
-  $('optDelivery').classList.toggle('active', !isPickup);
-  $('optPickup').classList.toggle('active', isPickup);
-  $('deliveryFields').style.display = isPickup ? 'none' : 'grid';
-  for (const id of ['cep', 'street', 'number', 'neighborhood', 'city', 'state']) {
-    $(id).required = !isPickup;
-  }
-  renderShippingSummary();
-}
-
-function fillShippingAdminForm() {
-  $('shipAraras').value = shippingRates.araras;
-  $('shipSP').value = shippingRates.sp;
-  $('shipRJ').value = shippingRates.rj;
-  $('shipRS').value = shippingRates.rs;
-  $('shipNear').value = shippingRates.near;
-  $('shipOther').value = shippingRates.other;
-  $('shipFreeMin').value = shippingRates.freeMin;
-}
-
-// Renderização do carrinho
-function renderCart() {
-  const count = cart.reduce((a, p) => a + p.qty, 0);
-  $('count').textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
-  $('total').textContent = brl(total());
-  $('cartSum').textContent = 'Subtotal: ' + brl(total());
-
-  const box = $('items');
-  box.replaceChildren();
-  if (!cart.length) {
-    box.append(node('p', 'muted', 'Seu carrinho está vazio.'));
-  }
-  for (const p of cart) {
-    const line = node('div', 'item');
-    const info = node('div');
-    info.append(node('strong', '', p.name), node('div', 'muted', brl(p.price) + ' cada'));
-    const controls = node('div', 'controls');
-    for (const [label, delta] of [['−', -1], ['+', 1]]) {
-      const b = node('button', 'secondary', label);
-      b.type = 'button';
-      b.setAttribute('aria-label', delta > 0 ? 'Aumentar quantidade' : 'Diminuir quantidade');
-      b.addEventListener('click', () => {
-        p.qty += delta;
-        if (p.qty <= 0) cart = cart.filter(x => x.id !== p.id);
-        renderCart();
-        render();
-      });
-      if (delta === 1) controls.append(node('span', '', String(p.qty)));
-      controls.append(b);
-    }
-    line.append(info, controls);
-    box.append(line);
-  }
-  renderShippingSummary();
-}
-
-// Lista de produtos no admin
-function renderAdmin() {
-  const box = $('adminList');
-  box.replaceChildren();
-  for (const p of products) {
-    const line = node('div', 'adminitem');
-    const actions = node('div');
-    line.append(node('span', '', `${p.name} · ${brl(p.price)}`));
-
-    const edit = node('button', 'secondary', 'Editar');
-    edit.type = 'button';
-    edit.onclick = () => {
-      $('productId').value = p.id;
-      $('productName').value = p.name;
-      $('productDesc').value = p.desc;
-      $('productPrice').value = p.price;
-      $('productCategory').value = p.category;
-      $('productPhoto').value = p.photo.startsWith('https://') ? p.photo : '';
-      $('productFile').value = '';
-      $('productForm').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } catch (erro) {
+        status(erro.message);
+      }
     };
 
-    const del = node('button', 'danger', 'Excluir');
-    del.type = 'button';
-    del.onclick = () => {
-      askConfirm(`Excluir o produto "${p.name}"?`, () => {
-        products = products.filter(x => x.id !== p.id);
-        cart = cart.filter(x => x.id !== p.id);
-        saveProducts();
-        renderCart();
-        render();
-        notify('Produto excluído.', 'success');
-      });
-    };
-
-    actions.append(edit, del);
-    line.append(actions);
-    box.append(line);
-  }
-}
-
-// Geração válida de Pix (TLV + CRC16-CCITT)
-function tlv(id, value) {
-  const str = String(value);
-  const len = new TextEncoder().encode(str).length;
-  if (len > 99) throw new Error('Campo Pix muito longo');
-  return id + String(len).padStart(2, '0') + str;
-}
-function crc16(s) {
-  let crc = 0xffff;
-  for (const b of new TextEncoder().encode(s)) {
-    crc ^= b << 8;
-    for (let i = 0; i < 8; i++) {
-      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4, '0');
-}
-function pixCode(amount) {
-  const val = Number(amount);
-  const formatted = Number.isFinite(val) && val > 0 ? val.toFixed(2) : '0.00';
-  const merchant = tlv('00', 'br.gov.bcb.pix') + tlv('01', CONFIG.pixKey);
-  const amountField = Number(formatted) > 0 ? tlv('54', formatted) : '';
-  const base =
-    tlv('00', '01') +
-    tlv('26', merchant) +
-    tlv('52', '0000') +
-    tlv('53', '986') +
-    amountField +
-    tlv('58', 'BR') +
-    tlv('59', CONFIG.store.slice(0, 25)) +
-    tlv('60', CONFIG.pixCity.slice(0, 15)) +
-    tlv('62', tlv('05', '***')) +
-    '6304';
-  return base + crc16(base);
-}
-
-// Resumo textual do pedido
-function summary(o) {
-  const addrText = o.shipMode === 'pickup'
-    ? 'Retirada no Ateliê (Araras/SP)'
-    : [
-        `${o.street}, ${o.number}${o.complement ? ' - ' + o.complement : ''}`,
-        `${o.neighborhood}`,
-        `${o.city} - ${o.state}`,
-        `CEP: ${o.cep}`
-      ].join(', ');
-  return [
-    'Ateliê Nély Crochê',
-    `Cliente: ${o.name}`,
-    `WhatsApp: ${o.phone}`,
-    `Entrega: ${addrText}`,
-    '',
-    ...o.items.map(p => `${p.qty}x ${p.name} — ${brl(p.qty * p.price)}`),
-    '',
-    `Subtotal: ${brl(o.subtotal)}`,
-    `${o.shippingLabel}: ${o.shipping === 0 ? (o.shipMode === 'pickup' ? 'R$ 0,00' : 'Grátis') : brl(o.shipping)}`,
-    `Total final: ${brl(o.total)}`
-  ].join('\n');
-}
-
-// Temporizador regressivo de 5 horas
-function startPixTimer(deadlineMs) {
-  const box = $('pixTimerBox');
-  const clock = $('pixTimer');
-  const label = $('pixTimerLabel');
-  if (!Number.isFinite(deadlineMs)) return;
-
-  box.classList.add('show');
-  box.classList.remove('expired');
-  if (pixInterval) clearInterval(pixInterval);
-
-  const tick = () => {
-    const diff = deadlineMs - Date.now();
-    if (diff <= 0) {
-      clearInterval(pixInterval);
-      pixInterval = null;
-      clock.textContent = '00:00:00';
-      label.textContent = 'Prazo de 5 horas encerrado. Gere um novo pedido se necessário.';
-      box.classList.add('expired');
-      return;
-    }
-    const totalSec = Math.floor(diff / 1000);
-    const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-    const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-    const s = String(totalSec % 60).padStart(2, '0');
-    label.textContent = 'Você tem até 5 horas para realizar o pagamento:';
-    clock.textContent = `${h}:${m}:${s}`;
-  };
-  tick();
-  pixInterval = setInterval(tick, 1000);
-}
-
-// Busca automática de CEP via ViaCEP
-$('cep').addEventListener('input', async e => {
-  const input = e.target;
-  const digits = input.value.replace(/\D/g, '').slice(0, 8);
-  input.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
-
-  const cepStatus = $('cepStatus');
-  if (digits.length < 8) {
-    if (cepAbort) { cepAbort.abort(); cepAbort = null; }
-    cepStatus.textContent = '';
-    cepStatus.classList.remove('error');
-    return;
-  }
-
-  cepStatus.textContent = 'Buscando CEP...';
-  cepStatus.classList.remove('error');
-
-  if (cepAbort) cepAbort.abort();
-  cepAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
-
-  try {
-    const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`, {
-      signal: cepAbort ? cepAbort.signal : undefined
-    });
-    if (!res.ok) throw new Error('Falha na consulta');
-    const data = await res.json();
-    if (data.erro) {
-      cepStatus.textContent = 'CEP não encontrado. Preencha manualmente.';
-      cepStatus.classList.add('error');
-      return;
-    }
-    if (data.logradouro) $('street').value = data.logradouro;
-    if (data.bairro) $('neighborhood').value = data.bairro;
-    if (data.localidade) $('city').value = data.localidade;
-    if (data.uf) $('state').value = data.uf.toUpperCase();
-
-    const ufLabel = ['SP', 'RJ', 'RS'].includes(data.uf) ? ` — destaque ${data.uf}` : '';
-    cepStatus.textContent = `Endereço encontrado (${data.localidade} - ${data.uf}${ufLabel})`;
-    cepStatus.classList.remove('error');
-    renderShippingSummary();
-    $('number').focus();
-  } catch (err) {
-    if (err && err.name === 'AbortError') return;
-    cepStatus.textContent = 'Não foi possível buscar o CEP (offline). Preencha manualmente.';
-    cepStatus.classList.add('error');
-  }
-});
-
-$('city').addEventListener('input', renderShippingSummary);
-$('state').addEventListener('change', renderShippingSummary);
-document.querySelectorAll('input[name="shipMode"]').forEach(r => r.addEventListener('change', syncShipModeUI));
-
-// Navegação e abertura de modais
-$('shop').onclick = $('verProdutos').onclick = () => $('catalog').scrollIntoView({ behavior: 'smooth' });
-$('adminOpen').onclick = () => {
-  $('adminPassword').value = '';
-  $('authError').textContent = '';
-  show('authModal');
-};
-$('authForm').onsubmit = e => {
-  e.preventDefault();
-  if ($('adminPassword').value === '1720') {
-    hide('authModal');
-    $('adminPassword').value = '';
-    fillShippingAdminForm();
-    show('adminModal');
-  } else {
-    $('authError').textContent = 'Senha incorreta.';
-    $('adminPassword').value = '';
-  }
-};
-$('cartOpen').onclick = () => { renderCart(); show('cartModal'); };
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => hide(b.dataset.close));
-document.querySelectorAll('.overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) hide(m.id); }));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(m => hide(m.id));
-});
-
-// Checkout -> Gerar Pix
-$('checkout').onsubmit = e => {
-  e.preventDefault();
-  if (!cart.length) { notify('Adicione um produto ao carrinho.', 'error'); return; }
-
-  const name = $('customer').value.trim();
-  const phone = $('phone').value.trim();
-  const shipMode = getShipMode();
-  const cep = $('cep').value.trim();
-  const cepDigits = cep.replace(/\D/g, '');
-  const street = $('street').value.trim();
-  const number = $('number').value.trim();
-  const complement = $('complement').value.trim();
-  const neighborhood = $('neighborhood').value.trim();
-  const city = $('city').value.trim();
-  const state = $('state').value.trim().toUpperCase();
-
-  if (!name || !phone) {
-    notify('Preencha nome completo e WhatsApp.', 'error');
-    return;
-  }
-  if (shipMode === 'delivery') {
-    if (cepDigits.length !== 8) {
-      notify('Informe um CEP válido com 8 dígitos.', 'error');
-      $('cep').focus();
-      return;
-    }
-    if (!street || !number || !neighborhood || !city || !state) {
-      notify('Preencha todos os campos obrigatórios de entrega.', 'error');
-      return;
-    }
-  }
-
-  const subtotal = total();
-  const ship = calcShipping(subtotal);
-  const grandTotal = Math.round((subtotal + ship.cost) * 100) / 100;
-
-  order = {
-    name, phone, shipMode, cep, street, number, complement, neighborhood, city, state,
-    items: cart.map(p => ({ ...p })),
-    subtotal,
-    shipping: ship.cost,
-    shippingLabel: ship.label,
-    total: grandTotal
-  };
-
-  let code = '';
-  try {
-    code = pixCode(order.total);
-  } catch (err) {
-    notify('Erro ao gerar código Pix: ' + err.message, 'error');
-    return;
-  }
-
-  $('orderSummary').textContent = summary(order);
-  $('payload').value = code;
-  $('copyStatus').textContent = '';
-  $('copyStatus').classList.remove('error');
-
-  // Restaura temporizador se já estiver ativo para evitar perda ao reabrir
-  const savedDeadline = Number(lsGet(PIX_DEADLINE_KEY) || 0);
-  if (savedDeadline > Date.now()) {
-    startPixTimer(savedDeadline);
-  } else {
-    $('pixTimerBox').classList.remove('show', 'expired');
-    if (pixInterval) { clearInterval(pixInterval); pixInterval = null; }
-  }
-
-  const qr = $('qr');
-  qr.replaceChildren();
-  if (typeof window.QRCode === 'function') {
-    try {
-      new QRCode(qr, { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
-    } catch {
-      qr.append(node('p', 'muted', 'Não foi possível desenhar o QR Code. Use o Pix Copia e Cola.'));
-    }
-  } else {
-    qr.append(node('p', 'muted', 'QR Code indisponível sem conexão. Utilize o Pix Copia e Cola.'));
-  }
-
-  $('wa').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(
-    'Olá! Gostaria de confirmar meu pedido:\n\n' +
-    summary(order) +
-    '\n\nAguardo confirmação de disponibilidade, frete e pagamento.'
-  );
-
-  hide('cartModal');
-  show('pixModal');
-};
-
-// Botão Copiar Pix (seguro com fallback execCommand) + Temporizador de 5 horas
-$('copy').onclick = () => {
-  const payload = $('payload');
-  let copied = false;
-  try {
-    payload.focus();
-    payload.select();
-    payload.setSelectionRange(0, payload.value.length);
-    copied = document.execCommand('copy');
-  } catch {
-    copied = false;
-  }
-
-  if (copied) {
-    $('copyStatus').textContent = 'Código Pix copiado com sucesso!';
-    $('copyStatus').classList.remove('error');
-    notify('Código Pix copiado!', 'success');
-  } else {
-    $('copyStatus').textContent = 'Selecione e copie o código Pix manualmente.';
-    $('copyStatus').classList.add('error');
-  }
-
-  // Inicia (ou reinicia) o prazo de 5 horas
-  const deadline = Date.now() + 5 * 60 * 60 * 1000;
-  lsSet(PIX_DEADLINE_KEY, String(deadline));
-  startPixTimer(deadline);
-};
-
-// Admin: Categorias
-$('categoryForm').onsubmit = e => {
-  e.preventDefault();
-  const cat = $('categoryName').value.trim();
-  if (!cat) return;
-  if (categories.some(x => x.toLocaleLowerCase('pt-BR') === cat.toLocaleLowerCase('pt-BR'))) {
-    notify('Esta categoria já existe.', 'error');
-    return;
-  }
-  categories.push(cat);
-  lsSet(CAT_KEY, JSON.stringify(categories));
-  $('categoryForm').reset();
-  render();
-  $('productCategory').value = cat;
-  notify('Categoria criada!', 'success');
-};
-
-// Admin: Foto principal
-$('heroFile').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  if (f.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(f.type)) {
-    notify('Escolha JPG, PNG, WEBP ou GIF de até 1 MB.', 'error');
-    e.target.value = '';
-    return;
-  }
-  const r = new FileReader();
-  r.onload = () => {
-    if (lsSet(HERO_KEY, String(r.result))) {
-      renderHero();
-      $('adminStatus').textContent = 'Foto principal salva neste navegador.';
-      notify('Foto principal atualizada!', 'success');
-    } else {
-      notify('Espaço insuficiente para salvar a foto.', 'error');
-    }
-  };
-  r.readAsDataURL(f);
-};
-$('removeHero').onclick = () => {
-  lsRemove(HERO_KEY);
-  $('heroFile').value = '';
-  renderHero();
-  notify('Foto principal removida.', 'success');
-};
-
-// Admin: Produtos
-$('clear').onclick = () => {
-  $('productForm').reset();
-  $('productId').value = '';
-};
-$('productForm').onsubmit = async e => {
-  e.preventDefault();
-  let photo = $('productPhoto').value.trim();
-  const file = $('productFile').files[0];
-  if (file) {
-    if (file.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-      notify('Use uma imagem JPG, PNG, WEBP ou GIF de até 1 MB.', 'error');
-      return;
-    }
-    try {
-      photo = await new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result));
-        r.onerror = () => reject(new Error('Falha ao ler imagem'));
-        r.readAsDataURL(file);
-      });
-    } catch {
-      notify('Não foi possível ler a imagem selecionada.', 'error');
-      return;
-    }
-  }
-  const price = Number($('productPrice').value);
-  if (!Number.isFinite(price) || price <= 0 || price > 999999) {
-    notify('Informe um preço válido.', 'error');
-    return;
-  }
-  const id = $('productId').value || ('p_' + Date.now());
-  const p = cleanProduct({
-    id,
-    name: $('productName').value.trim(),
-    desc: $('productDesc').value.trim(),
-    price,
-    photo,
-    category: $('productCategory').value
+    linha.append(nome, editar, excluir);
+    lista.appendChild(linha);
   });
-  if (!p.name || !p.desc) {
-    notify('Preencha nome e descrição.', 'error');
+}
+
+// CARRINHO
+
+function adicionarCarrinho(produto) {
+  const existente = carrinho.find(
+    item => item.id === produto.id
+  );
+
+  if (existente) {
+    existente.quantidade++;
+  } else {
+    carrinho.push({
+      ...produto,
+      quantidade: 1
+    });
+  }
+
+  atualizarCarrinho();
+}
+
+function calcularTotal() {
+  return carrinho.reduce(
+    (total, item) =>
+      total + item.preco * item.quantidade,
+    0
+  );
+}
+
+function atualizarCarrinho() {
+  const quantidade = carrinho.reduce(
+    (total, item) => total + item.quantidade,
+    0
+  );
+
+  $("totalCarrinho").textContent =
+    quantidade + " itens - " + dinheiro(calcularTotal());
+
+  $("valorTotal").textContent =
+    "Total dos produtos: " + dinheiro(calcularTotal());
+
+  const lista = $("itensCarrinho");
+  lista.replaceChildren();
+
+  carrinho.forEach(item => {
+    const linha = document.createElement("div");
+    linha.className = "linha";
+
+    const texto = document.createElement("p");
+
+    texto.textContent =
+      item.quantidade + "x " +
+      item.nome + " - " +
+      dinheiro(item.preco * item.quantidade);
+
+    const remover = document.createElement("button");
+    remover.textContent = "Remover";
+
+    remover.onclick = () => {
+      carrinho = carrinho.filter(
+        p => p.id !== item.id
+      );
+
+      atualizarCarrinho();
+    };
+
+    linha.append(texto, remover);
+    lista.appendChild(linha);
+  });
+}
+
+function abrirCarrinho() {
+  atualizarCarrinho();
+  abrir("carrinhoModal");
+}
+
+// WHATSAPP
+
+function enviarPedido() {
+  if (!carrinho.length) {
+    alert("Seu carrinho está vazio.");
     return;
   }
-  const i = products.findIndex(x => x.id === id);
-  if (i >= 0) products[i] = p;
-  else products.push(p);
 
-  if (saveProducts()) {
-    render();
-    $('clear').click();
-    $('adminStatus').textContent = 'Produto salvo neste navegador.';
-    notify('Produto salvo!', 'success');
+  const nome = $("nomeCliente").value.trim();
+  const telefone = $("telefoneCliente").value.trim();
+
+  if (!nome || !telefone) {
+    alert("Informe seu nome e WhatsApp.");
+    return;
   }
-};
 
-// Admin: Tabela de frete
-$('shippingForm').onsubmit = e => {
-  e.preventDefault();
-  shippingRates = {
-    araras: Math.max(0, Number($('shipAraras').value) || 0),
-    sp: Math.max(0, Number($('shipSP').value) || 0),
-    rj: Math.max(0, Number($('shipRJ').value) || 0),
-    rs: Math.max(0, Number($('shipRS').value) || 0),
-    near: Math.max(0, Number($('shipNear').value) || 0),
-    other: Math.max(0, Number($('shipOther').value) || 0),
-    freeMin: Math.max(0, Number($('shipFreeMin').value) || 0)
-  };
-  if (lsSet(SHIPPING_KEY, JSON.stringify(shippingRates))) {
-    $('adminStatus').textContent = 'Tabela de frete salva neste navegador.';
-    notify('Tabela de frete atualizada!', 'success');
-  } else {
-    notify('Não foi possível salvar a tabela de frete.', 'error');
-  }
-  renderShippingSummary();
-};
+  let mensagem =
+    "Olá! Gostaria de fazer um pedido no Ateliê Nély Crochê.\n\n";
 
-// Admin: Exportar / Importar
-$('export').onclick = () => {
-  const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = node('a');
-  a.href = url;
-  a.download = 'catalogo-atelie-nely.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-$('import').onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  try {
-    if (f.size > 5 * 1024 * 1024) throw new Error('Arquivo muito grande');
-    const data = JSON.parse(await f.text());
-    if (!Array.isArray(data) || data.length > 200) throw new Error('Formato inválido');
-    const list = data.map(cleanProduct);
-    if (list.some(p => !p.name || !p.desc || !Number.isFinite(p.price) || p.price <= 0)) {
-      throw new Error('Produto inválido');
-    }
-    askConfirm('Substituir catálogo local pelo arquivo importado?', () => {
-      products = list;
-      saveProducts();
-      render();
-      $('adminStatus').textContent = 'Catálogo importado.';
-      notify('Catálogo importado com sucesso!', 'success');
-    });
-  } catch (err) {
-    notify('Não foi possível importar: ' + err.message, 'error');
-  }
-  e.target.value = '';
-};
+  mensagem += "Cliente: " + nome + "\n";
+  mensagem += "WhatsApp: " + telefone + "\n\n";
 
-// Inicialização
-render();
-renderHero();
-renderCart();
-fillShippingAdminForm();
-syncShipModeUI();
+  carrinho.forEach(item => {
+    mensagem +=
+      item.quantidade + "x " +
+      item.nome + " - " +
+      dinheiro(item.preco * item.quantidade) +
+      "\n";
+  });
+
+  mensagem +=
+    "\nSubtotal: " + dinheiro(calcularTotal());
+
+  mensagem +=
+    "\n\nGostaria de confirmar disponibilidade, entrega e pagamento.";
+
+  const link =
+    "https://wa.me/5519995901718?text=" +
+    encodeURIComponent(mensagem);
+
+  window.location.href = link;
+}
+
+// INICIAR SITE
+
+carregarLoja();
+atualizarCarrinho();
+
 </script>
+
 </body>
 </html>
