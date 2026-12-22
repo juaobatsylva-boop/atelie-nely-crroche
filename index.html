@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ateliê Nély Crochê | Feito à mão</title>
-<meta name="description" content="Peças de crochê artesanais feitas com carinho em Araras/SP.">
+<meta name="description" content="Peças artesanais de crochê feitas com carinho em Araras/SP.">
 
 <style>
 :root{
@@ -66,18 +66,47 @@ header{
   background:#eaf7f6;
   color:var(--escuro);
 }
+
+/* FOTO PRINCIPAL E ENFEITES */
+
 .hero{
   padding:25px 15px;
   text-align:center;
 }
-.hero img{
+.moldura-croche{
+  position:relative;
+  max-width:850px;
+  margin:0 auto 25px;
+  padding:15px 15px 70px;
+}
+.moldura-croche #fotoPrincipal{
+  position:relative;
+  z-index:1;
+  max-width:650px;
+  margin:auto;
+}
+.hero img.foto-destaque{
   display:block;
   width:100%;
-  max-width:650px;
   height:270px;
-  margin:auto;
   object-fit:cover;
   border-radius:20px;
+}
+.enfeite-croche{
+  position:absolute;
+  z-index:2;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+}
+.foto-padrao{
+  background:linear-gradient(#e7f3f0,#f2e6db);
+  border-radius:20px;
+  padding:90px 10px;
+  color:var(--escuro);
+  font:italic 28px Georgia,serif;
 }
 .hero h1{
   font:normal 30px Georgia,serif;
@@ -87,14 +116,10 @@ header{
   color:var(--escuro);
   font:italic 18px Georgia,serif;
 }
-.foto-padrao{
-  background:linear-gradient(#e7f3f0,#f2e6db);
-  border-radius:20px;
-  padding:90px 10px;
-  max-width:650px;
-  margin:auto;
-  color:var(--escuro);
-  font:italic 28px Georgia,serif;
+@media(max-width:600px){
+  .moldura-croche{
+    padding:10px 5px 45px;
+  }
 }
 
 /* FAIXA ROSA ANIMADA */
@@ -194,7 +219,7 @@ footer a{
   color:var(--escuro);
 }
 
-/* JANELAS */
+/* MODAIS */
 
 .modal{
   display:none;
@@ -286,8 +311,20 @@ label{
 <nav class="categorias" id="menuCategorias"></nav>
 
 <section class="hero">
-  <div id="fotoPrincipal">
-    <div class="foto-padrao">Ateliê Nély Crochê</div>
+
+  <div class="moldura-croche">
+
+    <div id="fotoPrincipal">
+      <div class="foto-padrao">Ateliê Nély Crochê</div>
+    </div>
+
+    <img
+      src="enfeite-croche.png"
+      class="enfeite-croche"
+      alt=""
+      aria-hidden="true"
+    >
+
   </div>
 
   <h1>CATÁLOGO<br>DE PRODUTOS</h1>
@@ -299,7 +336,7 @@ label{
   <p>Jesus te ama</p>
 </section>
 
-<!-- FAIXA ROLANTE -->
+<!-- FAIXA ANIMADA -->
 
 <div class="faixa">
   <div class="faixa-rolante">
@@ -627,7 +664,7 @@ label{
 <script>
 "use strict";
 
-// CONEXÃO SUPABASE
+// CONFIGURAÇÕES DO SUPABASE
 
 const SUPABASE_URL =
   "https://mnptqczrvemanydkostq.supabase.co";
@@ -712,8 +749,6 @@ function irProdutos() {
 }
 
 // CARREGAR LOJA
-// Produtos e configurações são carregados separadamente.
-// Assim, um erro nos produtos não impede a foto principal.
 
 async function carregarLoja() {
   await Promise.all([
@@ -746,11 +781,10 @@ async function carregarProdutos() {
 
   } catch (erro) {
     console.error("Produtos:",erro);
+    produtos = [];
 
     $("catalogo").textContent =
       "Erro ao carregar produtos: " + erro.message;
-
-    produtos = [];
   }
 }
 
@@ -816,6 +850,7 @@ function mostrarFotoPrincipal() {
   }
 
   const imagem = criar("img");
+  imagem.className = "foto-destaque";
   imagem.src = fotoDestaque;
   imagem.alt = "Foto principal do Ateliê Nély Crochê";
 
@@ -957,9 +992,9 @@ function mostrarProdutos() {
         imagem.loading = "lazy";
 
         imagem.onerror = () => {
-          imagem.replaceWith(
-            criar("div","Foto indisponível")
-          );
+          const vazio = criar("div","Foto indisponível");
+          vazio.className = "sem-foto";
+          imagem.replaceWith(vazio);
         };
 
         card.append(imagem);
@@ -1085,7 +1120,7 @@ async function enviarFoto(arquivo) {
     .data.publicUrl;
 }
 
-// SALVAR FOTO PRINCIPAL
+// FOTO PRINCIPAL
 
 async function salvarFotoPrincipal() {
   try {
