@@ -22,9 +22,12 @@ html{scroll-behavior:smooth;overflow-x:clip}
 body{
   margin:0;background:var(--fundo);color:var(--texto);
   font:15px/1.45 Arial,sans-serif;
-  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
   overflow-x:clip;
   -webkit-text-size-adjust:100%;
+}
+body.tem-carrinho{
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
 }
 button,input,select,textarea{font:inherit;touch-action:manipulation}
 button{
@@ -47,13 +50,6 @@ header{
 .logo{
   display:inline-block;background:none;color:var(--texto);
   font:italic 22px Georgia,serif;padding:2px 8px;
-}
-.escrita-mao{
-  background:none;border:0;border-radius:0;padding:6px 10px;min-height:40px;
-  color:var(--verde);
-  font-family:'Dancing Script',cursive;
-  font-size:26px;font-weight:700;line-height:1.15;
-  cursor:pointer;
 }
 .categorias{
   display:flex;gap:8px;overflow-x:auto;
@@ -89,11 +85,11 @@ header{
 }
 .faixa-rolante{
   display:flex;width:max-content;
-  animation:passar 22s linear infinite;
+  animation:passar 28s linear infinite;
 }
 .faixa-rolante span{
   flex-shrink:0;white-space:nowrap;
-  padding-right:28px;font-size:13px;font-weight:bold;letter-spacing:.6px;
+  padding-right:32px;font-size:13px;font-weight:bold;letter-spacing:.6px;
 }
 @keyframes passar{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
@@ -121,45 +117,180 @@ header{
   background:#edf4f0;color:var(--verde);
 }
 .produto-info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.produto h3{font-size:15px;margin:0}
+.produto h3{font-size:15px;margin:0;color:var(--texto)}
 .produto p{color:#666;font-size:13px;margin:0;flex:1}
 .preco{
   color:var(--verde);font-size:18px;
   font-weight:bold;margin:4px 0 2px;
 }
-.produto-info .botao{width:100%}
+.selecionar-box{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;margin-top:6px;padding:10px 12px;
+  border-radius:12px;border:2px solid var(--verde);
+  background:#fff;color:var(--verde);
+  font-weight:bold;font-size:15px;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.selecionar-box input[type="checkbox"]{
+  position:absolute;opacity:0;width:0;height:0;pointer-events:none;
+}
+.caixa-check{
+  width:22px;height:22px;border:3px solid var(--verde);border-radius:4px;
+  display:grid;place-items:center;background:#fff;flex-shrink:0;
+}
+.selecionar-box.selecionado{
+  background:var(--verde);color:#fff;
+}
+.selecionar-box.selecionado .caixa-check{
+  background:#fff;color:var(--verde);
+}
+.selecionar-box.selecionado .caixa-check::after{
+  content:"✓";font-weight:900;font-size:15px;line-height:1;
+}
+
 footer{
   padding:0 0 18px;text-align:center;
   background:var(--fundo);
 }
 .rodape-foto{
+  position:relative;
   width:100%;margin:0;overflow:hidden;background:#e4eeea;
 }
 .rodape-foto img{
   display:block;width:100%;height:175px;object-fit:cover;
 }
-.rodape-sem-foto{
-  padding:28px 16px;color:var(--verde);font-size:14px;
-}
-.contato-linha{
+.gatilho-oculto-sobre-foto{
+  position:absolute;
+  right:12px;bottom:8px;
+  width:200px;height:40px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
-  gap:6px 10px;flex-wrap:wrap;
-  padding:16px 12px 6px;
+  background:transparent;
+  z-index:2;
 }
-.contato-linha a,.contato-linha span,.contato-linha small{
-  margin:0;color:var(--verde);font-weight:bold;font-size:13px;
+.guia-linha-azul{
+  width:100%;height:4px;border-radius:999px;
+  background:transparent;
+  pointer-events:none;
+  transition:background .2s ease;
 }
-.contato-linha a{text-decoration:underline;padding:4px 2px}
+.gatilho-oculto-sobre-foto:hover .guia-linha-azul,
+.gatilho-oculto-sobre-foto:focus-within .guia-linha-azul{
+  background:#2563eb;
+}
+.botao-admin-oculto{
+  position:absolute;inset:0;
+  width:100%;height:100%;min-height:40px;
+  border-radius:999px;
+  background:transparent;color:transparent;
+  border:0;padding:0;
+  opacity:0;
+  cursor:pointer;
+  transition:opacity .2s ease,background .2s ease,color .2s ease;
+}
+.gatilho-oculto-sobre-foto:hover .botao-admin-oculto,
+.botao-admin-oculto:focus-visible{
+  opacity:1;
+  background:#245b55f2;
+  color:#fff;
+  font-size:13px;
+}
+.rodape-redes{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;
+  max-width:960px;margin:0 auto;padding:16px 14px 12px;
+}
+.icones-sociais{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.rede-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;color:#222;font-weight:bold;font-size:13px;
+  background:#fff;padding:6px 10px;border-radius:10px;
+  border:1px solid #e6ddd5;box-shadow:0 2px 6px #0001;
+}
+.rede-btn svg{width:22px;height:22px;display:block;flex-shrink:0}
+.rede-texto{
+  text-align:right;line-height:1.35;color:#222;font-size:13px;
+}
+.rede-texto strong{display:block;font-size:14px}
+.rede-texto small{color:var(--verde);font-weight:bold}
+.atalhos-rodape{
+  display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;
+  margin-top:6px;
+}
+.atalho-pequeno{
+  min-height:26px;padding:4px 10px;border-radius:999px;
+  background:var(--menta);color:var(--verde);
+  font-size:11px;font-weight:bold;line-height:1.2;
+}
+
+/* FAIXA DE MÚSICA FIXA NO RODAPÉ (CLARA, ABAIXO DAS REDES SOCIAIS) */
+.player-rodape{
+  position:static;
+  max-width:960px;
+  margin:4px auto 0;
+  background:#f7f3ee;
+  color:var(--texto);
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid #e3d9cf;
+  box-shadow:0 3px 10px #283a3712;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.player-controles{
+  display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.player-btn{
+  background:#fff;color:var(--verde);
+  border:1px solid #e3d9cf;
+  min-width:36px;min-height:36px;width:36px;height:36px;
+  padding:0;border-radius:999px;
+  display:grid;place-items:center;font-size:15px;
+}
+.player-btn:hover{background:var(--menta)}
+.player-btn.curtido{color:#c94c4c;border-color:#e6b8b2;background:#fff4f2}
+.player-volume-wrap{
+  position:relative;display:inline-flex;align-items:center;
+}
+.player-volume-popup{
+  display:none;position:absolute;bottom:44px;left:50%;
+  transform:translateX(-50%);
+  background:#fff;border:1px solid #d9cec3;border-radius:10px;
+  padding:8px 6px;box-shadow:0 6px 18px #283a3724;
+  z-index:20;
+}
+.player-volume-wrap.aberto .player-volume-popup{display:block}
+.player-volume-slider{
+  writing-mode:vertical-lr;direction:rtl;
+  width:24px;height:86px;margin:0;padding:0;
+  accent-color:var(--rosa);cursor:pointer;
+}
+.player-meio{
+  flex:1 1 260px;min-width:190px;
+  display:flex;align-items:center;
+}
+.player-progresso-linha{
+  width:100%;
+  display:flex;align-items:center;gap:8px;font-size:12px;color:#5a6c68;font-weight:bold;
+}
+.player-barra{
+  flex:1;height:5px;margin:0;padding:0;border:0;
+  accent-color:var(--rosa);cursor:pointer;background:#dfd6cc;border-radius:999px;
+}
+
 .carrinho{
+  display:none;
   position:fixed;bottom:0;left:0;width:100%;
   background:var(--verde);color:#fff;
   padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  display:flex;justify-content:space-between;
+  justify-content:space-between;
   align-items:center;gap:10px;z-index:10;
   box-shadow:0 -4px 16px #0002;
 }
+.carrinho.visivel{display:flex}
 .carrinho span{font-size:14px;font-weight:bold}
 .carrinho button{background:#fff;color:var(--verde);padding:10px 15px;min-height:40px;white-space:nowrap}
+
 .modal{
   display:none;position:fixed;inset:0;
   background:#000a;z-index:100;
@@ -179,11 +310,20 @@ input,textarea,select{
   border:1px solid #ccc;border-radius:12px;
   background:#fff;font-size:16px;
 }
+input[type="color"]{
+  padding:4px;height:46px;cursor:pointer;
+}
+.cor-rapida{
+  display:inline-block;width:44px;height:38px;min-height:38px;
+  padding:2px;margin:0;border-radius:10px;border:1px solid #c5dddd;
+  vertical-align:middle;cursor:pointer;
+}
 textarea{min-height:78px}
 label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
 .linha{border-bottom:1px solid #ddd;padding:12px 0}
-.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .acoes .botao,.acoes .secundario{flex:1 1 auto}
+.acoes .cor-rapida{flex:0 0 auto}
 .status{
   color:var(--verde);font-size:14px;
   white-space:pre-wrap;overflow-wrap:anywhere;
@@ -197,6 +337,17 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
   background:#fff1e9;padding:12px;
   border-radius:12px;line-height:1.5;font-size:13px;
 }
+.pix-selecionado-banner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 14px;margin:10px 0 14px;
+  border:1px solid #d6e4e0;border-radius:14px;background:#f7fbf9;
+}
+.pix-brand{display:flex;align-items:center;gap:10px;font-weight:bold;color:#333;font-size:15px}
+.pix-check-badge{
+  width:26px;height:26px;border-radius:50%;
+  background:#1c64f2;color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:14px;flex-shrink:0;
+}
 #qr{display:flex;justify-content:center;margin:14px 0}
 #qr img,#qr canvas{max-width:100%}
 .zoom-caixa{text-align:center}
@@ -208,6 +359,8 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
   display:block;max-width:100%;max-height:220px;
   margin:10px auto;border-radius:12px;object-fit:contain;
 }
+.qtd-controles{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qtd-controles button{min-height:34px;padding:4px 12px;border-radius:10px}
 [hidden]{display:none!important}
 @media(min-width:700px){
   .modal{padding:16px}
@@ -227,23 +380,20 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
 
 <section class="hero">
   <div class="capa" id="fotoPrincipal">
-    <img src="capa-atelie.png" alt="Novelos, linhas e agulhas de crochê">
+    <img src="capa-atelie.png" alt="Ateliê Nély Crochê">
   </div>
   <h1>CATÁLOGO<br>DE PRODUTOS</h1>
   <div class="acoes" style="justify-content:center;flex-direction:column;align-items:center">
     <button class="botao" type="button" onclick="irProdutos()">
       CLIQUE PARA CONFERIR
     </button>
-    <button class="escrita-mao" type="button" onclick="abrirAdmin()" title="Gerenciar catálogo">
-      Jesus te ama
-    </button>
   </div>
 </section>
 
 <div class="faixa">
   <div class="faixa-rolante">
-    <span>✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿ ATELIÊ NÉLY CROCHÊ ✿</span>
-    <span aria-hidden="true">✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿ ATELIÊ NÉLY CROCHÊ ✿</span>
+    <span>✿ Ponto a Ponto ✿ Araras/SP ✿ Feito à Mão com Carinho ✿ Ateliê Nély Crochê ✿ Entregue ao Senhor tudo o que você faz, e os seus planos serão estabelecidos. — Provérbios 16:3 ✿</span>
+    <span aria-hidden="true">✿ Ponto a Ponto ✿ Araras/SP ✿ Feito à Mão com Carinho ✿ Ateliê Nély Crochê ✿ Entregue ao Senhor tudo o que você faz, e os seus planos serão estabelecidos. — Provérbios 16:3 ✿</span>
   </div>
 </div>
 
@@ -256,18 +406,72 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
 <footer>
   <div class="rodape-foto" id="fotoRodape">
     <img src="./rodape-croche.jpeg" alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira">
+    <div class="gatilho-oculto-sobre-foto" id="gatilhoOculto">
+      <span class="guia-linha-azul" aria-hidden="true"></span>
+      <button class="botao-admin-oculto" type="button" onclick="abrirAdmin()" aria-label="Gerenciar Catálogo">
+        Gerenciar Catálogo
+      </button>
+    </div>
   </div>
-  <div class="contato-linha">
-    <span>CONTATO:</span>
-    <a href="https://instagram.com/atelieneLycroche" target="_blank" rel="noopener">Instagram</a>
-    <span aria-hidden="true">•</span>
-    <a href="https://wa.me/5519989547943" target="_blank" rel="noopener">WhatsApp</a>
-    <span aria-hidden="true">•</span>
-    <small>@atelieneLycroche</small>
+  <div class="rodape-redes">
+    <div class="icones-sociais">
+      <a class="rede-btn" href="https://www.tiktok.com/%40atelienelycroche?_r=1&_t=ZS-97XxJSxCrfl&fbclid=PAb21jcAWXgytleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp-qSYCA3QGKJ_H9rI-Q-AJ8N_X4FBFdA0zEE28m810wG0LqNm98lqC05YwcL_aem_Ga35R6KIpaLurcRHs7FoTg" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M19.6 6.2a4.8 4.8 0 0 1-3.1-4.1V2h-3.4v13.8a2.8 2.8 0 1 1-2-2.7V9.6a6.2 6.2 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7c-.6 0-1.2-.2-1.7-.5Z"/></svg>
+        <span>TikTok</span>
+      </a>
+      <a class="rede-btn" href="https://www.instagram.com/atelienelycroche?bqrl=MTByZHB6YXYwdzI2bw==" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f58529"/><stop offset="50%" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="rede-btn" href="https://shopee.com.br" target="_blank" rel="noopener" aria-label="Shopee">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ee4d2d"/><path fill="none" stroke="#fff" stroke-width="2" d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path fill="#fff" d="M12 11.4c-1.8 0-3 .9-3 2.2 0 1.2 1 1.8 2.7 2.2 1.1.3 1.4.6 1.4 1.1 0 .6-.6 1-1.5 1-1 0-1.8-.3-2.5-.8l-.6 1.3c.8.6 1.9.9 3.1.9 2 0 3.3-1 3.3-2.4 0-1.3-.9-1.9-2.8-2.3-1-.2-1.3-.5-1.3-1 0-.5.5-.8 1.3-.8.8 0 1.5.2 2.1.6l.6-1.3c-.7-.4-1.5-.6-2.4-.6Z"/></svg>
+        <span>Shopee</span>
+      </a>
+      <a class="rede-btn" href="https://wa.me/5519989547943" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#25d366"/><path fill="#fff" d="M16.8 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.5 0-.2 0-.4-.1-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+    <div class="rede-texto">
+      <strong>Nos siga nas redes sociais e acompanhe todas as novidades!</strong>
+      <small>Araras-SP</small>
+      <div class="atalhos-rodape" aria-label="Atalhos de categorias">
+        <button class="atalho-pequeno" type="button" onclick="irCategoriaNome('Tapetes')">Tapetes</button>
+        <button class="atalho-pequeno" type="button" onclick="irCategoriaNome('Sousplat')">Sousplat</button>
+        <button class="atalho-pequeno" type="button" onclick="irCategoriaNome('Porta Xícara')">Porta Xícara</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAIXA DE MÚSICA FIXA ABAIXO DAS REDES SOCIAIS -->
+  <div class="player-rodape" id="playerRodape" role="region" aria-label="Player de música">
+    <div class="player-controles">
+      <button class="player-btn" type="button" onclick="musicaAnterior()" title="Música anterior" aria-label="Música anterior">⏮</button>
+      <button class="player-btn" id="btnPlayPause" type="button" onclick="alternarPlayPause()" title="Tocar / Pausar" aria-label="Tocar ou pausar">▶</button>
+      <button class="player-btn" type="button" onclick="proximaMusica()" title="Próxima música" aria-label="Próxima música">⏭</button>
+
+      <div class="player-volume-wrap" id="wrapVolume">
+        <button class="player-btn" id="btnVolume" type="button" onclick="alternarPopupVolume()" title="Volume suave" aria-label="Ajustar volume">🔊</button>
+        <div class="player-volume-popup">
+          <input class="player-volume-slider" id="sliderVolume" type="range" min="0" max="1" step="0.02" value="0.20" oninput="ajustarVolume(this.value)" aria-label="Volume da música">
+        </div>
+      </div>
+
+      <button class="player-btn" id="btnCurtirMusica" type="button" onclick="alternarCurtirMusica()" title="Curtir música" aria-label="Curtir música">♡</button>
+    </div>
+
+    <div class="player-meio">
+      <div class="player-progresso-linha">
+        <span id="tempoAtual">00:00</span>
+        <input class="player-barra" id="barraProgresso" type="range" min="0" max="100" step="0.1" value="0" oninput="buscarTempo(this.value)" aria-label="Progresso da música">
+        <span id="tempoTotal">00:00</span>
+      </div>
+    </div>
+    <audio id="audioPlayer" preload="auto" playsinline></audio>
   </div>
 </footer>
 
-<div class="carrinho">
+<div class="carrinho" id="barraCarrinho">
   <span id="totalCarrinho">0 itens - R$ 0,00</span>
   <button type="button" onclick="abrirCarrinho()">Ver carrinho</button>
 </div>
@@ -310,6 +514,19 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
       <button class="secundario" type="button" onclick="sairAdmin()">Sair da conta</button>
     </div>
 
+    <h3>Músicas MP3 do catálogo (até 10 faixas)</h3>
+    <p class="status" id="contadorMusicasAdmin">0 / 10 faixas</p>
+    <label>Título da música
+      <input id="tituloMusicaAdmin" maxlength="100" placeholder="Ex: Louvor Suave - Ateliê">
+    </label>
+    <label>Arquivo MP3 (até 25 MB)
+      <input id="arquivoMusica" type="file" accept="audio/mpeg,audio/mp3,.mp3">
+    </label>
+    <div class="acoes">
+      <button class="botao" id="btnSalvarMusica" type="button" onclick="salvarMusicaMP3()">Enviar e salvar MP3</button>
+    </div>
+    <div id="listaMusicasAdmin"></div>
+
     <h3>Foto principal</h3>
     <input id="arquivoPrincipal" type="file" accept="image/jpeg,image/png,image/webp">
     <div class="acoes">
@@ -335,6 +552,10 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
 
       <label>Nome do produto
         <input id="nomeProduto" maxlength="100" required>
+      </label>
+
+      <label>Cor do nome do produto
+        <input id="corNomeProduto" type="color" value="#283a37">
       </label>
 
       <label>Categoria
@@ -431,10 +652,21 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
 <div class="modal" id="pixModal">
   <div class="caixa">
     <h2>Seu pedido e Pix</h2>
+
+    <div class="pix-selecionado-banner" aria-label="Forma de pagamento Pix selecionada">
+      <div class="pix-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#32bcad" d="M16.6 15.8c-.4 0-.8-.2-1.1-.5l-2.6-2.6c-.5-.5-1.3-.5-1.8 0l-2.6 2.6c-.3.3-.7.5-1.1.5h-.9l3.3 3.3c1.2 1.2 3.2 1.2 4.4 0l3.3-3.3h-1.2Zm0-7.6h1.2l-3.3-3.3c-1.2-1.2-3.2-1.2-4.4 0L6.8 8.2h.9c.4 0 .8.2 1.1.5l2.6 2.6c.5.5 1.3.5 1.8 0l2.6-2.6c.3-.3.7-.5 1.1-.5ZM5.7 9.5 3.4 11.8c-.5.5-.5 1.3 0 1.8l2.3 2.3h1.2c.6 0 1.2-.2 1.6-.7l2.5-2.5c.2-.2.5-.2.7 0l2.5 2.5c.4.4 1 .7 1.6.7h1.2l2.3-2.3c.5-.5.5-1.3 0-1.8l-2.3-2.3h-1.2c-.6 0-1.2.2-1.6.7l-2.5 2.5c-.2.2-.5.2-.7 0L9.9 10.2c-.4-.4-1-.7-1.6-.7H5.7Z"/>
+        </svg>
+        <span>Pix</span>
+      </div>
+      <span class="pix-check-badge" title="Pix selecionado">✓</span>
+    </div>
+
     <p class="aviso">
       1. Copie o código Pix. 2. Pague no app do banco.
       3. Anexe o comprovante. 4. Clique em <strong>Finalizar pedido</strong>
-      para enviar ao WhatsApp.
+      para enviar o relatório ao WhatsApp.
     </p>
     <div class="resumo" id="resumoPedido"></div>
     <div id="qr"></div>
@@ -442,6 +674,9 @@ label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
       <textarea id="codigoPix" readonly rows="4"></textarea>
     </label>
     <button class="botao" type="button" style="width:100%" onclick="copiarPix()">Copiar código Pix</button>
+    <p class="aviso" style="margin-top:8px">
+      Envie o comprovante para o WhatsApp quando finalizar a compra.
+    </p>
     <p class="status" id="statusPix"></p>
 
     <label>Comprovante do Pix (JPG, PNG, WEBP ou PDF - até 8 MB)
@@ -479,6 +714,9 @@ const SUPABASE_KEY = "sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
 const ADMIN_UID = "d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
 const BUCKET = "fotos-produtos";
 const RODAPE_PADRAO = "./rodape-croche.jpeg";
+const SENHA_ACESSO_ADMIN = "1720";
+const MAX_MUSICAS = 10;
+const CHAVE_PLAYLIST_LOCAL = "atelie_nely_playlist_backup_v1";
 
 const WHATSAPP = "5519989547943";
 const PIX_CHAVE = "19995901718";
@@ -500,6 +738,9 @@ const FRETE_PADRAO = {
   araras:8,sp:18.90,rj:28.90,rs:34.90,
   near:29.90,other:39.90,freeMin:250
 };
+const MUSICAS_PADRAO = [
+  { titulo: "MP3 1", url: "./musica-atelie.mp3" }
+];
 
 let db = null;
 let produtos = [];
@@ -508,6 +749,11 @@ let carrinho = [];
 let fotoDestaque = "";
 let fotoRodape = RODAPE_PADRAO;
 let fretes = {...FRETE_PADRAO};
+let playlist = [...MUSICAS_PADRAO];
+let indiceMusica = 0;
+let musicaCurtida = false;
+let autoplayLiberado = false;
+let pausadoPeloUsuario = false;
 let intervaloPix = null;
 
 let pixCopiado = false;
@@ -531,17 +777,61 @@ function criar(tag,texto){
   if(texto!==undefined)e.textContent=texto;
   return e;
 }
+function corValida(cor){
+  return /^#[0-9a-fA-F]{6}$/.test(cor||"")?cor:"#283a37";
+}
+function formatarTempo(seg){
+  if(!Number.isFinite(seg)||seg<0)return "00:00";
+  const m=Math.floor(seg/60);
+  const s=Math.floor(seg%60);
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
 function irProdutos(){
   $("catalogo").scrollIntoView({behavior:"smooth"});
+}
+function irCategoriaNome(nomeAlvo){
+  const alvo=nomeAlvo.trim().toLocaleLowerCase("pt-BR");
+  const idx=categorias.findIndex(c=>c.trim().toLocaleLowerCase("pt-BR")===alvo);
+  if(idx!==-1){
+    $("cat-"+idx)?.scrollIntoView({behavior:"smooth"});
+  }else{
+    irProdutos();
+  }
 }
 function avisarErro(msg){
   $("erroConexao").hidden=false;
   $("erroConexao").textContent=msg;
 }
 
+function lerPlaylistLocal(){
+  try{
+    const raw=localStorage.getItem(CHAVE_PLAYLIST_LOCAL);
+    const parsed=JSON.parse(raw||"null");
+    if(Array.isArray(parsed)&&parsed.length){
+      return parsed.filter(m=>m&&m.url).slice(0,MAX_MUSICAS);
+    }
+  }catch{}
+  return null;
+}
+function salvarPlaylistLocal(lista){
+  try{
+    localStorage.setItem(CHAVE_PLAYLIST_LOCAL,JSON.stringify(lista.slice(0,MAX_MUSICAS)));
+  }catch{}
+}
+function formatarErroSupabase(e,etapa){
+  const detalhe=[e?.code,e?.message,e?.details].filter(Boolean).join(" — ");
+  return `Erro em ${etapa}: ${detalhe||"falha desconhecida"}`;
+}
+
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     ["fotoModal","loginModal","adminModal","carrinhoModal","pixModal"].forEach(fechar);
+    $("wrapVolume")?.classList.remove("aberto");
+  }
+});
+document.addEventListener("click",e=>{
+  if(!$("wrapVolume")?.contains(e.target)){
+    $("wrapVolume")?.classList.remove("aberto");
   }
 });
 document.querySelectorAll(".modal").forEach(modal=>{
@@ -550,8 +840,210 @@ document.querySelectorAll(".modal").forEach(modal=>{
   });
 });
 
+/* PLAYER MP3 */
+const audio = $("audioPlayer");
+audio.volume = Number($("sliderVolume").value || 0.20);
+
+function carregarFaixa(idx, tentarTocar=false){
+  if(!playlist.length)return;
+  indiceMusica=((idx%playlist.length)+playlist.length)%playlist.length;
+  const faixa=playlist[indiceMusica];
+  audio.src=faixa.url;
+  $("barraProgresso").value=0;
+  $("tempoAtual").textContent="00:00";
+  if(tentarTocar&&!pausadoPeloUsuario){
+    tocarAudio();
+  }
+}
+
+async function tocarAudio(){
+  const faixa=playlist[indiceMusica];
+  if(!faixa?.url||pausadoPeloUsuario)return;
+  try{
+    await audio.play();
+    autoplayLiberado=true;
+    $("btnPlayPause").textContent="⏸";
+  }catch{
+    $("btnPlayPause").textContent="▶";
+  }
+}
+
+function alternarPlayPause(){
+  if(audio.paused){
+    pausadoPeloUsuario=false;
+    tocarAudio();
+  }else{
+    pausadoPeloUsuario=true;
+    audio.pause();
+    $("btnPlayPause").textContent="▶";
+  }
+}
+function musicaAnterior(){
+  pausadoPeloUsuario=false;
+  carregarFaixa(indiceMusica-1,true);
+}
+function proximaMusica(){
+  pausadoPeloUsuario=false;
+  carregarFaixa(indiceMusica+1,true);
+}
+function alternarPopupVolume(){$("wrapVolume").classList.toggle("aberto")}
+function ajustarVolume(val){
+  const v=Math.max(0,Math.min(1,Number(val)));
+  audio.volume=v;
+  $("btnVolume").textContent=v===0?"🔇":v<0.45?"🔉":"🔊";
+}
+function buscarTempo(val){
+  if(Number.isFinite(audio.duration)&&audio.duration>0){
+    audio.currentTime=(Number(val)/100)*audio.duration;
+  }
+}
+function alternarCurtirMusica(){
+  musicaCurtida=!musicaCurtida;
+  const btn=$("btnCurtirMusica");
+  btn.textContent=musicaCurtida?"♥":"♡";
+  btn.classList.toggle("curtido",musicaCurtida);
+}
+
+audio.addEventListener("loadedmetadata",()=>{$("tempoTotal").textContent=formatarTempo(audio.duration)});
+audio.addEventListener("timeupdate",()=>{
+  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  $("barraProgresso").value=(audio.currentTime/audio.duration)*100;
+  $("tempoAtual").textContent=formatarTempo(audio.currentTime);
+});
+audio.addEventListener("play",()=>{$("btnPlayPause").textContent="⏸"});
+audio.addEventListener("pause",()=>{$("btnPlayPause").textContent="▶"});
+audio.addEventListener("ended",()=>{
+  if(!pausadoPeloUsuario)proximaMusica();
+});
+
+function destravarAutoplayNoPrimeiroToque(){
+  if(autoplayLiberado||pausadoPeloUsuario)return;
+  autoplayLiberado=true;
+  if(audio.paused&&playlist[indiceMusica]?.url){
+    tocarAudio();
+  }
+}
+["pointerdown","touchstart","keydown"].forEach(ev=>{
+  window.addEventListener(ev,destravarAutoplayNoPrimeiroToque,{once:true,passive:true});
+});
+
+function mostrarMusicasAdmin(){
+  const cont=$("listaMusicasAdmin");
+  const contador=$("contadorMusicasAdmin");
+  const btnSalvar=$("btnSalvarMusica");
+  if(contador)contador.textContent=`${playlist.length} / ${MAX_MUSICAS} faixas`;
+  if(btnSalvar)btnSalvar.disabled=playlist.length>=MAX_MUSICAS;
+  if(!cont)return;
+  cont.replaceChildren();
+  playlist.forEach((m,idx)=>{
+    const linha=criar("div");
+    linha.className="linha";
+    linha.append(criar("p",(idx+1)+". "+(m.titulo||m.url)));
+    const tocar=criar("button","Tocar");
+    tocar.type="button";tocar.className="secundario";
+    tocar.onclick=()=>{
+      pausadoPeloUsuario=false;
+      carregarFaixa(idx,true);
+    };
+    const acoes=criar("div");acoes.className="acoes";acoes.append(tocar);
+    if(playlist.length>1){
+      const rem=criar("button","Remover");
+      rem.type="button";rem.className="secundario";
+      rem.onclick=async()=>{
+        const nova=playlist.filter((_,i)=>i!==idx);
+        try{
+          await salvarConfiguracao("playlist",nova);
+          playlist=nova;
+          salvarPlaylistLocal(nova);
+          mostrarMusicasAdmin();
+          carregarFaixa(0,!pausadoPeloUsuario);
+          status("Música removida.");
+        }catch(e){status(formatarErroSupabase(e,"remover música"))}
+      };
+      acoes.append(rem);
+    }
+    linha.append(acoes);
+    cont.append(linha);
+  });
+}
+
+async function salvarMusicaMP3(){
+  try{
+    if(!db)throw new Error("Supabase não inicializado.");
+    const { data: sessData } = await db.auth.getSession();
+    if(!sessData?.session?.user||sessData.session.user.id!==ADMIN_UID){
+      abrir("loginModal");
+      throw new Error("Faça login na conta admin do Supabase antes de enviar o MP3.");
+    }
+
+    const semPadrao=playlist.filter(p=>p.url!=="./musica-atelie.mp3");
+    if(semPadrao.length>=MAX_MUSICAS){
+      throw new Error(`Limite de ${MAX_MUSICAS} faixas atingido. Remova uma faixa para adicionar outra.`);
+    }
+
+    const arq=$("arquivoMusica").files[0];
+    if(!arq)throw new Error("Escolha um arquivo MP3.");
+    if(arq.size>25*1024*1024)throw new Error("O MP3 deve ter até 25 MB.");
+
+    status("Enviando MP3 para o Storage...");
+    const caminho="musicas/"+crypto.randomUUID()+".mp3";
+    const upRes=await db.storage.from(BUCKET).upload(caminho,arq,{
+      contentType:"audio/mpeg",
+      cacheControl:"3600",
+      upsert:false
+    });
+    if(upRes.error)throw new Error(formatarErroSupabase(upRes.error,"upload do MP3"));
+
+    const url=db.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
+    const titulo=($("tituloMusicaAdmin").value||"").trim()||arq.name.replace(/\.mp3$/i,"");
+    const nova=[{titulo,url},...semPadrao].slice(0,MAX_MUSICAS);
+
+    status("Salvando playlist no banco...");
+    try{
+      await salvarConfiguracao("playlist",nova);
+    }catch(eDb){
+      playlist=nova;
+      salvarPlaylistLocal(nova);
+      $("arquivoMusica").value="";
+      $("tituloMusicaAdmin").value="";
+      mostrarMusicasAdmin();
+      pausadoPeloUsuario=false;
+      carregarFaixa(0,true);
+      status(
+        formatarErroSupabase(eDb,"configuracoes (RLS)")+
+        "\nMP3 enviado, mas salvo apenas neste navegador. Libere INSERT/UPDATE em configuracoes para chave = 'playlist'."
+      );
+      return;
+    }
+
+    playlist=nova;
+    salvarPlaylistLocal(nova);
+    $("arquivoMusica").value="";
+    $("tituloMusicaAdmin").value="";
+    mostrarMusicasAdmin();
+    pausadoPeloUsuario=false;
+    carregarFaixa(0,true);
+    status(`MP3 salvo (${playlist.length}/${MAX_MUSICAS}) e tocando para todos!`);
+  }catch(e){
+    status(e.message||"Erro ao salvar MP3.");
+  }
+}
+
+function popularEstados(){
+  const sel=$("estado");
+  ESTADOS_BR.forEach(([uf,nome])=>{
+    const op=document.createElement("option");
+    op.value=uf;
+    op.textContent=`${uf} - ${nome}`;
+    sel.append(op);
+  });
+}
+
 function abrirZoom(produto){
-  $("zoomTitulo").textContent=produto.nome;
+  if(!produto.foto)return;
+  const titulo=$("zoomTitulo");
+  titulo.textContent=produto.nome;
+  titulo.style.color=corValida(produto.cor_nome);
   $("zoomImagem").src=produto.foto;
   $("zoomImagem").alt=produto.nome;
   $("zoomDescricao").textContent=
@@ -570,6 +1062,7 @@ async function carregarLoja(){
   else erros.push("Produtos: "+resultados[0].reason.message);
 
   categorias=[...CATEGORIAS_PADRAO];
+  let playlistDoBanco=null;
   if(resultados[1].status==="fulfilled"){
     fotoDestaque="";
     fotoRodape=RODAPE_PADRAO;
@@ -581,10 +1074,17 @@ async function carregarLoja(){
       if(item.chave==="hero"&&typeof item.valor==="string")fotoDestaque=item.valor;
       if(item.chave==="footer"&&typeof item.valor==="string"&&item.valor.trim())fotoRodape=item.valor.trim();
       if(item.chave==="shipping"&&item.valor)fretes={...FRETE_PADRAO,...item.valor};
+      if(item.chave==="playlist"&&Array.isArray(item.valor)&&item.valor.length){
+        playlistDoBanco=item.valor.filter(m=>m&&m.url).slice(0,MAX_MUSICAS);
+      }
     }
   }else{
     erros.push("Configurações: "+resultados[1].reason.message);
   }
+
+  playlist=playlistDoBanco||lerPlaylistLocal()||[...MUSICAS_PADRAO];
+  if(playlistDoBanco)salvarPlaylistLocal(playlistDoBanco);
+
   categorias=[...new Set([...categorias,...produtos.map(p=>p.categoria).filter(Boolean)])];
 
   mostrarFotoPrincipal();
@@ -592,8 +1092,10 @@ async function carregarLoja(){
   mostrarCategorias();
   mostrarProdutos();
   mostrarAdmin();
+  mostrarMusicasAdmin();
   preencherFrete();
   atualizarCarrinho();
+  carregarFaixa(0,!pausadoPeloUsuario);
 
   if(erros.length)avisarErro("Verifique as permissões no Supabase: "+erros.join(" | "));
   else $("erroConexao").hidden=true;
@@ -604,29 +1106,26 @@ function mostrarFotoPrincipal(){
   area.replaceChildren();
   const imagem=criar("img");
   imagem.src=fotoDestaque||"capa-atelie.png";
-  imagem.alt="Novelos e agulhas de crochê";
+  imagem.alt="Ateliê Nély Crochê";
   imagem.onerror=()=>{
     if(fotoDestaque){fotoDestaque="";imagem.src="capa-atelie.png";}
-    else area.textContent="Ateliê Nély Crochê";
+    else area.hidden=true;
   };
   area.append(imagem);
 }
 
 function mostrarFotoRodape(){
   const area=$("fotoRodape");
-  area.replaceChildren();
-  const imagem=criar("img");
+  const gatilho=$("gatilhoOculto");
+  const imagem=area.querySelector("img")||criar("img");
   imagem.src=fotoRodape||RODAPE_PADRAO;
   imagem.alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira";
   imagem.onerror=()=>{
     if(fotoRodape!==RODAPE_PADRAO){fotoRodape=RODAPE_PADRAO;imagem.src=RODAPE_PADRAO;}
-    else{
-      const aviso=criar("div","Imagem do rodapé indisponível. Envie uma nova foto em Gerenciar Catálogo.");
-      aviso.className="rodape-sem-foto";
-      area.replaceChildren(aviso);
-    }
+    else imagem.hidden=true;
   };
-  area.append(imagem);
+  if(!imagem.parentElement)area.prepend(imagem);
+  if(gatilho&&gatilho.parentElement!==area)area.append(gatilho);
 }
 
 async function salvarFotoRodape(){
@@ -709,6 +1208,24 @@ async function excluirCategoria(nome){
   }catch(e){status(e.message)}
 }
 
+function alternarSelecaoProduto(produto,checked){
+  const idx=carrinho.findIndex(item=>item.id===produto.id);
+  if(checked){
+    if(idx===-1){
+      carrinho.push({
+        id:produto.id,
+        nome:produto.nome,
+        preco:Number(produto.preco),
+        qtd:1
+      });
+    }
+  }else if(idx!==-1){
+    carrinho.splice(idx,1);
+  }
+  atualizarCarrinho();
+  mostrarProdutos();
+}
+
 function mostrarProdutos(){
   const catalogo=$("catalogo");
   catalogo.replaceChildren();
@@ -733,11 +1250,7 @@ function mostrarProdutos(){
         img.src=produto.foto;img.alt=produto.nome;img.loading="lazy";
         img.title="Clique para ampliar";
         img.onclick=()=>abrirZoom(produto);
-        img.onerror=()=>{
-          const vazio=criar("div","Foto indisponível");
-          vazio.className="sem-foto";
-          img.replaceWith(vazio);
-        };
+        img.onerror=()=>img.parentElement?.remove();
         card.append(img);
       }else{
         const vazio=criar("div","✿ Crochê artesanal");
@@ -745,16 +1258,33 @@ function mostrarProdutos(){
         card.append(vazio);
       }
 
+      const estaSelecionado=carrinho.some(item=>item.id===produto.id);
+
       const info=criar("div");
       info.className="produto-info";
+      const h3=criar("h3",produto.nome);
+      h3.style.color=corValida(produto.cor_nome);
+
       const preco=criar("div",dinheiro(produto.preco));
       preco.className="preco";
-      const pegar=criar("button","Pegar");
-      pegar.type="button";
-      pegar.className="botao";
-      pegar.onclick=()=>adicionarCarrinho(produto);
 
-      info.append(criar("h3",produto.nome),criar("p",produto.descricao||""),preco,pegar);
+      const labelSel=document.createElement("label");
+      labelSel.className="selecionar-box"+(estaSelecionado?" selecionado":"");
+      const check=document.createElement("input");
+      check.type="checkbox";
+      check.checked=estaSelecionado;
+      check.onchange=()=>alternarSelecaoProduto(produto,check.checked);
+
+      const boxVisual=document.createElement("span");
+      boxVisual.className="caixa-check";
+      boxVisual.setAttribute("aria-hidden","true");
+
+      const textoSel=document.createElement("span");
+      textoSel.textContent=estaSelecionado?"Selecionado":"Selecionar";
+
+      labelSel.append(check,boxVisual,textoSel);
+
+      info.append(h3,criar("p",produto.descricao||""),preco,labelSel);
       card.append(info);
       lista.append(card);
     });
@@ -765,7 +1295,316 @@ function mostrarProdutos(){
   });
 }
 
+function subtotalCarrinho(){
+  return carrinho.reduce((acc,item)=>acc+Number(item.preco)*item.qtd,0);
+}
+function totalItensCarrinho(){
+  return carrinho.reduce((acc,item)=>acc+item.qtd,0);
+}
+
+function atualizarCarrinho(){
+  const qtd=totalItensCarrinho();
+  const sub=subtotalCarrinho();
+  const barra=$("barraCarrinho");
+  $("totalCarrinho").textContent=`${qtd} ${qtd===1?"item":"itens"} - ${dinheiro(sub)}`;
+  if(qtd>0){
+    barra.classList.add("visivel");
+    document.body.classList.add("tem-carrinho");
+  }else{
+    barra.classList.remove("visivel");
+    document.body.classList.remove("tem-carrinho");
+  }
+  atualizarResumoFrete();
+}
+
+function calcularFrete(subtotal){
+  if(!carrinho.length)return 0;
+  if($("tipoEntrega").value==="retirada")return 0;
+  if(fretes.freeMin>0&&subtotal>=fretes.freeMin)return 0;
+  const cidade=($("cidade").value||"").trim().toLowerCase();
+  const uf=($("estado").value||"").toUpperCase();
+  if(cidade==="araras"&&uf==="SP")return Number(fretes.araras||0);
+  if(uf==="SP")return Number(fretes.sp||0);
+  if(uf==="RJ")return Number(fretes.rj||0);
+  if(uf==="RS")return Number(fretes.rs||0);
+  if(["MG","PR","SC","ES"].includes(uf))return Number(fretes.near||0);
+  if(uf)return Number(fretes.other||0);
+  return Number(fretes.sp||0);
+}
+
+function atualizarResumoFrete(){
+  const sub=subtotalCarrinho();
+  const frete=calcularFrete(sub);
+  const gratis=fretes.freeMin>0&&sub>=fretes.freeMin&&$("tipoEntrega").value==="entrega";
+  $("resumoFrete").textContent=
+    `Subtotal: ${dinheiro(sub)}\n`+
+    `Frete estimado: ${gratis?"Grátis":dinheiro(frete)}\n`+
+    `Total estimado: ${dinheiro(sub+frete)}`;
+}
+
+function abrirCarrinho(){
+  if(!carrinho.length)return;
+  const cont=$("itensCarrinho");
+  cont.replaceChildren();
+  carrinho.forEach(item=>{
+    const linha=criar("div");
+    linha.className="linha";
+    const titulo=criar("strong",`${item.nome} — ${dinheiro(item.preco*item.qtd)}`);
+    const controls=document.createElement("div");
+    controls.className="qtd-controles";
+
+    const menos=criar("button","-");
+    menos.type="button";menos.className="secundario";
+    menos.onclick=()=>{
+      item.qtd--;
+      if(item.qtd<=0)carrinho=carrinho.filter(p=>p.id!==item.id);
+      atualizarCarrinho();mostrarProdutos();abrirCarrinho();
+    };
+    const q=criar("span",String(item.qtd));
+    const mais=criar("button","+");
+    mais.type="button";mais.className="secundario";
+    mais.onclick=()=>{item.qtd++;atualizarCarrinho();abrirCarrinho();};
+
+    const remover=criar("button","Remover");
+    remover.type="button";remover.className="secundario";
+    remover.onclick=()=>{
+      carrinho=carrinho.filter(p=>p.id!==item.id);
+      atualizarCarrinho();mostrarProdutos();
+      if(!carrinho.length)fechar("carrinhoModal");
+      else abrirCarrinho();
+    };
+
+    controls.append(menos,q,mais,remover);
+    linha.append(titulo,controls);
+    cont.append(linha);
+  });
+  const sub=subtotalCarrinho();
+  const frete=calcularFrete(sub);
+  $("valorTotal").textContent=`Total com frete estimado: ${dinheiro(sub+frete)}`;
+  atualizarResumoFrete();
+  abrir("carrinhoModal");
+}
+
+$("tipoEntrega").onchange=()=>{
+  $("camposEndereco").hidden=$("tipoEntrega").value==="retirada";
+  atualizarResumoFrete();
+};
+$("cidade").oninput=atualizarResumoFrete;
+$("estado").onchange=atualizarResumoFrete;
+
+$("cep").onblur=async()=>{
+  const cepLimpo=$("cep").value.replace(/\D/g,"");
+  if(cepLimpo.length!==8)return;
+  $("cepStatus").textContent="Buscando CEP...";
+  try{
+    const resp=await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+    const dados=await resp.json();
+    if(dados.erro){$("cepStatus").textContent="CEP não encontrado.";return;}
+    $("rua").value=dados.logradouro||"";
+    $("bairro").value=dados.bairro||"";
+    $("cidade").value=dados.localidade||"";
+    $("estado").value=dados.uf||"";
+    $("cepStatus").textContent="Endereço preenchido.";
+    atualizarResumoFrete();
+  }catch{
+    $("cepStatus").textContent="Não foi possível consultar o CEP.";
+  }
+};
+
+function crc16(str){
+  let crc=0xFFFF;
+  for(let i=0;i<str.length;i++){
+    crc^=str.charCodeAt(i)<<8;
+    for(let j=0;j<8;j++){
+      crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);
+      crc&=0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4,"0");
+}
+function emv(id,val){
+  const s=String(val);
+  return id+String(s.length).padStart(2,"0")+s;
+}
+function montarPixCopiaCola(valor,txid="PEDIDO"){
+  const chave=PIX_CHAVE.trim();
+  const nome=PIX_NOME.normalize("NFD").replace(/[\u0300-\u036f]/g,"").slice(0,25);
+  const cidade=PIX_CIDADE.normalize("NFD").replace(/[\u0300-\u036f]/g,"").slice(0,15);
+  const gui=emv("00","br.gov.bcb.pix")+emv("01",chave);
+  const payload=
+    emv("00","01")+
+    emv("26",gui)+
+    emv("52","0000")+
+    emv("53","986")+
+    emv("54",Number(valor).toFixed(2))+
+    emv("58","BR")+
+    emv("59",nome)+
+    emv("60",cidade)+
+    emv("62",emv("05",txid.slice(0,25)))+
+    "6304";
+  return payload+crc16(payload);
+}
+
+function iniciarTemporizador(segundos){
+  clearInterval(intervaloPix);
+  let restante=segundos;
+  const render=()=>{
+    const h=String(Math.floor(restante/3600)).padStart(2,"0");
+    const m=String(Math.floor((restante%3600)/60)).padStart(2,"0");
+    const s=String(restante%60).padStart(2,"0");
+    $("temporizador").textContent=`${h}:${m}:${s}`;
+    if(restante>0)restante--;
+  };
+  render();
+  intervaloPix=setInterval(render,1000);
+}
+
+function atualizarBotaoFinalizar(){
+  const ok=pixCopiado&&Boolean(comprovanteArquivo);
+  $("btnFinalizarPedido").disabled=!ok;
+  $("avisoFinalizar").textContent=ok
+    ?"Tudo pronto! Clique em Finalizar pedido para enviar o relatório ao WhatsApp."
+    :"Copie o código Pix e anexe o comprovante para liberar o botão Finalizar pedido.";
+}
+
+$("formPedido").onsubmit=evento=>{
+  evento.preventDefault();
+  if(!carrinho.length)return;
+  const sub=subtotalCarrinho();
+  const frete=calcularFrete(sub);
+  const total=sub+frete;
+  const codigoPedido="ANC"+Date.now().toString().slice(-6);
+
+  pedidoAtual={
+    codigo:codigoPedido,
+    nome:$("nomeCliente").value.trim(),
+    telefone:$("telefoneCliente").value.trim(),
+    tipoEntrega:$("tipoEntrega").value,
+    cep:$("cep").value.trim(),
+    rua:$("rua").value.trim(),
+    numero:$("numero").value.trim(),
+    complemento:$("complemento").value.trim(),
+    bairro:$("bairro").value.trim(),
+    cidade:$("cidade").value.trim(),
+    estado:$("estado").value,
+    itens:carrinho.map(i=>({...i})),
+    subtotal:sub,
+    frete,
+    total
+  };
+
+  const itensTexto=pedidoAtual.itens
+    .map(i=>`- ${i.qtd}x ${i.nome} (${dinheiro(i.preco*i.qtd)})`)
+    .join("\n");
+
+  const enderecoTexto=pedidoAtual.tipoEntrega==="retirada"
+    ?"Retirar no Ateliê (Araras/SP)"
+    :`${pedidoAtual.rua}, ${pedidoAtual.numero}${pedidoAtual.complemento?" - "+pedidoAtual.complemento:""}, ${pedidoAtual.bairro} - ${pedidoAtual.cidade}/${pedidoAtual.estado} (CEP ${pedidoAtual.cep})`;
+
+  $("resumoPedido").textContent=
+    `Pedido: ${pedidoAtual.codigo}\n`+
+    `Cliente: ${pedidoAtual.nome} (${pedidoAtual.telefone})\n`+
+    `Recebimento: ${enderecoTexto}\n`+
+    `Itens:\n${itensTexto}\n`+
+    `Subtotal: ${dinheiro(sub)}\n`+
+    `Frete estimado: ${dinheiro(frete)}\n`+
+    `Total: ${dinheiro(total)}`;
+
+  const payloadPix=montarPixCopiaCola(total,pedidoAtual.codigo);
+  $("codigoPix").value=payloadPix;
+
+  $("qr").replaceChildren();
+  if(typeof QRCode!=="undefined"){
+    new QRCode($("qr"),{text:payloadPix,width:188,height:188});
+  }
+
+  pixCopiado=false;
+  comprovanteArquivo=null;
+  $("comprovantePix").value="";
+  $("comprovantePix").disabled=true;
+  $("previewComprovante").hidden=true;
+  $("nomeComprovante").textContent="";
+  $("statusPix").textContent="";
+  atualizarBotaoFinalizar();
+  iniciarTemporizador(5*3600);
+
+  fechar("carrinhoModal");
+  abrir("pixModal");
+};
+
+async function copiarPix(){
+  const texto=$("codigoPix").value;
+  if(!texto)return;
+  try{
+    await navigator.clipboard.writeText(texto);
+  }catch{
+    $("codigoPix").select();
+    document.execCommand("copy");
+  }
+  pixCopiado=true;
+  $("comprovantePix").disabled=false;
+  $("statusPix").textContent="Código Pix copiado! Agora anexe o comprovante abaixo.";
+  atualizarBotaoFinalizar();
+}
+
+$("comprovantePix").onchange=()=>{
+  const arq=$("comprovantePix").files[0];
+  if(!arq){comprovanteArquivo=null;atualizarBotaoFinalizar();return;}
+  const permitidos=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!permitidos.includes(arq.type)){
+    alert("Use JPG, PNG, WEBP ou PDF.");
+    $("comprovantePix").value="";return;
+  }
+  if(arq.size>8*1024*1024){
+    alert("O comprovante deve ter até 8 MB.");
+    $("comprovantePix").value="";return;
+  }
+  comprovanteArquivo=arq;
+  $("nomeComprovante").textContent=`Comprovante anexado: ${arq.name}`;
+  const prev=$("previewComprovante");
+  if(arq.type.startsWith("image/")){
+    prev.src=URL.createObjectURL(arq);
+    prev.hidden=false;
+  }else{
+    prev.hidden=true;
+  }
+  atualizarBotaoFinalizar();
+};
+
+function finalizarPedidoWhatsApp(){
+  if(!pedidoAtual||!pixCopiado||!comprovanteArquivo)return;
+  const p=pedidoAtual;
+  const itensTexto=p.itens
+    .map(i=>`• ${i.qtd}x ${i.nome} — ${dinheiro(i.preco*i.qtd)}`)
+    .join("\n");
+  const entregaTexto=p.tipoEntrega==="retirada"
+    ?"Retirada no Ateliê (Araras/SP)"
+    :`Entrega: ${p.rua}, ${p.numero}${p.complemento?" ("+p.complemento+")":""} - ${p.bairro}, ${p.cidade}/${p.estado} - CEP ${p.cep}`;
+
+  const relatorio=
+    `🧶 *RELATÓRIO DO PEDIDO — ATELIÊ NÉLY CROCHÊ*\n`+
+    `Código: *${p.codigo}*\n`+
+    `Cliente: ${p.nome}\n`+
+    `WhatsApp: ${p.telefone}\n`+
+    `${entregaTexto}\n\n`+
+    `*Itens comprados:*\n${itensTexto}\n\n`+
+    `Subtotal: ${dinheiro(p.subtotal)}\n`+
+    `Frete estimado: ${dinheiro(p.frete)}\n`+
+    `*Total Pix:* ${dinheiro(p.total)}\n`+
+    `Comprovante anexado na tela: ${comprovanteArquivo.name}\n`+
+    `_(Enviarei a imagem/PDF do comprovante em seguida)_`;
+
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(relatorio)}`;
+  window.open(url,"_blank","noopener");
+}
+
 async function abrirAdmin(){
+  const senha=prompt("Digite a senha para acessar o gerenciador:");
+  if(senha===null)return;
+  if(senha!==SENHA_ACESSO_ADMIN){
+    alert("Senha incorreta!");
+    return;
+  }
   if(!db){alert("Supabase indisponível.");return;}
   try{
     const r=await db.auth.getUser();
@@ -818,6 +1657,17 @@ async function removerFotoPrincipal(){
   }catch(e){status(e.message)}
 }
 
+async function upsertProdutoSeguro(produto){
+  const res=await db.from("produtos").upsert(produto,{onConflict:"id"});
+  if(!res.error)return res.data;
+  if(String(res.error.message||"").toLowerCase().includes("cor_nome")){
+    const semCor={...produto};
+    delete semCor.cor_nome;
+    return verificar(await db.from("produtos").upsert(semCor,{onConflict:"id"}));
+  }
+  throw res.error;
+}
+
 $("formProduto").onsubmit=async evento=>{
   evento.preventDefault();
   try{
@@ -833,14 +1683,18 @@ $("formProduto").onsubmit=async evento=>{
     if(arquivo)foto=await enviarFoto(arquivo);
 
     const produto={
-      id,nome:$("nomeProduto").value.trim(),
+      id,
+      nome:$("nomeProduto").value.trim(),
+      cor_nome:corValida($("corNomeProduto").value),
       descricao:$("descricaoProduto").value.trim(),
-      preco:Number($("precoProduto").value),categoria,foto
+      preco:Number($("precoProduto").value),
+      categoria,
+      foto
     };
     if(!produto.nome||!produto.descricao||!Number.isFinite(produto.preco)||produto.preco<=0){
       throw Error("Preencha os dados corretamente.");
     }
-    verificar(await db.from("produtos").upsert(produto,{onConflict:"id"}));
+    await upsertProdutoSeguro(produto);
     if(!existente){
       try{await salvarConfiguracao("categories",[...categorias,categoria]);}
       catch(e){console.warn(e)}
@@ -850,7 +1704,44 @@ $("formProduto").onsubmit=async evento=>{
   }catch(e){status("Erro: "+e.message)}
 };
 
-function limparProduto(){$("formProduto").reset();$("produtoId").value=""}
+function limparProduto(){
+  $("formProduto").reset();
+  $("produtoId").value="";
+  $("corNomeProduto").value="#283a37";
+}
+
+async function duplicarProdutoDireto(produto){
+  try{
+    status("Duplicando "+produto.nome+"...");
+    const copia={
+      id:"p_"+crypto.randomUUID(),
+      nome:produto.nome,
+      cor_nome:corValida(produto.cor_nome),
+      descricao:produto.descricao||"",
+      preco:Number(produto.preco),
+      categoria:produto.categoria,
+      foto:produto.foto||""
+    };
+    await upsertProdutoSeguro(copia);
+    await carregarLoja();
+    status("Cópia salva! Agora você pode mudar só a cor do nome.");
+  }catch(e){
+    status("Erro ao duplicar: "+e.message);
+  }
+}
+
+async function alterarCorNomeRapido(produto,novaCor,textoEl){
+  const cor=corValida(novaCor);
+  textoEl.style.color=cor;
+  try{
+    await upsertProdutoSeguro({...produto,cor_nome:cor});
+    produto.cor_nome=cor;
+    mostrarProdutos();
+    status("Cor do nome atualizada!");
+  }catch(e){
+    status("Erro ao salvar cor: "+e.message);
+  }
+}
 
 function mostrarAdmin(){
   const lista=$("listaAdmin");
@@ -859,14 +1750,34 @@ function mostrarAdmin(){
     const linha=criar("div");
     linha.className="linha";
     const nome=criar("p",produto.nome+" - "+dinheiro(produto.preco));
+    nome.style.color=corValida(produto.cor_nome);
+    nome.style.fontWeight="bold";
+
     const editar=criar("button","Editar");
     editar.type="button";editar.className="secundario";
     editar.onclick=()=>{
-      $("produtoId").value=produto.id;$("nomeProduto").value=produto.nome;
-      $("descricaoProduto").value=produto.descricao;$("precoProduto").value=produto.preco;
-      $("categoriaProduto").value=produto.categoria;$("fotoProduto").value="";
+      $("produtoId").value=produto.id;
+      $("nomeProduto").value=produto.nome;
+      $("corNomeProduto").value=corValida(produto.cor_nome);
+      $("descricaoProduto").value=produto.descricao;
+      $("precoProduto").value=produto.preco;
+      $("categoriaProduto").value=produto.categoria;
+      $("fotoProduto").value="";
       $("formProduto").scrollIntoView({behavior:"smooth"});
     };
+
+    const duplicar=criar("button","Duplicar");
+    duplicar.type="button";duplicar.className="secundario";
+    duplicar.onclick=()=>duplicarProdutoDireto(produto);
+
+    const seletorCor=document.createElement("input");
+    seletorCor.type="color";
+    seletorCor.className="cor-rapida";
+    seletorCor.title="Cor do nome do produto";
+    seletorCor.setAttribute("aria-label","Cor do nome de "+produto.nome);
+    seletorCor.value=corValida(produto.cor_nome);
+    seletorCor.onchange=()=>alterarCorNomeRapido(produto,seletorCor.value,nome);
+
     const excluir=criar("button","Excluir");
     excluir.type="button";excluir.className="secundario";
     excluir.onclick=async()=>{
@@ -877,13 +1788,13 @@ function mostrarAdmin(){
         await carregarLoja();status("Produto excluído.");
       }catch(e){status(e.message)}
     };
-    const acoes=criar("div");acoes.className="acoes";acoes.append(editar,excluir);
+    const acoes=criar("div");acoes.className="acoes";acoes.append(editar,duplicar,seletorCor,excluir);
     linha.append(nome,acoes);lista.append(linha);
   });
 }
 
 function exportarCatalogo(){
-  const backup={exportado_em:new Date().toISOString(),fotoDestaque,fotoRodape,categorias,fretes,produtos};
+  const backup={exportado_em:new Date().toISOString(),fotoDestaque,fotoRodape,categorias,fretes,playlist,produtos};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=criar("a");a.href=url;a.download="backup-atelie-nely.json";a.click();
@@ -905,232 +1816,24 @@ $("formFrete").onsubmit=async evento=>{
     near:Number($("fretePerto").value),other:Number($("freteOutros").value),
     freeMin:Number($("freteGratis").value)
   };
-  if(Object.values(novos).some(n=>!Number.isFinite(n)||n<0)){status("Valores de frete inválidos.");return;}
+  if(Object.values(novos).some(n=>!Number.isFinite(n)||n<0)){
+    status("Valores de frete inválidos.");return;
+  }
   try{
     await salvarConfiguracao("shipping",novos);
-    fretes=novos;mostrarResumoFrete();status("Frete salvo!");
-  }catch(e){status(e.message)}
+    fretes=novos;
+    atualizarResumoFrete();
+    status("Configuração de frete salva!");
+  }catch(e){status("Erro: "+e.message)}
 };
-
-function subtotal(){
-  return Math.round(carrinho.reduce((total,p)=>total+Math.round(Number(p.preco)*100)*p.quantidade,0))/100;
-}
-
-function calcularFrete(){
-  if($("tipoEntrega").value==="retirada")return {valor:0,descricao:"Retirada no Ateliê"};
-  const uf=$("estado").value;
-  const cidade=$("cidade").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  if(!uf)return {valor:0,descricao:"Informe o estado para calcular o frete"};
-  const sub=subtotal();
-  if(fretes.freeMin>0&&sub>=fretes.freeMin)return {valor:0,descricao:"Frete grátis"};
-  if(uf==="SP"&&cidade==="araras")return {valor:Number(fretes.araras||0),descricao:"Entrega em Araras/SP"};
-  if(uf==="SP")return {valor:Number(fretes.sp||0),descricao:"Estado de SP"};
-  if(uf==="RJ")return {valor:Number(fretes.rj||0),descricao:"Rio de Janeiro"};
-  if(uf==="RS")return {valor:Number(fretes.rs||0),descricao:"Rio Grande do Sul"};
-  if(["MG","PR","SC","ES"].includes(uf))return {valor:Number(fretes.near||0),descricao:"Região próxima ("+uf+")"};
-  return {valor:Number(fretes.other||0),descricao:"Demais estados ("+uf+")"};
-}
-
-function mostrarResumoFrete(){
-  const sub=subtotal();
-  const frete=calcularFrete();
-  const total=Math.round((sub+frete.valor)*100)/100;
-  $("resumoFrete").textContent=
-    "Subtotal: "+dinheiro(sub)+"\n"+
-    "Frete ("+frete.descricao+"): "+dinheiro(frete.valor)+"\n"+
-    "Total estimado: "+dinheiro(total);
-}
-
-function adicionarCarrinho(produto){
-  const item=carrinho.find(i=>i.id===produto.id);
-  if(item)item.quantidade+=1;
-  else carrinho.push({id:produto.id,nome:produto.nome,preco:Number(produto.preco),quantidade:1});
-  atualizarCarrinho();abrirCarrinho();
-}
-
-function alterarQuantidade(id,delta){
-  const item=carrinho.find(i=>i.id===id);
-  if(!item)return;
-  item.quantidade+=delta;
-  if(item.quantidade<=0)carrinho=carrinho.filter(i=>i.id!==id);
-  atualizarCarrinho();renderItensCarrinho();
-}
-
-function atualizarCarrinho(){
-  const qtd=carrinho.reduce((s,i)=>s+i.quantidade,0);
-  $("totalCarrinho").textContent=qtd+(qtd===1?" item":" itens")+" - "+dinheiro(subtotal());
-}
-
-function renderItensCarrinho(){
-  const box=$("itensCarrinho");
-  box.replaceChildren();
-  if(!carrinho.length){
-    box.append(criar("p","Seu carrinho está vazio."));
-    $("valorTotal").textContent="";mostrarResumoFrete();return;
-  }
-  carrinho.forEach(item=>{
-    const linha=criar("div");linha.className="linha";
-    const titulo=criar("div",item.nome+" — "+dinheiro(item.preco*item.quantidade));
-    const acoes=criar("div");acoes.className="acoes";
-    const menos=criar("button","-");menos.type="button";menos.className="secundario";
-    menos.onclick=()=>alterarQuantidade(item.id,-1);
-    const qtd=criar("span",String(item.quantidade));qtd.style.padding="10px 8px";
-    const mais=criar("button","+");mais.type="button";mais.className="secundario";
-    mais.onclick=()=>alterarQuantidade(item.id,1);
-    acoes.append(menos,qtd,mais);linha.append(titulo,acoes);box.append(linha);
-  });
-  const frete=calcularFrete();
-  $("valorTotal").textContent="Total: "+dinheiro(subtotal()+frete.valor);
-  mostrarResumoFrete();
-}
-
-function abrirCarrinho(){renderItensCarrinho();abrir("carrinhoModal")}
-
-function popularEstados(){
-  const sel=$("estado");
-  ESTADOS_BR.forEach(([uf,nome])=>{
-    const op=document.createElement("option");
-    op.value=uf;op.textContent=uf+" - "+nome;sel.append(op);
-  });
-}
-
-$("tipoEntrega").onchange=()=>{
-  $("camposEndereco").hidden=$("tipoEntrega").value==="retirada";
-  mostrarResumoFrete();
-};
-["cidade","estado"].forEach(id=>$(id).addEventListener("change",mostrarResumoFrete));
-$("cidade").addEventListener("input",mostrarResumoFrete);
-
-$("cep").addEventListener("input",async e=>{
-  const digitos=e.target.value.replace(/\D/g,"").slice(0,8);
-  e.target.value=digitos.length>5?digitos.slice(0,5)+"-"+digitos.slice(5):digitos;
-  if(digitos.length!==8)return;
-  $("cepStatus").textContent="Buscando CEP...";
-  try{
-    const res=await fetch("https://viacep.com.br/ws/"+digitos+"/json/");
-    const dados=await res.json();
-    if(dados.erro){$("cepStatus").textContent="CEP não encontrado.";return;}
-    $("rua").value=dados.logradouro||"";$("bairro").value=dados.bairro||"";
-    $("cidade").value=dados.localidade||"";$("estado").value=dados.uf||"";
-    $("cepStatus").textContent="Endereço preenchido.";mostrarResumoFrete();
-  }catch{$("cepStatus").textContent="Não foi possível consultar o CEP agora."}
-});
-
-function tlv(id,valor){const v=String(valor);return id+String(v.length).padStart(2,"0")+v;}
-function crc16(str){
-  let crc=0xFFFF;
-  for(let i=0;i<str.length;i++){
-    crc^=str.charCodeAt(i)<<8;
-    for(let b=0;b<8;b++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1),crc&=0xFFFF;
-  }
-  return crc.toString(16).toUpperCase().padStart(4,"0");
-}
-function gerarPixCopiaCola(valor,txid="ATELIENELY"){
-  const payloadSemCrc=
-    tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",PIX_CHAVE.trim()))+
-    tlv("52","0000")+tlv("53","986")+
-    (valor>0?tlv("54",Number(valor).toFixed(2)):"")+
-    tlv("58","BR")+tlv("59",PIX_NOME.slice(0,25))+tlv("60",PIX_CIDADE.slice(0,15))+
-    tlv("62",tlv("05",txid.slice(0,25)))+"6304";
-  return payloadSemCrc+crc16(payloadSemCrc);
-}
-
-function iniciarTemporizador(segundos){
-  clearInterval(intervaloPix);
-  let restante=segundos;
-  const render=()=>{
-    const h=String(Math.floor(restante/3600)).padStart(2,"0");
-    const m=String(Math.floor((restante%3600)/60)).padStart(2,"0");
-    const s=String(restante%60).padStart(2,"0");
-    $("temporizador").textContent=h+":"+m+":"+s;
-  };
-  render();
-  intervaloPix=setInterval(()=>{restante=Math.max(0,restante-1);render();if(restante===0)clearInterval(intervaloPix);},1000);
-}
-
-function atualizarBotaoFinalizar(){
-  const ok=pixCopiado&&Boolean(comprovanteArquivo);
-  $("btnFinalizarPedido").disabled=!ok;
-  $("avisoFinalizar").textContent=ok
-    ? "Tudo pronto! Clique em Finalizar pedido para abrir o WhatsApp."
-    : "Copie o código Pix e anexe o comprovante para liberar o botão Finalizar pedido.";
-}
-
-$("formPedido").onsubmit=e=>{
-  e.preventDefault();
-  if(!carrinho.length){alert("Seu carrinho está vazio.");return;}
-  const nome=$("nomeCliente").value.trim(),telefone=$("telefoneCliente").value.trim();
-  const tipo=$("tipoEntrega").value,frete=calcularFrete(),sub=subtotal();
-  const total=Math.round((sub+frete.valor)*100)/100;
-  const endereco=tipo==="retirada"
-    ? "Retirada no Ateliê (Araras/SP)"
-    : [$("rua").value.trim(),$("numero").value.trim(),$("complemento").value.trim(),$("bairro").value.trim(),$("cidade").value.trim(),$("estado").value,$("cep").value.trim()?"CEP "+$("cep").value.trim():""].filter(Boolean).join(", ");
-
-  pedidoAtual={codigo:"PED-"+Date.now().toString().slice(-6),nome,telefone,tipo,endereco,itens:[...carrinho],subtotal:sub,frete:frete.valor,freteDescricao:frete.descricao,total};
-  const brcode=gerarPixCopiaCola(total,pedidoAtual.codigo.replace(/\W/g,""));
-  $("codigoPix").value=brcode;
-  $("resumoPedido").textContent=
-    "Pedido: "+pedidoAtual.codigo+"\nCliente: "+nome+" ("+telefone+")\nRecebimento: "+endereco+"\n"+
-    pedidoAtual.itens.map(i=>"- "+i.quantidade+"x "+i.nome+" ("+dinheiro(i.preco*i.quantidade)+")").join("\n")+
-    "\nSubtotal: "+dinheiro(sub)+"\nFrete: "+dinheiro(frete.valor)+" ("+frete.descricao+")\nTotal Pix: "+dinheiro(total);
-
-  $("qr").replaceChildren();
-  if(window.QRCode)new QRCode($("qr"),{text:brcode,width:190,height:190});
-
-  pixCopiado=false;comprovanteArquivo=null;
-  $("comprovantePix").value="";$("comprovantePix").disabled=true;
-  $("previewComprovante").hidden=true;$("nomeComprovante").textContent="";$("statusPix").textContent="";
-  atualizarBotaoFinalizar();iniciarTemporizador(5*3600);
-  fechar("carrinhoModal");abrir("pixModal");
-};
-
-async function copiarPix(){
-  const texto=$("codigoPix").value;
-  if(!texto)return;
-  try{await navigator.clipboard.writeText(texto);}
-  catch{$("codigoPix").select();document.execCommand("copy");}
-  pixCopiado=true;$("comprovantePix").disabled=false;
-  $("statusPix").textContent="Código Pix copiado! Agora anexe o comprovante abaixo.";
-  atualizarBotaoFinalizar();
-}
-
-$("comprovantePix").onchange=e=>{
-  const arq=e.target.files?.[0];
-  if(!arq)return;
-  const tipos=["image/jpeg","image/png","image/webp","application/pdf"];
-  if(!tipos.includes(arq.type)){alert("Use JPG, PNG, WEBP ou PDF.");e.target.value="";return;}
-  if(arq.size>8*1024*1024){alert("O comprovante deve ter até 8 MB.");e.target.value="";return;}
-  comprovanteArquivo=arq;
-  $("nomeComprovante").textContent="Arquivo anexado: "+arq.name;
-  if(arq.type.startsWith("image/")){
-    $("previewComprovante").src=URL.createObjectURL(arq);
-    $("previewComprovante").hidden=false;
-  }else $("previewComprovante").hidden=true;
-  atualizarBotaoFinalizar();
-};
-
-function finalizarPedidoWhatsApp(){
-  if(!pedidoAtual||!pixCopiado||!comprovanteArquivo)return;
-  const linhas=[
-    "Olá! Gostaria de finalizar meu pedido no *Ateliê Nély Crochê*:",
-    "Código: "+pedidoAtual.codigo,"Nome: "+pedidoAtual.nome,"WhatsApp: "+pedidoAtual.telefone,
-    "Recebimento: "+pedidoAtual.endereco,"","*Itens:*",
-    ...pedidoAtual.itens.map(i=>"• "+i.quantidade+"x "+i.nome+" — "+dinheiro(i.preco*i.quantidade)),
-    "","Subtotal: "+dinheiro(pedidoAtual.subtotal),
-    "Frete: "+dinheiro(pedidoAtual.frete)+" ("+pedidoAtual.freteDescricao+")",
-    "*Total Pix: "+dinheiro(pedidoAtual.total)+"*",
-    "Comprovante anexado na tela: "+comprovanteArquivo.name
-  ];
-  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
-}
 
 popularEstados();
-mostrarResumoFrete();
+carregarFaixa(0,!pausadoPeloUsuario);
 if(window.supabase?.createClient){
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   carregarLoja();
 }else{
-  avisarErro("Não foi possível carregar o Supabase. Verifique sua conexão.");
+  avisarErro("SDK do Supabase não carregou.");
 }
 </script>
 </body>
