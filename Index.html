@@ -123,6 +123,9 @@ footer{
 .rodape-foto img{
   display:block;width:100%;height:210px;object-fit:cover;
 }
+.rodape-sem-foto{
+  padding:32px 16px;color:var(--verde);font-size:14px;
+}
 .contato-linha{
   display:flex;align-items:center;justify-content:center;
   gap:8px;flex-wrap:nowrap;overflow-x:auto;
@@ -224,7 +227,7 @@ label{display:block;margin-top:10px;font-weight:bold}
 <p id="erroConexao" class="aviso" hidden></p>
 
 <footer>
-  <div class="rodape-foto">
+  <div class="rodape-foto" id="fotoRodape">
     <img src="https://mnptqczrvemanydkostq.supabase.co/storage/v1/object/public/fotos-produtos/rodape-croche.jpeg" alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira">
   </div>
   <div class="contato-linha">
@@ -292,6 +295,16 @@ label{display:block;margin-top:10px;font-weight:bold}
     <div class="acoes">
       <button class="botao" onclick="salvarFotoPrincipal()">Salvar foto</button>
       <button class="secundario" onclick="removerFotoPrincipal()">Usar capa padrão</button>
+    </div>
+
+    <h3>Foto do rodapé (ajuste manual)</h3>
+    <label>URL da foto do rodapé
+      <input id="urlRodape" type="url"
+             placeholder="https://... ou ./rodape-croche.jpeg">
+    </label>
+    <div class="acoes">
+      <button class="botao" type="button" onclick="salvarUrlRodape()">Salvar URL do rodapé</button>
+      <button class="secundario" type="button" onclick="restaurarRodapePadrao()">Restaurar padrão</button>
     </div>
 
     <h3>Adicionar categoria</h3>
@@ -484,6 +497,8 @@ const SUPABASE_URL = "https://mnptqczrvemanydkostq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
 const ADMIN_UID = "d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
 const BUCKET = "fotos-produtos";
+const RODAPE_PADRAO =
+  "https://mnptqczrvemanydkostq.supabase.co/storage/v1/object/public/fotos-produtos/rodape-croche.jpeg";
 
 const WHATSAPP = "5519989547943";
 const PIX_CHAVE = "19995901718";
@@ -501,6 +516,7 @@ let produtos = [];
 let categorias = [...CATEGORIAS_PADRAO];
 let carrinho = [];
 let fotoDestaque = "";
+let fotoRodape = RODAPE_PADRAO;
 let fretes = {...FRETE_PADRAO};
 let intervaloPix = null;
 
@@ -583,6 +599,7 @@ async function carregarLoja(){
 
   if(resultados[1].status==="fulfilled"){
     fotoDestaque="";
+    fotoRodape=RODAPE_PADRAO;
     fretes={...FRETE_PADRAO};
 
     for(const item of resultados[1].value||[]){
@@ -596,6 +613,9 @@ async function carregarLoja(){
       }
       if(item.chave==="hero"&&typeof item.valor==="string"){
         fotoDestaque=item.valor;
+      }
+      if(item.chave==="footer"&&typeof item.valor==="string"&&item.valor.trim()){
+        fotoRodape=item.valor.trim();
       }
       if(item.chave==="shipping"&&item.valor){
         fretes={...FRETE_PADRAO,...item.valor};
@@ -613,6 +633,7 @@ async function carregarLoja(){
   ];
 
   mostrarFotoPrincipal();
+  mostrarFotoRodape();
   mostrarCategorias();
   mostrarProdutos();
   mostrarAdmin();
@@ -628,7 +649,7 @@ async function carregarLoja(){
   }
 }
 
-// FOTO PRINCIPAL
+// FOTO PRINCIPAL E RODAPÉ
 
 function mostrarFotoPrincipal(){
   const area=$("fotoPrincipal");
@@ -648,6 +669,60 @@ function mostrarFotoPrincipal(){
   };
 
   area.append(imagem);
+}
+
+function mostrarFotoRodape(){
+  const area=$("fotoRodape");
+  area.replaceChildren();
+
+  if($("urlRodape")&&document.activeElement!==$("urlRodape")){
+    $("urlRodape").value=fotoRodape;
+  }
+
+  const imagem=criar("img");
+  imagem.src=fotoRodape||RODAPE_PADRAO;
+  imagem.alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira";
+
+  imagem.onerror=()=>{
+    const aviso=criar(
+      "div",
+      "Não foi possível carregar a foto do rodapé. Ajuste a URL em Gerenciar Catálogo."
+    );
+    aviso.className="rodape-sem-foto";
+    area.replaceChildren(aviso);
+  };
+
+  area.append(imagem);
+}
+
+async function salvarUrlRodape(){
+  const url=$("urlRodape").value.trim();
+  if(!url){
+    status("Informe uma URL válida para o rodapé.");
+    return;
+  }
+  try{
+    status("Salvando URL do rodapé...");
+    await salvarConfiguracao("footer",url);
+    fotoRodape=url;
+    mostrarFotoRodape();
+    status("URL do rodapé salva!");
+  }catch(e){
+    status("Erro: "+e.message);
+  }
+}
+
+async function restaurarRodapePadrao(){
+  try{
+    status("Restaurando rodapé padrão...");
+    await salvarConfiguracao("footer",RODAPE_PADRAO);
+    fotoRodape=RODAPE_PADRAO;
+    $("urlRodape").value=RODAPE_PADRAO;
+    mostrarFotoRodape();
+    status("Rodapé padrão restaurado.");
+  }catch(e){
+    status("Erro: "+e.message);
+  }
 }
 
 // CATEGORIAS
@@ -818,6 +893,7 @@ async function abrirAdmin(){
   try{
     const r=await db.auth.getUser();
     if(r.data.user?.id===ADMIN_UID){
+      $("urlRodape").value=fotoRodape;
       abrir("adminModal");
     }else{
       abrir("loginModal");
@@ -845,6 +921,7 @@ $("loginForm").onsubmit=async evento=>{
 
     $("senhaAdmin").value="";
     $("loginStatus").textContent="";
+    $("urlRodape").value=fotoRodape;
     fechar("loginModal");
     abrir("adminModal");
   }catch(e){
@@ -1032,6 +1109,7 @@ function exportarCatalogo(){
   const backup={
     exportado_em:new Date().toISOString(),
     fotoDestaque,
+    fotoRodape,
     categorias,
     fretes,
     produtos
@@ -1555,6 +1633,7 @@ function iniciarTemporizador(){
 // INICIALIZAÇÃO
 
 mostrarFotoPrincipal();
+mostrarFotoRodape();
 mostrarCategorias();
 atualizarCarrinho();
 
