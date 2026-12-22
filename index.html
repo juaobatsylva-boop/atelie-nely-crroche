@@ -228,7 +228,7 @@ label{display:block;margin-top:10px;font-weight:bold}
 
 <footer>
   <div class="rodape-foto" id="fotoRodape">
-    <img src="https://mnptqczrvemanydkostq.supabase.co/storage/v1/object/public/fotos-produtos/rodape-croche.jpeg" alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira">
+    <img src="./rodape-croche.jpeg" alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira">
   </div>
   <div class="contato-linha">
     <span>ENTRE EM CONTATO:</span>
@@ -297,14 +297,12 @@ label{display:block;margin-top:10px;font-weight:bold}
       <button class="secundario" onclick="removerFotoPrincipal()">Usar capa padrão</button>
     </div>
 
-    <h3>Foto do rodapé (ajuste manual)</h3>
-    <label>URL da foto do rodapé
-      <input id="urlRodape" type="url"
-             placeholder="https://... ou ./rodape-croche.jpeg">
-    </label>
+    <h3>Foto do rodapé</h3>
+    <input id="arquivoRodape" type="file"
+           accept="image/jpeg,image/png,image/webp">
     <div class="acoes">
-      <button class="botao" type="button" onclick="salvarUrlRodape()">Salvar URL do rodapé</button>
-      <button class="secundario" type="button" onclick="restaurarRodapePadrao()">Restaurar padrão</button>
+      <button class="botao" type="button" onclick="salvarFotoRodape()">Salvar foto</button>
+      <button class="secundario" type="button" onclick="restaurarRodapePadrao()">Usar padrão</button>
     </div>
 
     <h3>Adicionar categoria</h3>
@@ -497,8 +495,7 @@ const SUPABASE_URL = "https://mnptqczrvemanydkostq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
 const ADMIN_UID = "d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
 const BUCKET = "fotos-produtos";
-const RODAPE_PADRAO =
-  "https://mnptqczrvemanydkostq.supabase.co/storage/v1/object/public/fotos-produtos/rodape-croche.jpeg";
+const RODAPE_PADRAO = "./rodape-croche.jpeg";
 
 const WHATSAPP = "5519989547943";
 const PIX_CHAVE = "19995901718";
@@ -675,53 +672,59 @@ function mostrarFotoRodape(){
   const area=$("fotoRodape");
   area.replaceChildren();
 
-  if($("urlRodape")&&document.activeElement!==$("urlRodape")){
-    $("urlRodape").value=fotoRodape;
-  }
-
   const imagem=criar("img");
   imagem.src=fotoRodape||RODAPE_PADRAO;
   imagem.alt="Novelos, linhas, agulhas e quadrados de crochê sobre mesa de madeira";
 
   imagem.onerror=()=>{
-    const aviso=criar(
-      "div",
-      "Não foi possível carregar a foto do rodapé. Ajuste a URL em Gerenciar Catálogo."
-    );
-    aviso.className="rodape-sem-foto";
-    area.replaceChildren(aviso);
+    if(fotoRodape!==RODAPE_PADRAO){
+      fotoRodape=RODAPE_PADRAO;
+      imagem.src=RODAPE_PADRAO;
+      imagem.onerror=()=>{
+        const aviso=criar(
+          "div",
+          "Imagem do rodapé indisponível. Envie uma nova foto em Gerenciar Catálogo."
+        );
+        aviso.className="rodape-sem-foto";
+        area.replaceChildren(aviso);
+      };
+    }else{
+      const aviso=criar(
+        "div",
+        "Imagem do rodapé indisponível. Envie uma nova foto em Gerenciar Catálogo."
+      );
+      aviso.className="rodape-sem-foto";
+      area.replaceChildren(aviso);
+    }
   };
 
   area.append(imagem);
 }
 
-async function salvarUrlRodape(){
-  const url=$("urlRodape").value.trim();
-  if(!url){
-    status("Informe uma URL válida para o rodapé.");
-    return;
-  }
+async function salvarFotoRodape(){
   try{
-    status("Salvando URL do rodapé...");
+    status("Enviando foto do rodapé...");
+    const url=await enviarFoto($("arquivoRodape").files[0]);
     await salvarConfiguracao("footer",url);
     fotoRodape=url;
+    $("arquivoRodape").value="";
     mostrarFotoRodape();
-    status("URL do rodapé salva!");
+    status("Foto do rodapé publicada!");
   }catch(e){
     status("Erro: "+e.message);
   }
 }
 
 async function restaurarRodapePadrao(){
+  if(!confirm("Voltar para a imagem padrão do rodapé?"))return;
   try{
-    status("Restaurando rodapé padrão...");
-    await salvarConfiguracao("footer",RODAPE_PADRAO);
+    await salvarConfiguracao("footer","");
     fotoRodape=RODAPE_PADRAO;
-    $("urlRodape").value=RODAPE_PADRAO;
+    $("arquivoRodape").value="";
     mostrarFotoRodape();
-    status("Rodapé padrão restaurado.");
+    status("Imagem padrão do rodapé restaurada.");
   }catch(e){
-    status("Erro: "+e.message);
+    status(e.message);
   }
 }
 
@@ -893,7 +896,6 @@ async function abrirAdmin(){
   try{
     const r=await db.auth.getUser();
     if(r.data.user?.id===ADMIN_UID){
-      $("urlRodape").value=fotoRodape;
       abrir("adminModal");
     }else{
       abrir("loginModal");
@@ -921,7 +923,6 @@ $("loginForm").onsubmit=async evento=>{
 
     $("senhaAdmin").value="";
     $("loginStatus").textContent="";
-    $("urlRodape").value=fotoRodape;
     fechar("loginModal");
     abrir("adminModal");
   }catch(e){
