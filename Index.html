@@ -2,235 +2,229 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ateliê Nély Crochê</title>
-
-<meta name="description"
-content="Peças de crochê feitas à mão com carinho.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Nély Crochê | Feito à mão</title>
+<meta name="description" content="Peças artesanais de crochê feitas com carinho em Araras/SP.">
 
 <style>
 :root {
-  --rosa: #fcebe4;
-  --verde: #c1e6e4;
-  --escuro: #0d686b;
-  --salmão: #f48c84;
+  --rosa:#fcebe4;
+  --verde:#c1e6e4;
+  --escuro:#0d686b;
+  --salmão:#f48c84;
+  --texto:#213132;
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--rosa);
-  color: #213132;
-  padding-bottom: 75px;
+  margin:0;
+  background:var(--rosa);
+  color:var(--texto);
+  font:15px Arial,sans-serif;
+  padding-bottom:85px;
 }
-
-header {
-  background: var(--rosa);
-  padding: 18px;
-  text-align: center;
-}
-
-.logo {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 25px;
-  cursor: pointer;
-  background: none;
-  color: #213132;
-  border: none;
-}
-
-.hero {
-  text-align: center;
-  padding: 25px 15px;
-}
-
-.hero img {
-  width: 100%;
-  max-width: 650px;
-  max-height: 350px;
-  object-fit: cover;
-  border-radius: 20px;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 30px;
-}
-
-.hero p {
-  color: var(--escuro);
-  font-family: Georgia, serif;
-  font-style: italic;
-}
-
-.faixa {
-  background: var(--salmão);
-  color: white;
-  padding: 13px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.categorias {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 15px;
-  background: white;
-}
-
+button,input,select,textarea {font:inherit}
 button {
-  cursor: pointer;
-  border: none;
-  border-radius: 20px;
-  padding: 11px 17px;
-  font-weight: bold;
+  border:0;
+  border-radius:25px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.botao {
-  background: var(--escuro);
-  color: white;
+button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible {
+  outline:3px solid var(--salmão);
 }
-
-.categoria {
-  padding: 25px 15px;
+.botao {background:var(--escuro);color:white}
+.secundario {
+  background:white;
+  color:var(--escuro);
+  border:1px solid #c5dddd;
 }
-
-.categoria:nth-child(even) {
-  background: var(--verde);
+header {
+  background:var(--rosa);
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:5;
 }
-
+.logo {
+  background:none;
+  color:var(--texto);
+  font:italic 25px Georgia,serif;
+}
+.categorias {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  background:white;
+  padding:12px;
+}
+.categorias button {
+  flex-shrink:0;
+  background:#eaf7f6;
+  color:var(--escuro);
+}
+.hero {padding:25px 15px;text-align:center}
+.hero img {
+  width:100%;
+  max-width:650px;
+  height:260px;
+  object-fit:cover;
+  border-radius:20px;
+}
+.hero h1 {
+  font:normal 30px Georgia,serif;
+  letter-spacing:2px;
+}
+.hero p {
+  color:var(--escuro);
+  font:italic 18px Georgia,serif;
+}
+.foto-padrao {
+  background:linear-gradient(#e7f3f0,#f2e6db);
+  border-radius:20px;
+  padding:90px 10px;
+  color:var(--escuro);
+  font:italic 28px Georgia,serif;
+}
+.faixa {
+  background:var(--salmão);
+  color:white;
+  text-align:center;
+  padding:13px;
+  font-weight:bold;
+}
+.categoria {padding:25px 15px}
+.categoria:nth-child(odd) {background:var(--verde)}
 .categoria h2 {
-  color: var(--escuro);
-  text-transform: uppercase;
+  color:var(--escuro);
+  text-transform:uppercase;
 }
-
 .produtos {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  padding-bottom: 15px;
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  padding:5px 0 15px;
 }
-
 .produto {
-  background: white;
-  min-width: 200px;
-  max-width: 200px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 5px 15px #0001;
+  flex:0 0 205px;
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 15px #0001;
 }
-
 .produto img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
+  width:100%;
+  height:190px;
+  object-fit:cover;
 }
-
-.produto-info {
-  padding: 12px;
+.sem-foto {
+  height:190px;
+  display:grid;
+  place-items:center;
+  background:#edf4f0;
+  color:var(--escuro);
 }
-
-.produto h3 {
-  font-size: 16px;
-}
-
-.produto p {
-  font-size: 13px;
-  color: #666;
-}
-
+.produto-info {padding:12px}
+.produto h3 {font-size:16px}
+.produto p {color:#666;font-size:13px}
 .preco {
-  color: var(--escuro);
-  font-weight: bold;
-  font-size: 18px;
+  color:var(--escuro);
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:10px;
 }
-
-footer {
-  padding: 35px 15px;
-  text-align: center;
-}
-
+footer {text-align:center;padding:35px 15px}
 footer a {
-  color: var(--escuro);
-  margin: 10px;
-  font-weight: bold;
+  display:inline-block;
+  color:var(--escuro);
+  font-weight:bold;
+  margin:10px;
 }
-
 .carrinho {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: var(--escuro);
-  color: white;
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:var(--escuro);
+  color:white;
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  z-index:10;
 }
-
+.carrinho button {background:white;color:var(--escuro)}
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0009;
-  z-index: 100;
-  overflow-y: auto;
-  padding: 15px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000a;
+  z-index:100;
+  overflow-y:auto;
+  padding:15px;
 }
-
 .caixa {
-  background: white;
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 20px;
-  border-radius: 20px;
+  background:white;
+  max-width:540px;
+  margin:20px auto;
+  padding:20px;
+  border-radius:20px;
 }
-
-input, textarea, select {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 16px;
+.caixa h2 {
+  color:var(--escuro);
+  font:italic 25px Georgia,serif;
 }
-
-textarea {
-  min-height: 70px;
+.caixa h3 {margin-top:25px}
+input,textarea,select {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:10px;
+  background:white;
+  font-size:16px;
 }
-
+textarea {min-height:75px}
+label {display:block;margin-top:10px;font-weight:bold}
 .linha {
-  border-bottom: 1px solid #ddd;
-  padding: 12px 0;
+  border-bottom:1px solid #ddd;
+  padding:12px 0;
 }
-
-.acoes {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
+.acoes {display:flex;gap:8px;flex-wrap:wrap}
 .status {
-  color: var(--escuro);
-  font-size: 14px;
-  white-space: pre-wrap;
+  color:var(--escuro);
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
-
-@media(min-width: 700px) {
-  .produto {
-    min-width: 230px;
-    max-width: 230px;
-  }
+.resumo {
+  background:#eaf7f6;
+  border-radius:12px;
+  padding:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+.aviso {
+  background:#fff1e9;
+  padding:12px;
+  border-radius:10px;
+  line-height:1.5;
+  font-size:13px;
+}
+#qr {
+  display:flex;
+  justify-content:center;
+  margin:15px 0;
+}
+#qr img,#qr canvas {max-width:100%}
+@media(min-width:700px) {
+  .produto {flex-basis:230px}
 }
 </style>
 </head>
@@ -243,15 +237,14 @@ textarea {
   </button>
 </header>
 
-<div class="categorias" id="menuCategorias"></div>
+<nav class="categorias" id="menuCategorias"></nav>
 
 <section class="hero">
   <div id="fotoPrincipal"></div>
 
   <h1>CATÁLOGO<br>DE PRODUTOS</h1>
 
-  <button class="botao"
-    onclick="document.getElementById('catalogo').scrollIntoView()">
+  <button class="botao" onclick="irProdutos()">
     CLIQUE PARA CONFERIR
   </button>
 
@@ -259,10 +252,12 @@ textarea {
 </section>
 
 <div class="faixa">
-  ✿ PONTO A PONTO ✿ FEITO À MÃO COM CARINHO ✿
+  ✿ PONTO A PONTO ✿ ARARAS/SP ✿ FEITO À MÃO COM CARINHO ✿
 </div>
 
-<main id="catalogo"></main>
+<main id="catalogo">
+  <p style="padding:20px">Carregando catálogo...</p>
+</main>
 
 <footer>
   <h2>ENTRE EM CONTATO</h2>
@@ -277,199 +272,370 @@ textarea {
   </a>
 
   <p>Ateliê Nély Crochê</p>
+  <small>@atelieneLycroche</small>
 </footer>
 
 <div class="carrinho">
-  <span id="totalCarrinho">0 itens</span>
+  <span id="totalCarrinho">0 itens - R$ 0,00</span>
   <button onclick="abrirCarrinho()">Ver carrinho</button>
 </div>
 
 <!-- LOGIN -->
 
 <div class="modal" id="loginModal">
-  <div class="caixa">
-    <h2>Gerenciar Catálogo</h2>
+<div class="caixa">
 
-    <form id="loginForm">
-      <input id="emailAdmin"
-        type="email"
-        placeholder="Seu e-mail"
-        autocomplete="username"
-        required>
+<h2>Gerenciar Catálogo</h2>
 
-      <input id="senhaAdmin"
-        type="password"
-        placeholder="Sua senha"
-        autocomplete="current-password"
-        required>
+<form id="loginForm">
+  <label>E-mail do administrador
+    <input id="emailAdmin" type="email" required>
+  </label>
 
-      <button class="botao" type="submit">
-        Entrar
-      </button>
-    </form>
+  <label>Senha
+    <input id="senhaAdmin" type="password" required>
+  </label>
 
-    <p class="status" id="loginStatus"></p>
+  <button class="botao" type="submit">Entrar</button>
+</form>
 
-    <button onclick="fechar('loginModal')">
-      Fechar
-    </button>
-  </div>
+<p class="status" id="loginStatus"></p>
+
+<button class="secundario" onclick="fechar('loginModal')">
+  Fechar
+</button>
+
+</div>
 </div>
 
-<!-- ADMINISTRAÇÃO -->
+<!-- GERENCIAMENTO -->
 
 <div class="modal" id="adminModal">
-  <div class="caixa">
+<div class="caixa">
 
-    <h2>Gerenciar Catálogo</h2>
+<h2>Gerenciar Catálogo</h2>
 
-    <button onclick="fechar('adminModal')">
-      Fechar
-    </button>
+<div class="acoes">
+  <button class="secundario" onclick="fechar('adminModal')">
+    Fechar
+  </button>
+  <button class="secundario" onclick="sairAdmin()">
+    Sair da conta
+  </button>
+</div>
 
-    <button onclick="sairAdmin()">
-      Sair da conta
-    </button>
+<h3>Foto da tela principal</h3>
 
-    <h3>Foto principal</h3>
+<input id="arquivoPrincipal" type="file"
+       accept="image/jpeg,image/png,image/webp">
 
-    <input type="file"
-      id="arquivoPrincipal"
-      accept="image/jpeg,image/png,image/webp">
+<div class="acoes">
+  <button class="botao" onclick="salvarFotoPrincipal()">
+    Salvar foto
+  </button>
+  <button class="secundario" onclick="removerFotoPrincipal()">
+    Remover foto
+  </button>
+</div>
 
-    <button class="botao"
-      onclick="salvarFotoPrincipal()">
-      Salvar foto principal
-    </button>
+<h3>Adicionar categoria</h3>
 
-    <h3>Adicionar categoria</h3>
+<input id="novaCategoria" placeholder="Nome da categoria">
 
-    <input id="novaCategoria"
-      placeholder="Nome da categoria">
+<button class="botao" onclick="adicionarCategoria()">
+  Criar categoria
+</button>
 
-    <button class="botao"
-      onclick="adicionarCategoria()">
-      Criar categoria
-    </button>
+<div id="listaCategorias"></div>
 
-    <div id="listaCategorias"></div>
+<h3>Adicionar / Editar Produto</h3>
 
-    <h3>Adicionar / Editar Produto</h3>
+<form id="formProduto">
 
-    <form id="formProduto">
+<input type="hidden" id="produtoId">
 
-      <input type="hidden" id="produtoId">
+<label>Nome do produto
+  <input id="nomeProduto" required maxlength="100">
+</label>
 
-      <input id="nomeProduto"
-        placeholder="Nome do produto"
-        required>
+<label>Categoria
+  <select id="categoriaProduto" required>
+    <option value="">Selecione uma categoria</option>
+    <option value="Tapetes">Tapetes</option>
+    <option value="Sousplat">Sousplat</option>
+    <option value="Porta Xícara">Porta Xícara</option>
+  </select>
+</label>
 
-      <select id="categoriaProduto" required></select>
+<label>Descrição
+  <textarea id="descricaoProduto" required maxlength="350"></textarea>
+</label>
 
-      <textarea id="descricaoProduto"
-        placeholder="Descrição"
-        required></textarea>
+<label>Preço (R$)
+  <input id="precoProduto" type="number"
+         min="0.01" step="0.01" required>
+</label>
 
-      <input id="precoProduto"
-        type="number"
-        step="0.01"
-        min="0.01"
-        placeholder="Preço"
-        required>
+<label>Foto do produto (até 5 MB)
+  <input id="fotoProduto" type="file"
+         accept="image/jpeg,image/png,image/webp">
+</label>
 
-      <input id="fotoProduto"
-        type="file"
-        accept="image/jpeg,image/png,image/webp">
+<div class="acoes">
+  <button class="botao" type="submit">Salvar produto</button>
+  <button class="secundario" type="button"
+          onclick="limparProduto()">Limpar</button>
+</div>
 
-      <button class="botao" type="submit">
-        Salvar produto
-      </button>
+</form>
 
-      <button type="button" onclick="limparProduto()">
-        Limpar
-      </button>
+<h3>Produtos cadastrados</h3>
+<div id="listaAdmin"></div>
 
-    </form>
+<h3>Configuração do frete</h3>
 
-    <h3>Produtos cadastrados</h3>
-    <div id="listaAdmin"></div>
+<form id="formFrete">
+  <label>Araras/SP
+    <input id="freteAraras" type="number" min="0"
+           step="0.01" required>
+  </label>
 
-    <p class="status" id="adminStatus"></p>
+  <label>Demais cidades de SP
+    <input id="freteSP" type="number" min="0"
+           step="0.01" required>
+  </label>
 
-  </div>
+  <label>Rio de Janeiro
+    <input id="freteRJ" type="number" min="0"
+           step="0.01" required>
+  </label>
+
+  <label>Rio Grande do Sul
+    <input id="freteRS" type="number" min="0"
+           step="0.01" required>
+  </label>
+
+  <label>MG, PR, SC e ES
+    <input id="fretePerto" type="number" min="0"
+           step="0.01" required>
+  </label>
+
+  <label>Demais estados
+    <input id="freteOutros" type="number" min="0"
+           step="0.01" required>
+  </label>
+
+  <label>Frete grátis a partir de (0 desativa)
+    <input id="freteGratis" type="number" min="0"
+           step="0.01" required>
+  </label>
+
+  <button class="botao" type="submit">
+    Salvar frete
+  </button>
+</form>
+
+<p class="status" id="adminStatus"></p>
+
+</div>
 </div>
 
 <!-- CARRINHO -->
 
 <div class="modal" id="carrinhoModal">
-  <div class="caixa">
+<div class="caixa">
 
-    <h2>Seu carrinho</h2>
+<h2>Seu carrinho</h2>
 
-    <div id="itensCarrinho"></div>
+<div id="itensCarrinho"></div>
 
-    <h3 id="valorTotal"></h3>
+<h3 id="valorTotal"></h3>
 
-    <input id="nomeCliente"
-      placeholder="Seu nome">
+<form id="formPedido">
 
-    <input id="telefoneCliente"
-      placeholder="Seu WhatsApp"
-      type="tel">
+<label>Nome completo
+  <input id="nomeCliente" required>
+</label>
 
-    <button class="botao"
-      onclick="enviarPedido()">
-      Enviar pedido pelo WhatsApp
-    </button>
+<label>Seu WhatsApp
+  <input id="telefoneCliente" type="tel" required>
+</label>
 
-    <button onclick="fechar('carrinhoModal')">
-      Fechar
-    </button>
+<label>Forma de recebimento
+  <select id="tipoEntrega">
+    <option value="entrega">Entrega pelo CEP</option>
+    <option value="retirada">Retirar no Ateliê (grátis)</option>
+  </select>
+</label>
 
-  </div>
+<div id="camposEndereco">
+
+<label>CEP
+  <input id="cep" inputmode="numeric"
+         maxlength="9" placeholder="00000-000">
+</label>
+
+<p class="status" id="cepStatus"></p>
+
+<label>Rua
+  <input id="rua">
+</label>
+
+<label>Número
+  <input id="numero">
+</label>
+
+<label>Complemento
+  <input id="complemento">
+</label>
+
+<label>Bairro
+  <input id="bairro">
+</label>
+
+<label>Cidade
+  <input id="cidade">
+</label>
+
+<label>Estado
+  <select id="estado">
+    <option value="">Selecione o estado</option>
+  </select>
+</label>
+
+</div>
+
+<div class="resumo" id="resumoFrete"></div>
+
+<p class="aviso">
+  O frete é uma estimativa por região.
+  O valor final será confirmado pelo WhatsApp.
+</p>
+
+<button class="botao" type="submit">
+  Continuar para Pix
+</button>
+
+</form>
+
+<br>
+
+<button class="secundario" onclick="fechar('carrinhoModal')">
+  Fechar
+</button>
+
+</div>
+</div>
+
+<!-- PIX -->
+
+<div class="modal" id="pixModal">
+<div class="caixa">
+
+<h2>Seu pedido e Pix</h2>
+
+<p class="aviso">
+  Confira o valor, a chave Pix e o destinatário
+  no aplicativo do banco antes de pagar.
+  O pagamento não é confirmado automaticamente.
+</p>
+
+<div class="resumo" id="resumoPedido"></div>
+
+<div id="qr"></div>
+
+<label>Pix Copia e Cola
+  <textarea id="codigoPix" readonly rows="5"></textarea>
+</label>
+
+<button class="botao" onclick="copiarPix()">
+  Copiar código Pix
+</button>
+
+<p class="status" id="statusPix"></p>
+
+<h3>Prazo informativo para pagamento</h3>
+<h2 id="temporizador">05:00:00</h2>
+
+<a id="enviarWhatsapp" class="botao"
+   style="display:block;text-align:center;text-decoration:none;padding:14px"
+   target="_blank" rel="noopener">
+  Enviar pedido pelo WhatsApp
+</a>
+
+<p class="aviso">
+  Envie o comprovante pelo WhatsApp após o pagamento.
+</p>
+
+<br>
+
+<button class="secundario" onclick="fechar('pixModal')">
+  Fechar
+</button>
+
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
 "use strict";
 
-// CONEXÃO COM SUPABASE
+// CONFIGURAÇÕES DA LOJA
 
 const SUPABASE_URL =
-"https://mnptqczrvemanydkostq.supabase.co";
+  "https://mnptqczrvemanydkostq.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
+  "sb_publishable_5zgaVGZsQkJ2BToJk5Rwgw_wFUBBKxn";
 
 const ADMIN_UID =
-"d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
+  "d979e7dc-d868-49ec-8a0f-4fbcb02aa390";
 
 const BUCKET = "fotos-produtos";
+
+const WHATSAPP = "5519995901718";
+const PIX_CHAVE = "19995901718";
+const PIX_NOME = "Atelie Nely Croche";
+const PIX_CIDADE = "ARARAS";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-// DADOS DA LOJA
+// DADOS
 
-let produtos = [];
-let categorias = [
+const CATEGORIAS_PADRAO = [
   "Tapetes",
   "Sousplat",
   "Porta Xícara"
 ];
 
+const FRETE_PADRAO = {
+  araras:8,
+  sp:18.90,
+  rj:28.90,
+  rs:34.90,
+  near:29.90,
+  other:39.90,
+  freeMin:250
+};
+
+let produtos = [];
+let categorias = [...CATEGORIAS_PADRAO];
 let carrinho = [];
 let fotoDestaque = "";
+let fretes = {...FRETE_PADRAO};
+let intervaloPix = null;
 
 const $ = id => document.getElementById(id);
 
-function dinheiro(valor) {
-  return Number(valor).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
+function dinheiro(n) {
+  return Number(n || 0).toLocaleString("pt-BR", {
+    style:"currency",
+    currency:"BRL"
   });
 }
 
@@ -485,53 +651,96 @@ function status(msg) {
   $("adminStatus").textContent = msg;
 }
 
-function verificar(resultado) {
-  if (resultado.error) {
-    throw resultado.error;
-  }
-
-  return resultado.data;
+function verificar(resposta) {
+  if (resposta.error) throw resposta.error;
+  return resposta.data;
 }
 
-// CARREGAR DADOS PÚBLICOS
+function criar(tag, texto) {
+  const elemento = document.createElement(tag);
+  if (texto !== undefined) elemento.textContent = texto;
+  return elemento;
+}
+
+function irProdutos() {
+  $("catalogo").scrollIntoView({behavior:"smooth"});
+}
+
+// CARREGAR DADOS DO SUPABASE
 
 async function carregarLoja() {
   try {
-    const resultado = await db
-      .from("produtos")
-      .select("*")
-      .order("criado_em");
-
-    produtos = verificar(resultado);
-
-    const config = verificar(
-      await db
-        .from("configuracoes")
-        .select("chave,valor")
+    const dadosProdutos = verificar(
+      await db.from("produtos")
+        .select("*")
+        .order("criado_em")
     );
 
-    for (const item of config) {
-      if (
-        item.chave === "categories" &&
-        Array.isArray(item.valor)
-      ) {
-        categorias = item.valor;
-      }
+    produtos = dadosProdutos || [];
 
-      if (item.chave === "hero") {
-        fotoDestaque = item.valor || "";
+    // Mantém categorias padrão mesmo se o banco
+    // devolver uma lista vazia.
+    categorias = [...CATEGORIAS_PADRAO];
+
+    const resposta = await db.from("configuracoes")
+      .select("chave,valor");
+
+    if (resposta.error) {
+      console.warn("Configurações:", resposta.error.message);
+    } else {
+      for (const item of resposta.data || []) {
+        if (
+          item.chave === "categories" &&
+          Array.isArray(item.valor)
+        ) {
+          categorias = [
+            ...new Set([
+              ...CATEGORIAS_PADRAO,
+              ...item.valor.filter(x => typeof x === "string")
+            ])
+          ];
+        }
+
+        if (
+          item.chave === "hero" &&
+          typeof item.valor === "string"
+        ) {
+          fotoDestaque = item.valor;
+        }
+
+        if (
+          item.chave === "shipping" &&
+          item.valor &&
+          typeof item.valor === "object"
+        ) {
+          fretes = {...FRETE_PADRAO,...item.valor};
+        }
       }
     }
+
+    categorias = [
+      ...new Set([
+        ...CATEGORIAS_PADRAO,
+        ...categorias,
+        ...produtos.map(p => p.categoria).filter(Boolean)
+      ])
+    ];
 
     mostrarFotoPrincipal();
     mostrarCategorias();
     mostrarProdutos();
     mostrarAdmin();
+    preencherFrete();
+    atualizarCarrinho();
 
   } catch (erro) {
     console.error(erro);
+
     $("catalogo").textContent =
-      "Erro ao carregar o catálogo: " + erro.message;
+      "Não foi possível carregar o catálogo: " +
+      erro.message;
+
+    mostrarCategorias();
   }
 }
 
@@ -539,20 +748,24 @@ async function carregarLoja() {
 
 function mostrarFotoPrincipal() {
   const area = $("fotoPrincipal");
-
   area.replaceChildren();
 
   if (!fotoDestaque) {
-    area.textContent = "Ateliê Nély Crochê";
+    const padrao = criar("div","Ateliê Nély Crochê");
+    padrao.className = "foto-padrao";
+    area.append(padrao);
     return;
   }
 
-  const img = document.createElement("img");
+  const imagem = criar("img");
+  imagem.src = fotoDestaque;
+  imagem.alt = "Foto principal do Ateliê";
 
-  img.src = fotoDestaque;
-  img.alt = "Foto principal do Ateliê";
+  imagem.onerror = () => {
+    area.textContent = "Ateliê Nély Crochê";
+  };
 
-  area.appendChild(img);
+  area.append(imagem);
 }
 
 // CATEGORIAS
@@ -562,45 +775,53 @@ function mostrarCategorias() {
   const lista = $("listaCategorias");
   const select = $("categoriaProduto");
 
+  const anterior = select.value;
+
   menu.replaceChildren();
   lista.replaceChildren();
   select.replaceChildren();
 
-  categorias.forEach((categoria, indice) => {
-    const botao = document.createElement("button");
+  const inicial = criar("option","Selecione uma categoria");
+  inicial.value = "";
+  select.append(inicial);
 
-    botao.textContent = categoria;
+  categorias.forEach((categoria, indice) => {
+    const botao = criar("button",categoria);
 
     botao.onclick = () => {
-      document.getElementById(
-        "categoria-" + indice
-      )?.scrollIntoView({
-        behavior: "smooth"
-      });
+      document.getElementById("cat-" + indice)
+        ?.scrollIntoView({behavior:"smooth"});
     };
 
-    menu.appendChild(botao);
+    menu.append(botao);
 
-    const opcao = document.createElement("option");
+    const opcao = criar("option",categoria);
     opcao.value = categoria;
-    opcao.textContent = categoria;
+    select.append(opcao);
 
-    select.appendChild(opcao);
-
-    const linha = document.createElement("div");
+    const linha = criar("div");
     linha.className = "linha";
 
-    const nome = document.createElement("span");
-    nome.textContent = categoria + " ";
+    const nome = criar("span",categoria + " ");
 
-    const excluir = document.createElement("button");
-    excluir.textContent = "Excluir";
-
+    const excluir = criar("button","Excluir");
+    excluir.className = "secundario";
     excluir.onclick = () => excluirCategoria(categoria);
 
-    linha.append(nome, excluir);
-    lista.appendChild(linha);
+    linha.append(nome,excluir);
+    lista.append(linha);
   });
+
+  if (categorias.includes(anterior)) {
+    select.value = anterior;
+  }
+}
+
+async function salvarConfiguracao(chave,valor) {
+  verificar(
+    await db.from("configuracoes")
+      .upsert({chave,valor},{onConflict:"chave"})
+  );
 }
 
 async function adicionarCategoria() {
@@ -618,44 +839,42 @@ async function adicionarCategoria() {
   }
 
   try {
-    verificar(
-      await db.from("configuracoes").upsert({
-        chave: "categories",
-        valor: [...categorias, nome]
-      })
+    await salvarConfiguracao(
+      "categories",
+      [...categorias,nome]
     );
 
     $("novaCategoria").value = "";
-
     await carregarLoja();
 
-    status("Categoria salva para todos!");
+    $("categoriaProduto").value = nome;
+    status("Categoria criada com sucesso!");
 
   } catch (erro) {
-    status(erro.message);
+    status("Erro: " + erro.message);
   }
 }
 
 async function excluirCategoria(nome) {
-  if (produtos.some(p => p.categoria === nome)) {
-    status("Exclua ou mova os produtos dessa categoria primeiro.");
+  if (CATEGORIAS_PADRAO.includes(nome)) {
+    status("As três categorias principais são fixas.");
     return;
   }
 
-  if (!confirm("Excluir categoria " + nome + "?")) {
+  if (produtos.some(p => p.categoria === nome)) {
+    status("Mova ou exclua os produtos desta categoria primeiro.");
     return;
   }
+
+  if (!confirm("Excluir categoria " + nome + "?")) return;
 
   try {
-    verificar(
-      await db.from("configuracoes").upsert({
-        chave: "categories",
-        valor: categorias.filter(c => c !== nome)
-      })
+    await salvarConfiguracao(
+      "categories",
+      categorias.filter(c => c !== nome)
     );
 
     await carregarLoja();
-
     status("Categoria excluída.");
 
   } catch (erro) {
@@ -663,84 +882,81 @@ async function excluirCategoria(nome) {
   }
 }
 
-// MOSTRAR PRODUTOS
+// PRODUTOS
 
 function mostrarProdutos() {
   const catalogo = $("catalogo");
-
   catalogo.replaceChildren();
 
-  const todasCategorias = [
-    ...new Set([
-      ...categorias,
-      ...produtos.map(p => p.categoria)
-    ])
-  ];
-
-  todasCategorias.forEach((categoria, indice) => {
-    const secao = document.createElement("section");
+  categorias.forEach((categoria,indice) => {
+    const secao = criar("section");
     secao.className = "categoria";
-    secao.id = "categoria-" + indice;
+    secao.id = "cat-" + indice;
 
-    const titulo = document.createElement("h2");
-    titulo.textContent = categoria;
+    const titulo = criar("h2",categoria);
 
-    const lista = document.createElement("div");
+    const lista = criar("div");
     lista.className = "produtos";
 
-    produtos
-      .filter(p => p.categoria === categoria)
-      .forEach(produto => {
+    const itens = produtos.filter(
+      p => p.categoria === categoria
+    );
 
-        const card = document.createElement("div");
-        card.className = "produto";
+    itens.forEach(produto => {
+      const card = criar("article");
+      card.className = "produto";
 
-        if (produto.foto) {
-          const img = document.createElement("img");
-          img.src = produto.foto;
-          img.alt = produto.nome;
-          img.loading = "lazy";
-          card.appendChild(img);
-        }
+      if (produto.foto && /^https:\/\//.test(produto.foto)) {
+        const imagem = criar("img");
+        imagem.src = produto.foto;
+        imagem.alt = produto.nome;
+        imagem.loading = "lazy";
+        card.append(imagem);
+      } else {
+        const vazio = criar("div","✿ Crochê artesanal");
+        vazio.className = "sem-foto";
+        card.append(vazio);
+      }
 
-        const info = document.createElement("div");
-        info.className = "produto-info";
+      const info = criar("div");
+      info.className = "produto-info";
 
-        const nome = document.createElement("h3");
-        nome.textContent = produto.nome;
+      const nome = criar("h3",produto.nome);
+      const descricao = criar("p",produto.descricao);
 
-        const descricao = document.createElement("p");
-        descricao.textContent = produto.descricao;
+      const preco = criar("div",dinheiro(produto.preco));
+      preco.className = "preco";
 
-        const preco = document.createElement("div");
-        preco.className = "preco";
-        preco.textContent = dinheiro(produto.preco);
+      const pegar = criar("button","Pegar");
+      pegar.className = "botao";
+      pegar.onclick = () => adicionarCarrinho(produto);
 
-        const pegar = document.createElement("button");
-        pegar.className = "botao";
-        pegar.textContent = "Pegar";
+      info.append(nome,descricao,preco,pegar);
+      card.append(info);
+      lista.append(card);
+    });
 
-        pegar.onclick = () => adicionarCarrinho(produto);
+    if (!itens.length) {
+      lista.append(criar("p","Em breve, novidades nesta categoria."));
+    }
 
-        info.append(nome, descricao, preco, pegar);
-        card.appendChild(info);
-
-        lista.appendChild(card);
-      });
-
-    secao.append(titulo, lista);
-    catalogo.appendChild(secao);
+    secao.append(titulo,lista);
+    catalogo.append(secao);
   });
 }
 
 // LOGIN ADMINISTRATIVO
 
 async function abrirAdmin() {
-  const resultado = await db.auth.getUser();
+  try {
+    const resultado = await db.auth.getUser();
 
-  if (resultado.data.user?.id === ADMIN_UID) {
-    abrir("adminModal");
-  } else {
+    if (resultado.data.user?.id === ADMIN_UID) {
+      abrir("adminModal");
+    } else {
+      abrir("loginModal");
+    }
+  } catch {
     abrir("loginModal");
   }
 }
@@ -750,31 +966,28 @@ $("loginForm").onsubmit = async evento => {
 
   $("loginStatus").textContent = "Entrando...";
 
-  const resultado = await db.auth.signInWithPassword({
-    email: $("emailAdmin").value.trim(),
-    password: $("senhaAdmin").value
-  });
+  try {
+    const resultado = await db.auth.signInWithPassword({
+      email:$("emailAdmin").value.trim(),
+      password:$("senhaAdmin").value
+    });
 
-  if (resultado.error) {
-    $("loginStatus").textContent =
-      "Não foi possível entrar: " +
-      resultado.error.message;
-    return;
+    verificar(resultado);
+
+    if (resultado.data.user?.id !== ADMIN_UID) {
+      await db.auth.signOut();
+      throw new Error("Usuário sem permissão.");
+    }
+
+    $("senhaAdmin").value = "";
+    $("loginStatus").textContent = "";
+
+    fechar("loginModal");
+    abrir("adminModal");
+
+  } catch (erro) {
+    $("loginStatus").textContent = erro.message;
   }
-
-  if (resultado.data.user?.id !== ADMIN_UID) {
-    await db.auth.signOut();
-
-    $("loginStatus").textContent =
-      "Usuário sem permissão de administrador.";
-
-    return;
-  }
-
-  $("senhaAdmin").value = "";
-
-  fechar("loginModal");
-  abrir("adminModal");
 };
 
 async function sairAdmin() {
@@ -782,12 +995,10 @@ async function sairAdmin() {
   fechar("adminModal");
 }
 
-// ENVIO DE FOTOS
+// UPLOAD DE FOTOS
 
 async function enviarFoto(arquivo) {
-  if (!arquivo) {
-    throw new Error("Escolha uma foto.");
-  }
+  if (!arquivo) throw new Error("Escolha uma foto.");
 
   const tipos = [
     "image/jpeg",
@@ -809,54 +1020,51 @@ async function enviarFoto(arquivo) {
     "jpg";
 
   const caminho =
-    "catalogo/" +
-    crypto.randomUUID() +
-    "." +
-    extensao;
+    "catalogo/" + crypto.randomUUID() + "." + extensao;
 
   verificar(
-    await db.storage
-      .from(BUCKET)
-      .upload(caminho, arquivo, {
-        contentType: arquivo.type,
-        upsert: false
+    await db.storage.from(BUCKET)
+      .upload(caminho,arquivo,{
+        contentType:arquivo.type,
+        upsert:false
       })
   );
 
-  const resultado = db.storage
-    .from(BUCKET)
-    .getPublicUrl(caminho);
-
-  return resultado.data.publicUrl;
+  return db.storage.from(BUCKET)
+    .getPublicUrl(caminho)
+    .data.publicUrl;
 }
-
-// SALVAR FOTO PRINCIPAL
 
 async function salvarFotoPrincipal() {
   try {
-    const arquivo = $("arquivoPrincipal").files[0];
-
     status("Enviando foto principal...");
 
+    const arquivo = $("arquivoPrincipal").files[0];
     const url = await enviarFoto(arquivo);
 
-    verificar(
-      await db.from("configuracoes").upsert({
-        chave: "hero",
-        valor: url
-      })
-    );
-
+    await salvarConfiguracao("hero",url);
     await carregarLoja();
 
-    status("Foto principal publicada com sucesso!");
+    status("Foto principal publicada!");
 
   } catch (erro) {
     status("Erro: " + erro.message);
   }
 }
 
-// SALVAR PRODUTOS
+async function removerFotoPrincipal() {
+  if (!confirm("Remover a foto principal?")) return;
+
+  try {
+    await salvarConfiguracao("hero","");
+    await carregarLoja();
+    status("Foto principal removida.");
+  } catch (erro) {
+    status(erro.message);
+  }
+}
+
+// SALVAR PRODUTO
 
 $("formProduto").onsubmit = async evento => {
   evento.preventDefault();
@@ -870,7 +1078,6 @@ $("formProduto").onsubmit = async evento => {
     const anterior = produtos.find(p => p.id === id);
 
     let foto = anterior?.foto || "";
-
     const arquivo = $("fotoProduto").files[0];
 
     if (arquivo) {
@@ -878,36 +1085,33 @@ $("formProduto").onsubmit = async evento => {
     }
 
     const produto = {
-      id: id,
-      nome: $("nomeProduto").value.trim(),
-      descricao: $("descricaoProduto").value.trim(),
-      preco: Number($("precoProduto").value),
-      categoria: $("categoriaProduto").value,
-      foto: foto
+      id,
+      nome:$("nomeProduto").value.trim(),
+      descricao:$("descricaoProduto").value.trim(),
+      preco:Number($("precoProduto").value),
+      categoria:$("categoriaProduto").value,
+      foto
     };
 
     if (
       !produto.nome ||
       !produto.descricao ||
+      !produto.categoria ||
       !Number.isFinite(produto.preco) ||
       produto.preco <= 0
     ) {
-      throw new Error("Preencha os dados corretamente.");
+      throw new Error("Preencha todos os campos.");
     }
 
     verificar(
-      await db
-        .from("produtos")
-        .upsert(produto, {
-          onConflict: "id"
-        })
+      await db.from("produtos")
+        .upsert(produto,{onConflict:"id"})
     );
 
     limparProduto();
-
     await carregarLoja();
 
-    status("Produto publicado para todos os clientes!");
+    status("Produto publicado para todos!");
 
   } catch (erro) {
     status("Erro: " + erro.message);
@@ -919,23 +1123,21 @@ function limparProduto() {
   $("produtoId").value = "";
 }
 
-// LISTA ADMINISTRATIVA
-
 function mostrarAdmin() {
   const lista = $("listaAdmin");
-
   lista.replaceChildren();
 
   produtos.forEach(produto => {
-    const linha = document.createElement("div");
+    const linha = criar("div");
     linha.className = "linha";
 
-    const nome = document.createElement("p");
-    nome.textContent =
-      produto.nome + " - " + dinheiro(produto.preco);
+    const nome = criar(
+      "p",
+      produto.nome + " - " + dinheiro(produto.preco)
+    );
 
-    const editar = document.createElement("button");
-    editar.textContent = "Editar";
+    const editar = criar("button","Editar");
+    editar.className = "secundario";
 
     editar.onclick = () => {
       $("produtoId").value = produto.id;
@@ -945,29 +1147,27 @@ function mostrarAdmin() {
       $("categoriaProduto").value = produto.categoria;
       $("fotoProduto").value = "";
 
-      $("formProduto").scrollIntoView({
-        behavior: "smooth"
-      });
+      $("formProduto").scrollIntoView({behavior:"smooth"});
     };
 
-    const excluir = document.createElement("button");
-    excluir.textContent = "Excluir";
+    const excluir = criar("button","Excluir");
+    excluir.className = "secundario";
 
     excluir.onclick = async () => {
-      if (!confirm("Excluir " + produto.nome + "?")) {
-        return;
-      }
+      if (!confirm("Excluir " + produto.nome + "?")) return;
 
       try {
         verificar(
-          await db
-            .from("produtos")
+          await db.from("produtos")
             .delete()
-            .eq("id", produto.id)
+            .eq("id",produto.id)
+        );
+
+        carrinho = carrinho.filter(
+          p => p.id !== produto.id
         );
 
         await carregarLoja();
-
         status("Produto excluído.");
 
       } catch (erro) {
@@ -975,10 +1175,189 @@ function mostrarAdmin() {
       }
     };
 
-    linha.append(nome, editar, excluir);
-    lista.appendChild(linha);
+    linha.append(nome,editar,excluir);
+    lista.append(linha);
   });
 }
+
+// FRETE
+
+function preencherFrete() {
+  $("freteAraras").value = fretes.araras;
+  $("freteSP").value = fretes.sp;
+  $("freteRJ").value = fretes.rj;
+  $("freteRS").value = fretes.rs;
+  $("fretePerto").value = fretes.near;
+  $("freteOutros").value = fretes.other;
+  $("freteGratis").value = fretes.freeMin;
+}
+
+$("formFrete").onsubmit = async evento => {
+  evento.preventDefault();
+
+  const novos = {
+    araras:Number($("freteAraras").value),
+    sp:Number($("freteSP").value),
+    rj:Number($("freteRJ").value),
+    rs:Number($("freteRS").value),
+    near:Number($("fretePerto").value),
+    other:Number($("freteOutros").value),
+    freeMin:Number($("freteGratis").value)
+  };
+
+  if (
+    Object.values(novos).some(
+      n => !Number.isFinite(n) || n < 0
+    )
+  ) {
+    status("Informe valores de frete válidos.");
+    return;
+  }
+
+  try {
+    await salvarConfiguracao("shipping",novos);
+    await carregarLoja();
+    status("Tabela de frete salva!");
+
+  } catch (erro) {
+    status("Erro: " + erro.message);
+  }
+};
+
+function subtotal() {
+  return Math.round(
+    carrinho.reduce(
+      (total,item) =>
+        total + Math.round(item.preco * 100) * item.quantidade,
+      0
+    )
+  ) / 100;
+}
+
+function calcularFrete() {
+  if ($("tipoEntrega").value === "retirada") {
+    return {
+      valor:0,
+      descricao:"Retirada no Ateliê"
+    };
+  }
+
+  const uf = $("estado").value;
+
+  const cidade = $("cidade").value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"");
+
+  if (!uf) {
+    return {
+      valor:0,
+      descricao:"Informe o estado",
+      pendente:true
+    };
+  }
+
+  if (fretes.freeMin > 0 && subtotal() >= fretes.freeMin) {
+    return {
+      valor:0,
+      descricao:"Frete grátis"
+    };
+  }
+
+  let valor = fretes.other;
+
+  if (uf === "SP" && cidade === "araras") {
+    valor = fretes.araras;
+  } else if (uf === "SP") {
+    valor = fretes.sp;
+  } else if (uf === "RJ") {
+    valor = fretes.rj;
+  } else if (uf === "RS") {
+    valor = fretes.rs;
+  } else if (["MG","PR","SC","ES"].includes(uf)) {
+    valor = fretes.near;
+  }
+
+  return {
+    valor:Number(valor),
+    descricao:"Frete estimado para " + uf
+  };
+}
+
+function mostrarResumoFrete() {
+  const frete = calcularFrete();
+
+  $("resumoFrete").textContent =
+    "Subtotal: " + dinheiro(subtotal()) +
+    "\n" + frete.descricao + ": " +
+    (frete.pendente ? "A calcular" : dinheiro(frete.valor)) +
+    "\nTotal estimado: " +
+    dinheiro(subtotal() + frete.valor);
+}
+
+$("tipoEntrega").onchange = () => {
+  $("camposEndereco").style.display =
+    $("tipoEntrega").value === "retirada" ? "none" : "block";
+
+  mostrarResumoFrete();
+};
+
+$("cidade").oninput = mostrarResumoFrete;
+$("estado").onchange = mostrarResumoFrete;
+
+// ESTADOS BRASILEIROS
+
+const estados =
+  "AC AL AP AM BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
+  .split(" ");
+
+estados.forEach(uf => {
+  const opcao = criar("option",uf);
+  opcao.value = uf;
+  $("estado").append(opcao);
+});
+
+// BUSCAR CEP
+
+$("cep").oninput = async () => {
+  const digitos = $("cep").value
+    .replace(/\D/g,"")
+    .slice(0,8);
+
+  $("cep").value =
+    digitos.length > 5
+      ? digitos.slice(0,5) + "-" + digitos.slice(5)
+      : digitos;
+
+  if (digitos.length !== 8) return;
+
+  $("cepStatus").textContent = "Buscando CEP...";
+
+  try {
+    const resposta = await fetch(
+      "https://viacep.com.br/ws/" + digitos + "/json/"
+    );
+
+    if (!resposta.ok) throw new Error("Falha na consulta");
+
+    const dados = await resposta.json();
+
+    if (dados.erro) throw new Error("CEP não encontrado");
+
+    $("rua").value = dados.logradouro || "";
+    $("bairro").value = dados.bairro || "";
+    $("cidade").value = dados.localidade || "";
+    $("estado").value = dados.uf || "";
+
+    $("cepStatus").textContent = "Endereço encontrado!";
+    mostrarResumoFrete();
+
+  } catch {
+    $("cepStatus").textContent =
+      "Não foi possível consultar o CEP. Preencha manualmente.";
+  }
+};
 
 // CARRINHO
 
@@ -990,63 +1369,64 @@ function adicionarCarrinho(produto) {
   if (existente) {
     existente.quantidade++;
   } else {
-    carrinho.push({
-      ...produto,
-      quantidade: 1
-    });
+    carrinho.push({...produto,quantidade:1});
   }
 
   atualizarCarrinho();
 }
 
-function calcularTotal() {
-  return carrinho.reduce(
-    (total, item) =>
-      total + item.preco * item.quantidade,
-    0
-  );
-}
-
 function atualizarCarrinho() {
   const quantidade = carrinho.reduce(
-    (total, item) => total + item.quantidade,
+    (total,item) => total + item.quantidade,
     0
   );
 
   $("totalCarrinho").textContent =
-    quantidade + " itens - " + dinheiro(calcularTotal());
+    quantidade + " itens - " + dinheiro(subtotal());
 
   $("valorTotal").textContent =
-    "Total dos produtos: " + dinheiro(calcularTotal());
+    "Subtotal: " + dinheiro(subtotal());
 
   const lista = $("itensCarrinho");
   lista.replaceChildren();
 
+  if (!carrinho.length) {
+    lista.append(criar("p","Seu carrinho está vazio."));
+  }
+
   carrinho.forEach(item => {
-    const linha = document.createElement("div");
+    const linha = criar("div");
     linha.className = "linha";
 
-    const texto = document.createElement("p");
+    const texto = criar(
+      "p",
+      item.quantidade + "x " + item.nome +
+      " - " + dinheiro(item.preco * item.quantidade)
+    );
 
-    texto.textContent =
-      item.quantidade + "x " +
-      item.nome + " - " +
-      dinheiro(item.preco * item.quantidade);
+    const menos = criar("button","−");
+    const mais = criar("button","+");
 
-    const remover = document.createElement("button");
-    remover.textContent = "Remover";
+    menos.onclick = () => {
+      item.quantidade--;
 
-    remover.onclick = () => {
-      carrinho = carrinho.filter(
-        p => p.id !== item.id
-      );
+      if (item.quantidade <= 0) {
+        carrinho = carrinho.filter(p => p.id !== item.id);
+      }
 
       atualizarCarrinho();
     };
 
-    linha.append(texto, remover);
-    lista.appendChild(linha);
+    mais.onclick = () => {
+      item.quantidade++;
+      atualizarCarrinho();
+    };
+
+    linha.append(texto,menos,mais);
+    lista.append(linha);
   });
+
+  mostrarResumoFrete();
 }
 
 function abrirCarrinho() {
@@ -1054,11 +1434,62 @@ function abrirCarrinho() {
   abrir("carrinhoModal");
 }
 
-// WHATSAPP
+// GERADOR DE PIX
 
-function enviarPedido() {
+function tlv(id,valor) {
+  const texto = String(valor);
+  const tamanho = new TextEncoder().encode(texto).length;
+
+  if (tamanho > 99) {
+    throw new Error("Campo Pix muito longo");
+  }
+
+  return id + String(tamanho).padStart(2,"0") + texto;
+}
+
+function crc16(texto) {
+  let crc = 0xffff;
+
+  for (const byte of new TextEncoder().encode(texto)) {
+    crc ^= byte << 8;
+
+    for (let i = 0; i < 8; i++) {
+      crc = (crc & 0x8000)
+        ? ((crc << 1) ^ 0x1021) & 0xffff
+        : (crc << 1) & 0xffff;
+    }
+  }
+
+  return crc.toString(16).toUpperCase().padStart(4,"0");
+}
+
+function gerarPix(valor) {
+  const conta =
+    tlv("00","br.gov.bcb.pix") +
+    tlv("01",PIX_CHAVE);
+
+  const base =
+    tlv("00","01") +
+    tlv("26",conta) +
+    tlv("52","0000") +
+    tlv("53","986") +
+    tlv("54",valor.toFixed(2)) +
+    tlv("58","BR") +
+    tlv("59",PIX_NOME.slice(0,25)) +
+    tlv("60",PIX_CIDADE.slice(0,15)) +
+    tlv("62",tlv("05","***")) +
+    "6304";
+
+  return base + crc16(base);
+}
+
+// FINALIZAR PEDIDO
+
+$("formPedido").onsubmit = evento => {
+  evento.preventDefault();
+
   if (!carrinho.length) {
-    alert("Seu carrinho está vazio.");
+    alert("Adicione produtos ao carrinho.");
     return;
   }
 
@@ -1070,37 +1501,171 @@ function enviarPedido() {
     return;
   }
 
-  let mensagem =
-    "Olá! Gostaria de fazer um pedido no Ateliê Nély Crochê.\n\n";
+  const retirada = $("tipoEntrega").value === "retirada";
 
-  mensagem += "Cliente: " + nome + "\n";
-  mensagem += "WhatsApp: " + telefone + "\n\n";
+  if (!retirada) {
+    if (
+      $("cep").value.replace(/\D/g,"").length !== 8 ||
+      !$("rua").value.trim() ||
+      !$("numero").value.trim() ||
+      !$("bairro").value.trim() ||
+      !$("cidade").value.trim() ||
+      !$("estado").value
+    ) {
+      alert("Preencha o endereço completo.");
+      return;
+    }
+  }
 
-  carrinho.forEach(item => {
-    mensagem +=
-      item.quantidade + "x " +
-      item.nome + " - " +
-      dinheiro(item.preco * item.quantidade) +
-      "\n";
-  });
+  const frete = calcularFrete();
 
-  mensagem +=
-    "\nSubtotal: " + dinheiro(calcularTotal());
+  if (frete.pendente) {
+    alert("Informe o estado para calcular o frete.");
+    return;
+  }
 
-  mensagem +=
-    "\n\nGostaria de confirmar disponibilidade, entrega e pagamento.";
+  const total = Math.round(
+    (subtotal() + frete.valor) * 100
+  ) / 100;
 
-  const link =
-    "https://wa.me/5519995901718?text=" +
-    encodeURIComponent(mensagem);
+  const endereco = retirada
+    ? "Retirada no Ateliê em Araras/SP"
+    : [
+        $("rua").value + ", " + $("numero").value,
+        $("complemento").value,
+        $("bairro").value,
+        $("cidade").value + "/" + $("estado").value,
+        "CEP " + $("cep").value
+      ].filter(Boolean).join(", ");
 
-  window.location.href = link;
+  const resumo = [
+    "Ateliê Nély Crochê",
+    "Cliente: " + nome,
+    "WhatsApp: " + telefone,
+    "Entrega: " + endereco,
+    "",
+    ...carrinho.map(item =>
+      item.quantidade + "x " + item.nome +
+      " - " + dinheiro(item.preco * item.quantidade)
+    ),
+    "",
+    "Subtotal: " + dinheiro(subtotal()),
+    frete.descricao + ": " + dinheiro(frete.valor),
+    "Total estimado: " + dinheiro(total)
+  ].join("\n");
+
+  $("resumoPedido").textContent = resumo;
+
+  let codigo;
+
+  try {
+    codigo = gerarPix(total);
+  } catch (erro) {
+    alert("Erro ao gerar Pix: " + erro.message);
+    return;
+  }
+
+  $("codigoPix").value = codigo;
+  $("statusPix").textContent = "";
+
+  const areaQr = $("qr");
+  areaQr.replaceChildren();
+
+  if (typeof QRCode === "function") {
+    try {
+      new QRCode(areaQr,{
+        text:codigo,
+        width:200,
+        height:200,
+        correctLevel:QRCode.CorrectLevel.M
+      });
+    } catch {
+      areaQr.textContent =
+        "QR Code indisponível. Utilize o Pix Copia e Cola.";
+    }
+  } else {
+    areaQr.textContent =
+      "QR Code indisponível. Utilize o Pix Copia e Cola.";
+  }
+
+  const mensagem =
+    "Olá! Gostaria de confirmar meu pedido:\n\n" +
+    resumo +
+    "\n\nAguardo confirmação de disponibilidade, frete e pagamento.";
+
+  $("enviarWhatsapp").href =
+    "https://wa.me/" + WHATSAPP +
+    "?text=" + encodeURIComponent(mensagem);
+
+  fechar("carrinhoModal");
+  abrir("pixModal");
+
+  iniciarTemporizador();
+};
+
+// COPIAR PIX
+
+async function copiarPix() {
+  const codigo = $("codigoPix");
+
+  try {
+    await navigator.clipboard.writeText(codigo.value);
+    $("statusPix").textContent = "Código Pix copiado!";
+  } catch {
+    codigo.focus();
+    codigo.select();
+
+    $("statusPix").textContent =
+      "Selecione e copie o código manualmente.";
+  }
 }
 
-// INICIAR SITE
+// TEMPORIZADOR PIX
 
-carregarLoja();
+function iniciarTemporizador() {
+  if (intervaloPix) clearInterval(intervaloPix);
+
+  const prazo = Date.now() + 5 * 60 * 60 * 1000;
+
+  function atualizar() {
+    const restante = Math.max(
+      0,
+      Math.floor((prazo - Date.now()) / 1000)
+    );
+
+    const horas = String(
+      Math.floor(restante / 3600)
+    ).padStart(2,"0");
+
+    const minutos = String(
+      Math.floor((restante % 3600) / 60)
+    ).padStart(2,"0");
+
+    const segundos = String(
+      restante % 60
+    ).padStart(2,"0");
+
+    $("temporizador").textContent =
+      horas + ":" + minutos + ":" + segundos;
+
+    if (restante === 0) {
+      clearInterval(intervaloPix);
+      intervaloPix = null;
+      $("statusPix").textContent =
+        "Prazo informativo encerrado. Confirme pelo WhatsApp.";
+    }
+  }
+
+  atualizar();
+  intervaloPix = setInterval(atualizar,1000);
+}
+
+// INICIALIZAÇÃO
+
+mostrarCategorias();
+mostrarFotoPrincipal();
 atualizarCarrinho();
+carregarLoja();
 
 </script>
 
